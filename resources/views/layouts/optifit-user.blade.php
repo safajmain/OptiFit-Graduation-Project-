@@ -74,7 +74,7 @@
             overflow: hidden;
 
             box-shadow: 0 15px 45px rgba(0, 0, 0, .5);
-            font-family: 'Cairo', sans-serif;
+            font-family:  Tahoma, sans-serif;
         }
 
         .optifit-chat-panel[hidden] {
@@ -171,7 +171,7 @@
 
             background: #0a1c2b;
             color: #fff;
-            font-family: 'Cairo', sans-serif;
+            font-family:  Tahoma, sans-serif;
             font-size: 12px;
             outline: none;
         }
@@ -187,7 +187,7 @@
 
             background: #59d7f5;
             color: #071522;
-            font-family: 'Cairo', sans-serif;
+            font-family:  Tahoma, sans-serif;
             font-weight: 800;
             cursor: pointer;
         }
