@@ -1,3 +1,4 @@
+
 @extends('layouts.optifit-user')
 
 @section('title', 'توصيات OptiFit الذكية')
@@ -77,7 +78,8 @@
 
         <p>
             OptiFit بحلل تفضيلاتك المحفوظة بالبروفايل
-            وبيرشحلك النوادي الأكثر توافقًا معها تلقائيًا.
+            وبيقيّم النوادي المعتمدة حسب الأنشطة والمرافق والموقع والميزانية
+            وساعات الدوام.
         </p>
     </div>
 
@@ -108,8 +110,8 @@
     </article>
 
     <article class="apx-mini-stat">
-        <strong>{{ $recommendations->count() }}</strong>
-        <span>نوادٍ متوافقة</span>
+        <strong>{{ $comparisonGyms->count() }}</strong>
+        <span>نوادٍ تم تقييمها</span>
     </article>
 </div>
 
@@ -129,14 +131,13 @@
     </a>
 </section>
 
-@elseif ($recommendations->isEmpty())
+@elseif ($comparisonGyms->isEmpty())
 
 <section class="apx-panel apx-empty">
-    <h2>ما لقينا نادي متوافق حاليًا</h2>
+    <h2>ما في نوادٍ معتمدة للمقارنة حاليًا</h2>
 
     <p>
-        ما في نوادٍ حصلت على نقاط تطابق
-        مع تفضيلاتك المحفوظة.
+        ما في نوادٍ معتمدة متاحة لمقارنتها مع تفضيلاتك الآن.
     </p>
 
     <a class="apx-primary"
@@ -149,13 +150,14 @@
 
 @php
 $bestGym = $recommendations->first();
-$alternatives = $recommendations->skip(1)->take(3);
+$alternatives = $recommendations->skip(1)->take(2);
 @endphp
 
+@if ($bestGym)
 <section class="smart-recommendation">
 
     <span class="apx-eyebrow">
-        🏆 OPTIFIT TOP RECOMMENDATION
+        🏆 #1 OPTIFIT TOP RECOMMENDATION
     </span>
 
     <h2>النادي الأنسب إلك</h2>
@@ -170,9 +172,8 @@ $alternatives = $recommendations->skip(1)->take(3);
     </p>
 
     <p>
-        هذا النادي حصل على أعلى نقاط توافق
-        مع تفضيلاتك المحفوظة من بين
-        النوادي اللي تم تقييمها.
+        هذا النادي حصل على أعلى نقاط توافق بين
+        النوادي التي استوفت شروطك الإلزامية.
     </p>
 
     <div class="smart-price">
@@ -183,7 +184,14 @@ $alternatives = $recommendations->skip(1)->take(3);
 
     <p>
         نقاط التوافق:
-        <strong>{{ $bestGym->match_score }}</strong>
+        <strong>
+            {{ $bestGym->match_score !== null
+                ? number_format($bestGym->match_score, 2) . ' / 100'
+                : 'غير متاح' }}
+        </strong>
+        @if ($bestGym->match_coverage !== null)
+        <span>· تغطية البيانات {{ number_format($bestGym->match_coverage, 0) }}%</span>
+        @endif
     </p>
 
     <h3>✨ ليش اخترنالك هذا النادي؟</h3>
@@ -204,16 +212,25 @@ $alternatives = $recommendations->skip(1)->take(3);
     </a>
 
 </section>
+@else
+<section class="apx-panel apx-empty">
+    <h2>ما في نادي استوفى شروطك الإلزامية</h2>
+    <p>تم تقييم كل النوادي المعتمدة، لكن ما في نتيجة مؤهلة حالياً. عدّل تفضيلاتك وحاول مرة ثانية.</p>
+    <a class="apx-primary"
+        href="{{ route('user.personal') }}">
+        تعديل التفضيلات
+    </a>
+</section>
+@endif
 
 @if ($alternatives->isNotEmpty())
 
 <section class="smart-alternatives">
 
-    <h2>✨ بدائل مناسبة إلك</h2>
+    <h2>✨ أفضل بديلين إلك</h2>
 
     <p>
-        هاي نوادٍ ثانية حصلت على نقاط توافق
-        مع تفضيلاتك، مرتبة بعد الاختيار الأول.
+        تمت مقارنة كل النوادي المعتمدة؛ هاي أفضل نتيجتين مؤهلتين بعد النادي الأنسب، ومرتبتين حسب نقاط التوافق.
     </p>
 
     <div class="apx-cards">
@@ -223,7 +240,7 @@ $alternatives = $recommendations->skip(1)->take(3);
         <article class="smart-alternative-card">
 
             <span class="apx-eyebrow">
-                RECOMMENDED ALTERNATIVE
+                الترتيب #{{ $loop->iteration + 1 }}
             </span>
 
             <h3>{{ $gym->gym_name }}</h3>
@@ -237,13 +254,20 @@ $alternatives = $recommendations->skip(1)->take(3);
 
             <p class="smart-price">
                 {{ $gym->memberships_min_price_jod !== null
-                                ? number_format($gym->memberships_min_price_jod, 2) . ' د.أ'
-                                : 'السعر غير محدد' }}
+                    ? number_format($gym->memberships_min_price_jod, 2) . ' د.أ'
+                    : 'السعر غير محدد' }}
             </p>
 
             <p>
                 نقاط التوافق:
-                <strong>{{ $gym->match_score }}</strong>
+                <strong>
+                    {{ $gym->match_score !== null
+                        ? number_format($gym->match_score, 2) . ' / 100'
+                        : 'غير متاح' }}
+                </strong>
+                @if ($gym->match_coverage !== null)
+                <span>· تغطية البيانات {{ number_format($gym->match_coverage, 0) }}%</span>
+                @endif
             </p>
 
             @if (!empty($gym->match_reasons))

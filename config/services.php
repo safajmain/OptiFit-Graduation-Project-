@@ -40,4 +40,12 @@ return [
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),
         'redirect' => env('GOOGLE_REDIRECT_URI'),
     ],
+
+    'gym_recommendation' => [
+        'url' => env(
+            'GYM_RECOMMENDATION_URL',
+            'http://127.0.0.1:5001'
+        ),
+        'timeout' => env('GYM_RECOMMENDATION_TIMEOUT', 10),
+    ],
 ];

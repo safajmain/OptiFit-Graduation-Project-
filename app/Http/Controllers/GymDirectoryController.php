@@ -5,7 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\Activity;
 use App\Models\Facility;
 use App\Models\Gym;
+use App\Services\GymRecommendationClient;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\RequestException;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -219,7 +222,10 @@ class GymDirectoryController extends Controller
         ));
     }
 
-    public function assistant(Request $request): View
+    public function assistant(
+        Request $request,
+        GymRecommendationClient $recommendationClient
+    ): View
     {
         $coordinates = $request->validate([
             'lat' => ['required_with:lng', 'numeric', 'between:-90,90'],
@@ -233,104 +239,134 @@ class GymDirectoryController extends Controller
 
         $user = $request->user();
         $preference = $user->preferences()->first();
-        $activityNames = $user->preferredActivities()->pluck('activity_name');
-        $facilityNames = $user->preferredFacilities()->pluck('facility_name');
-
+        $activityNames = $user->preferredActivities()
+            ->pluck('activity_name')
+            ->values();
+        $facilityNames = $user->preferredFacilities()
+            ->pluck('facility_name')
+            ->values();
+        $availableTimes = $user->availableTimes()
+            ->get()
+            ->mapWithKeys(fn($time): array => [
+                mb_strtolower($time->day_of_week) => [
+                    'start' => substr((string) $time->start_time, 0, 5),
+                    'end' => substr((string) $time->end_time, 0, 5),
+                ],
+            ]);
+        $preferredLocation = trim((string) $preference?->location);
         $budget = $preference?->max_budget !== null
             ? (float) $preference->max_budget
             : null;
 
-        $location = mb_strtolower(trim((string) $preference?->location));
-
         $hasPreferences = $activityNames->isNotEmpty()
             || $facilityNames->isNotEmpty()
             || $budget !== null
-            || $location !== '';
+            || $preferredLocation !== ''
+            || $availableTimes->isNotEmpty()
+            || $hasSelectedLocation;
 
         $recommendations = collect();
+        $comparisonGyms = collect();
 
         if ($hasPreferences) {
             $gyms = $this->approvedQuery()->get();
+            $recommendationUser = [
+                'preferred_activities' => $activityNames->all(),
+                'preferred_facilities' => $facilityNames->all(),
+                'preferred_location' => $preferredLocation ?: null,
+                'max_budget_jod' => $budget,
+'required_facilities' => [],
+               'location' => $hasSelectedLocation
+                    ? [
+                        'latitude' => $selectedLat,
+                        'longitude' => $selectedLng,
+                    ]
+                    : [],
+                'max_distance_km' => $hasSelectedLocation
+                    ? $radiusKm
+                    : null,
+                'require_max_distance' => $hasSelectedLocation,
+                'available_times' => $availableTimes->all(),
+            ];
 
-            if ($hasSelectedLocation) {
-                $gyms = $gyms->filter(function (Gym $gym) use ($selectedLat, $selectedLng, $radiusKm): bool {
-                    if ($gym->latitude === null || $gym->longitude === null) {
-                        return false;
-                    }
+            $recommendationGyms = $gyms
+                ->map(fn(Gym $gym): array => [
+                    'id' => (int) $gym->gym_id,
+                    'name' => $gym->gym_name,
+                    'city' => $gym->city,
+                    'area' => $gym->area,
+                    'address' => $gym->address,
+                    'activities' => $gym->activities
+                        ->pluck('activity_name')
+                        ->values()
+                        ->all(),
+                    'facilities' => $gym->facilities
+                        ->pluck('facility_name')
+                        ->values()
+                        ->all(),
+                    'latitude' => $gym->latitude !== null
+                        ? (float) $gym->latitude
+                        : null,
+                    'longitude' => $gym->longitude !== null
+                        ? (float) $gym->longitude
+                        : null,
+                    'minimum_price_jod' => $gym->memberships_min_price_jod !== null
+                        ? (float) $gym->memberships_min_price_jod
+                        : null,
+                    'opening_hours' => $gym->workingHours
+                        ->mapWithKeys(fn($hours): array => [
+                            mb_strtolower($hours->day_of_week) => [
+                                'open' => substr((string) $hours->open_time, 0, 5),
+                                'close' => substr((string) $hours->close_time, 0, 5),
+                            ],
+                        ])
+                        ->all(),
+                ])
+                ->values()
+                ->all();
 
-                    $gymLat = (float) $gym->latitude;
-                    $gymLng = (float) $gym->longitude;
-
-                    if ($gymLat < -90 || $gymLat > 90 || $gymLng < -180 || $gymLng > 180) {
-                        return false;
-                    }
-
-                    $latDelta = deg2rad($gymLat - $selectedLat);
-                    $lngDelta = deg2rad($gymLng - $selectedLng);
-                    $a = sin($latDelta / 2) ** 2
-                        + cos(deg2rad($selectedLat)) * cos(deg2rad($gymLat))
-                        * sin($lngDelta / 2) ** 2;
-                    $a = max(0.0, min(1.0, $a));
-                    $distanceKm = 6371 * 2 * atan2(sqrt($a), sqrt(1 - $a));
-
-                    return $distanceKm <= $radiusKm;
-                });
+            try {
+                $response = $recommendationClient->recommend(
+                    $recommendationUser,
+                    $recommendationGyms
+                );
+            } catch (ConnectionException | RequestException $exception) {
+                report($exception);
+                abort(
+                    503,
+                    'خدمة التوصية غير متاحة. شغّل خدمة gym-recommendation ثم حاول مرة أخرى.'
+                );
             }
 
-            $recommendations = $gyms
-                ->map(function (Gym $gym) use ($activityNames, $facilityNames, $budget, $location): Gym {
-                    $matchedActivities = $gym->activities->pluck('activity_name')
-                        ->intersect($activityNames)->values();
-                    $matchedFacilities = $gym->facilities->pluck('facility_name')
-                        ->intersect($facilityNames)->values();
+            $rankedIds = collect($response['ranked_gyms'])
+                ->mapWithKeys(fn(array $result, int $rank): array => [
+                    (int) $result['id'] => [
+                        'rank' => $rank,
+                        'result' => $result,
+                    ],
+                ]);
 
-                    $activityMatches = $matchedActivities->count();
-                    $facilityMatches = $matchedFacilities->count();
-                    $price = $gym->memberships->min('price_jod');
+            $comparisonGyms = $gyms
+                ->filter(fn(Gym $gym): bool => $rankedIds->has((int) $gym->gym_id))
+                ->sortBy(fn(Gym $gym): int => $rankedIds->get((int) $gym->gym_id)['rank'])
+                ->values();
 
-                    $locationMatch = $location !== ''
-                        && collect([$gym->city, $gym->area, $gym->address])
-                        ->filter()
-                        ->contains(fn($value) => str_contains(
-                            mb_strtolower((string) $value),
-                            $location
-                        ));
+            foreach ($comparisonGyms as $gym) {
+                $result = $rankedIds->get((int) $gym->gym_id)['result'];
+                $gym->setAttribute('match_score', $result['final_score']);
+                $gym->setAttribute('match_coverage', $result['coverage']);
+                $gym->setAttribute('match_reasons', $result['reasons']);
+                $gym->setAttribute('match_status', $result['status']);
+            }
 
-                    $budgetMatch = $budget !== null
-                        && $price !== null
-                        && (float) $price <= $budget;
-
-                    $score = ($activityMatches * 3)
-                        + ($facilityMatches * 2)
-                        + ((int) $locationMatch * 2)
-                        + (int) $budgetMatch;
-
-                    $reasons = [];
-                    if ($matchedActivities->isNotEmpty()) {
-                        $reasons[] = 'أنشطة مناسبة: ' . $matchedActivities->implode('، ');
-                    }
-                    if ($matchedFacilities->isNotEmpty()) {
-                        $reasons[] = 'مرافق مناسبة: ' . $matchedFacilities->implode('، ');
-                    }
-                    if ($locationMatch) {
-                        $reasons[] = 'موقع النادي يناسب منطقتك';
-                    }
-                    if ($budgetMatch) {
-                        $reasons[] = 'السعر ضمن ميزانيتك';
-                    }
-
-                    $gym->setAttribute('match_score', $score);
-                    $gym->setAttribute('match_reasons', $reasons);
-
-                    return $gym;
-                })
-                ->filter(fn(Gym $gym) => $gym->match_score > 0)
-                ->sortByDesc('match_score')
+            $recommendations = $comparisonGyms
+                ->filter(fn(Gym $gym): bool => $gym->match_status === 'eligible')
                 ->values();
         }
 
         return view('optifit.user.gyms.assistant', compact(
             'recommendations',
+            'comparisonGyms',
             'preference',
             'activityNames',
             'facilityNames',

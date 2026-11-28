@@ -57,7 +57,12 @@ Route::get('/user/personal', function (\Illuminate\Http\Request $request) {
 
     return view('optifit.user.personal', compact('preference'));
 })->middleware(['auth', 'verified'])->name('user.personal');
+Route::get('/user/recommendations', function (\Illuminate\Http\Request $request) {
+    abort_unless((int) $request->user()->role_id === 1, 403);
 
+    return app(\App\Http\Controllers\GymRecommendationController::class)
+        ->index($request);
+})->middleware(['auth', 'verified'])->name('user.recommendations');
 Route::post('/user/personal', function (\Illuminate\Http\Request $request) {
     abort_unless((int) $request->user()->role_id === 1, 403);
 
