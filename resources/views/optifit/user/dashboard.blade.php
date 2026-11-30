@@ -9,8 +9,10 @@
     <title>لوحة المستخدم | OptiFit APEX</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link href="{{ asset('optifit-apex-assets/css/user-dashboard.css') }}" rel="stylesheet">
+@vite('resources/js/app.js')
+
 </head>
 <body>
     <a class="skip-link" href="#dashboard-main">انتقل إلى المحتوى الرئيسي</a>
@@ -194,7 +196,23 @@
         </dialog>
     @endforeach
 
-    @include('optifit_apex.partials.user-theme-studio')
+         @include('optifit_apex.partials.user-theme-studio')
+
+    @php
+        $userGender = strtolower(trim(
+            auth()->user()?->preferences?->gender ?? ''
+        ));
+
+        $assistantGender = match ($userGender) {
+            'female', 'أنثى', 'انثى' => 'female',
+            default => 'male',
+        };
+    @endphp
+
+    <div id="optifit-robot3d-root"
+         data-gender="{{ $assistantGender }}"
+         data-page="dashboard">
+    </div>
 
     <script defer src="{{ asset('optifit-apex-assets/js/user-dashboard.js') }}"></script>
 </body>

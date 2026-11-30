@@ -1,10 +1,10 @@
 /* OptiFit — Full page styling: facilities.html */
 
-    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap');
     :root { --bg:#0b1219; --bg2:#101a23; --panel:#14212a; --glass:rgba(22,36,45,.69); --glass-strong:rgba(32,47,56,.88); --stroke:rgba(182,211,224,.14); --stroke-soft:rgba(182,211,224,.085); --text:#f8fbfd; --muted:#9badbb; --lime:#b7f600; --lime2:#d5ff60; --amber:#ffbf4d; --red:#ff6b79; --green:#59e6a2; --shadow:0 20px 65px rgba(0,0,0,.28); --radius:20px; }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
-    body { margin:0; min-height:100vh; background:var(--bg); color:var(--text); font-family:Tahoma, Arial, sans-serif; font-size:14px; }
+    body { margin:0; min-height:100vh; background:var(--bg); color:var(--text); font-family:'Tajawal', Arial, sans-serif; font-size:14px; }
     body:before { content:""; position:fixed; inset:0; z-index:-2; pointer-events:none; background:radial-gradient(ellipse 800px 340px at 98% 0%,rgba(127,189,24,.075),transparent 75%), radial-gradient(ellipse 700px 330px at 4% 92%,rgba(14,121,100,.11),transparent 75%), linear-gradient(145deg,#0b1219,#101a22 53%,#0b131c); }
     body:after { content:""; position:fixed; z-index:-1; width:400px; height:400px; bottom:-330px; right:-140px; border:1px solid rgba(181,246,0,.32); box-shadow:0 0 80px 20px rgba(181,246,0,.11); border-radius:50%; pointer-events:none; }
     button,input,select,textarea { font:inherit; }
@@ -27,7 +27,7 @@
     .brand { display:flex; align-items:center; gap:11px; flex-shrink:0; }
     .logo-mark { height:47px; width:43px; display:grid; place-items:center; color:var(--lime); background:linear-gradient(140deg,rgba(183,246,0,.13),transparent 75%); border:1px solid rgba(183,246,0,.3); border-radius:14px; transform:rotate(-5deg); box-shadow:0 0 20px rgba(183,246,0,.06); }
     .logo-mark svg { width:25px; height:25px; transform:rotate(5deg); }
-    .brand-name { letter-spacing:-1px; font-family:Arial,Tahoma,sans-serif; font-size:28px; font-weight:800; direction:ltr; }
+    .brand-name { letter-spacing:-1px; font-family:Arial,'Tajawal',sans-serif; font-size:28px; font-weight:800; direction:ltr; }
     .brand-name span { color:var(--lime); }
     .nav-items { display:flex; gap:clamp(10px,2vw,34px); align-items:center; flex:1; overflow:auto; scrollbar-width:none; }
     .nav-items::-webkit-scrollbar { display:none; }

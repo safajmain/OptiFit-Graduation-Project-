@@ -14,7 +14,7 @@
             margin: 0;
             background: #0d1410;
             color: #fff;
-            font-family: Tahoma, Arial, sans-serif;
+            font-family: 'Tajawal', Arial, sans-serif;
         }
 
         .container {

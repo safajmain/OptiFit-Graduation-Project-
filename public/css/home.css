@@ -254,7 +254,7 @@
  .dash-metric strong {
      display: block;
      direction: ltr;
-     font-family: Tahoma, Arial, sans-serif;
+     font-family: 'Tajawal', Arial, sans-serif;
      font-weight: 700;
      text-align: right;
      font-size: 16px
@@ -292,7 +292,7 @@
  }
 
  .dash-ring b {
-     font-family: Tahoma, Arial, sans-serif;
+     font-family: 'Tajawal', Arial, sans-serif;
      font-size: 24px;
      line-height: 1
  }
@@ -495,7 +495,7 @@
  }
 
  .chart-tag {
-     font-family: Tahoma, Arial, sans-serif;
+     font-family: 'Tajawal', Arial, sans-serif;
      color: #dbf9d2;
      font-size: 12px;
      display: block;
@@ -557,7 +557,7 @@
  }
 
  .about-inner>span {
-     font-family: Tahoma, Arial, sans-serif;
+     font-family: 'Tajawal', Arial, sans-serif;
      font-size: 18px;
      font-weight: 800;
      color: #e8f6e5

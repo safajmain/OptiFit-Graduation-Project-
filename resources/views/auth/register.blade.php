@@ -5,7 +5,7 @@
     <script src="{{ asset('optifit-apex-assets/js/apex-theme.js') }}"></script>
     <title>إنشاء حساب | OptiFit APEX</title>
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link href="{{ asset('optifit-apex-assets/css/apex-shared.css') }}" rel="stylesheet">
     <link href="{{ asset('optifit-apex-assets/css/apex-register.css') }}" rel="stylesheet">
 </head>

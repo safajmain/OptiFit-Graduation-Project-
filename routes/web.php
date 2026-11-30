@@ -1,5 +1,5 @@
 <?php
-
+use App\Http\Controllers\AiAssistantController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Auth\GymOwnerRegistrationController;
 use App\Http\Controllers\AdminGymController;
@@ -375,3 +375,14 @@ Route::middleware(['auth', 'verified', 'role:3'])
 
 require __DIR__ . '/auth.php';
 require __DIR__ . '/optifit_apex_preview.php';
+
+
+Route::middleware(['auth', 'throttle:20,1'])->group(function () {
+
+    Route::post('/api/chat', [AiAssistantController::class, 'chat'])
+        ->name('ai.chat');
+
+    Route::post('/api/smart-popup', [AiAssistantController::class, 'smartPopup'])
+        ->name('ai.smart-popup');
+
+});
