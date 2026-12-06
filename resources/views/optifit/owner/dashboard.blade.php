@@ -1,8 +1,18 @@
+ 
 @php
-$gyms = collect($live['gyms']);
-$statusLabels = ['pending'=>'قيد المراجعة','approved'=>'معتمد','rejected'=>'مرفوض'];
-$ownerInitial = mb_strtoupper(mb_substr(trim($live['user']['name']), 0, 1));
+    $gyms = collect($live['gyms']);
+
+    $statusLabels = [
+        'pending' => 'قيد المراجعة',
+        'approved' => 'معتمد',
+        'rejected' => 'مرفوض'
+    ];
+
+    $ownerInitial = mb_strtoupper(
+        mb_substr(trim($live['user']['name']), 0, 1)
+    );
 @endphp
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-apx-theme="volt">
 
@@ -10,145 +20,1112 @@ $ownerInitial = mb_strtoupper(mb_substr(trim($live['user']['name']), 0, 1));
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0d120f">
+
     <script src="{{ asset('optifit-apex-assets/js/apex-theme.js') }}"></script>
-    <title>لوحة صاحب النادي | OptiFit APEX</title>
+
+    <title>لوحة التحكم | OptiFit</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
     <link href="{{ asset('optifit-apex-assets/css/apex-shared.css') }}" rel="stylesheet">
     <link href="{{ asset('optifit-apex-assets/css/apex-role-dashboard.css') }}" rel="stylesheet">
+
+    <style>
+
+        /* Page */
+
+        .owner-page {
+            font-family: 'Tajawal', sans-serif;
+            background:
+                radial-gradient(
+                    ellipse at 15% 0%,
+                    color-mix(in srgb, var(--apx-a) 9%, transparent),
+                    transparent 45%
+                ),
+                var(--apx-bg);
+            min-height: 100vh;
+        }
+
+        .owner-page .apx-role-layout {
+            grid-template-columns: 245px minmax(0, 1fr);
+        }
+
+        /* Sidebar */
+
+        .owner-page .apx-role-sidebar {
+            padding: 30px 20px;
+            background: color-mix(
+                in srgb,
+                var(--apx-side) 85%,
+                transparent
+            );
+            backdrop-filter: blur(25px);
+        }
+
+        .owner-page .apx-role-nav {
+            gap: 8px;
+        }
+
+        .owner-page .apx-role-nav a {
+            min-height: 48px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .owner-page .apx-role-nav a.is-active {
+            color: var(--apx-a);
+            background: color-mix(
+                in srgb,
+                var(--apx-a) 10%,
+                transparent
+            );
+            border-color: color-mix(
+                in srgb,
+                var(--apx-a) 15%,
+                transparent
+            );
+        }
+
+        .owner-page .apx-role-avatar {
+            border-radius: 50%;
+        }
+
+        /* Header */
+
+        .owner-page .apx-role-topbar {
+            height: 75px;
+            padding: 0 32px;
+            background: transparent;
+            backdrop-filter: blur(20px);
+        }
+
+        .owner-page .apx-role-content {
+            max-width: 1450px;
+            padding: 32px;
+        }
+
+        .owner-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .owner-heading h1 {
+            font-size: 30px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .owner-heading p {
+            color: var(--apx-muted);
+            font-size: 15px;
+            margin: 7px 0 0;
+        }
+
+        .owner-add-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 44px;
+            padding: 10px 20px;
+            border-radius: 11px;
+            background: var(--apx-a);
+            color: #101510;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .2s ease;
+        }
+
+        .owner-add-button:hover {
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+        }
+
+        .owner-add-button svg {
+            width: 19px;
+            height: 19px;
+        }
+
+        /* Glass Cards */
+
+        .owner-glass {
+            background: linear-gradient(
+                135deg,
+                color-mix(
+                    in srgb,
+                    var(--apx-raised) 75%,
+                    transparent
+                ),
+                color-mix(
+                    in srgb,
+                    var(--apx-surface) 65%,
+                    transparent
+                )
+            );
+
+            border: 1px solid color-mix(
+                in srgb,
+                var(--apx-a) 9%,
+                var(--apx-border)
+            );
+
+            border-radius: 22px;
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, .12);
+        }
+
+        /* Overview */
+
+        .owner-overview {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 20px;
+            margin-bottom: 36px;
+        }
+
+        .owner-total-card {
+            position: relative;
+            overflow: hidden;
+            padding: 26px;
+            min-height: 245px;
+            display: flex;
+            flex-direction: column;
+
+            background:
+                radial-gradient(
+                    ellipse at top left,
+                    color-mix(
+                        in srgb,
+                        var(--apx-a) 17%,
+                        transparent
+                    ),
+                    transparent 75%
+                ),
+                var(--apx-surface);
+        }
+
+        .owner-total-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .owner-total-head h2 {
+            font-size: 16px;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .owner-icon {
+            width: 43px;
+            height: 43px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+
+            background: color-mix(
+                in srgb,
+                var(--apx-a) 9%,
+                transparent
+            );
+
+            color: var(--apx-a);
+        }
+
+        .owner-icon svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        .owner-total-number {
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin: 14px 0;
+        }
+
+        .owner-total-footer {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: auto;
+            padding-top: 18px;
+            border-top: 1px solid var(--apx-border);
+        }
+
+        .owner-total-footer div {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .owner-total-footer span {
+            color: var(--apx-muted);
+            font-size: 14px;
+        }
+
+        .owner-total-footer strong {
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        /* Other Statistics */
+
+        .owner-metrics {
+            padding: 10px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .owner-metric {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 0;
+        }
+
+        .owner-metric + .owner-metric {
+            border-top: 1px solid var(--apx-border);
+        }
+
+        .owner-metric-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .owner-metric-info h3 {
+            font-size: 15px;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .owner-metric-info p {
+            color: var(--apx-muted);
+            font-size: 12px;
+            margin: 4px 0 0;
+        }
+
+        .owner-metric-value {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        /* Gyms Section */
+
+        .owner-section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .owner-section-head h2 {
+            font-size: 23px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .owner-section-head a {
+            color: var(--apx-a);
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .owner-gyms-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                2, minmax(0, 1fr)
+            );
+            gap: 20px;
+        }
+
+        /* Gym Card */
+
+        .owner-gym {
+            padding: 24px;
+            min-width: 0;
+            transition: border-color .25s ease;
+        }
+
+        .owner-gym:hover {
+            border-color: color-mix(
+                in srgb,
+                var(--apx-a) 35%,
+                var(--apx-border)
+            );
+        }
+
+        .owner-gym-header {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 24px;
+        }
+
+        .owner-gym-avatar {
+            width: 54px;
+            height: 54px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 16px;
+
+            background: color-mix(
+                in srgb,
+                var(--apx-a) 10%,
+                transparent
+            );
+
+            color: var(--apx-a);
+        }
+
+        .owner-gym-avatar svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        .owner-gym-name {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .owner-gym-name h3 {
+            margin: 0 0 5px;
+            font-size: 21px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .owner-gym-name p {
+            margin: 0;
+            font-size: 13px;
+            color: var(--apx-muted);
+        }
+
+        .owner-gym .apx-status-badge {
+            height: auto;
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* Progress */
+
+        .owner-progress {
+            padding: 16px;
+            border-radius: 14px;
+            background: color-mix(
+                in srgb,
+                var(--apx-bg) 40%,
+                transparent
+            );
+            margin-bottom: 20px;
+        }
+
+        .owner-progress-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .owner-progress-head span {
+            color: var(--apx-muted);
+        }
+
+        .owner-progress-head strong {
+            color: var(--apx-a);
+        }
+
+        .owner-progress-track {
+            height: 6px;
+            border-radius: 10px;
+            background: var(--apx-border);
+            overflow: hidden;
+        }
+
+        .owner-progress-track i {
+            display: block;
+            height: 100%;
+            border-radius: 10px;
+            background: var(--apx-a);
+        }
+
+        /* Gym Information */
+
+        .owner-gym-details {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .owner-detail {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            font-size: 14px;
+        }
+
+        .owner-detail span {
+            color: var(--apx-muted);
+        }
+
+        .owner-detail strong {
+            font-weight: 500;
+            text-align: end;
+            overflow-wrap: anywhere;
+        }
+
+        .owner-gym-numbers {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .owner-gym-number {
+            padding: 15px;
+            border: 1px solid var(--apx-border);
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .owner-gym-number strong {
+            display: block;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .owner-gym-number span {
+            color: var(--apx-muted);
+            font-size: 13px;
+        }
+
+        .owner-edit-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            width: 100%;
+            min-height: 45px;
+            margin-top: 20px;
+            border: 1px solid var(--apx-border);
+            border-radius: 11px;
+            color: var(--apx-text);
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: .2s ease;
+        }
+
+        .owner-edit-button:hover {
+            background: color-mix(
+                in srgb,
+                var(--apx-a) 8%,
+                transparent
+            );
+            border-color: var(--apx-a);
+            color: var(--apx-a);
+        }
+
+        .owner-edit-button svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .owner-empty {
+            padding: 45px 20px;
+            text-align: center;
+        }
+
+        .owner-empty p {
+            color: var(--apx-muted);
+            margin-bottom: 22px;
+        }
+
+        .owner-mobile-nav {
+            display: none;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 1150px) {
+
+            .owner-overview {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .owner-gyms-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 780px) {
+
+            .owner-page .apx-role-layout {
+                display: block;
+            }
+
+            .owner-page .apx-role-content {
+                padding: 22px 16px 100px;
+            }
+
+            .owner-page .apx-role-topbar {
+                padding: 0 16px;
+            }
+
+            .owner-heading h1 {
+                font-size: 24px;
+            }
+
+            .owner-heading p {
+                font-size: 13px;
+            }
+
+            .owner-overview {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .owner-total-card {
+                min-height: 210px;
+            }
+
+            .owner-gym {
+                padding: 18px;
+            }
+
+            .owner-mobile-nav {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                position: fixed;
+                bottom: 0;
+                right: 0;
+                left: 0;
+                z-index: 30;
+                padding: 12px 8px;
+                background: var(--apx-side);
+                border-top: 1px solid var(--apx-border);
+            }
+
+            .owner-mobile-nav a {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 6px;
+                font-size: 11px;
+                color: var(--apx-muted);
+                text-decoration: none;
+            }
+
+            .owner-mobile-nav a.is-active {
+                color: var(--apx-a);
+            }
+
+            .owner-mobile-nav svg {
+                width: 21px;
+                height: 21px;
+            }
+        }
+
+        @media (max-width: 460px) {
+
+            .owner-heading {
+                flex-wrap: wrap;
+            }
+
+            .owner-gym-header {
+                flex-wrap: wrap;
+            }
+
+            .owner-total-card {
+                padding: 20px;
+            }
+
+            .owner-metrics {
+                padding: 6px 18px;
+            }
+        }
+
+    </style>
 </head>
 
-<body class="apx-role-page">@include('optifit_apex.partials.icons')<a class="apx-skip" href="#role-content">انتقل إلى محتوى اللوحة</a>
+<body class="apx-role-page owner-page">
+
+    @include('optifit_apex.partials.icons')
+
+    <a class="apx-skip" href="#role-content">
+        انتقل إلى محتوى اللوحة
+    </a>
+
     <div class="apx-role-layout">
-        <aside class="apx-role-sidebar"><a class="apx-brand" href="{{ route('dashboard') }}"><span class="apx-brand-mark"><svg>
-                        <use href="#apx-dumbbell" />
-                    </svg></span><span>OPTI<span>FIT</span> <small>OWNER</small></span></a>
+
+        <!-- Sidebar -->
+
+        <aside class="apx-role-sidebar">
+
+            <a class="apx-brand" href="{{ route('dashboard') }}">
+                <span class="apx-brand-mark">
+                    <svg>
+                        <use href="#apx-dumbbell"/>
+                    </svg>
+                </span>
+
+                <span>OPTI<span>FIT</span></span>
+            </a>
 
             <nav class="apx-role-nav" aria-label="تنقل صاحب النادي">
-                <a class="is-active" href="#overview" aria-current="page">
-                    <svg>
-                        <use href="#apx-home" />
-                    </svg>
-                    نظرة عامة
+
+                <a class="is-active" href="{{ route('dashboard') }}" aria-current="page">
+                    <svg><use href="#apx-home"/></svg>
+                    لوحة التحكم
                 </a>
 
                 <a href="{{ route('owner.gyms.index') }}">
-                    <svg>
-                        <use href="#apx-building" />
-                    </svg>
+                    <svg><use href="#apx-building"/></svg>
                     إدارة النوادي
                 </a>
 
                 <a href="{{ route('owner.gyms.create') }}">
-                    <svg>
-                        <use href="#apx-plus" />
-                    </svg>
-                    إضافة نادٍ
+                    <svg><use href="#apx-plus"/></svg>
+                    إضافة نادي
                 </a>
 
                 <a href="{{ route('owner.profile.edit') }}">
-                    <svg>
-                        <use href="#apx-user" />
-                    </svg>
+                    <svg><use href="#apx-user"/></svg>
                     ملفي الشخصي
                 </a>
+
             </nav>
+
             <div class="apx-role-sidebar-footer">
-                <div class="apx-role-profile"><span class="apx-role-avatar">{{ $ownerInitial }}</span>
-                    <div><strong>{{ $live['user']['name'] }}</strong><small>{{ $live['user']['email'] }}</small></div>
+
+                <div class="apx-role-profile">
+
+                    <span class="apx-role-avatar">
+                        {{ $ownerInitial }}
+                    </span>
+
+                    <div>
+                        <strong>{{ $live['user']['name'] }}</strong>
+                        <small>{{ $live['user']['email'] }}</small>
+                    </div>
+
                 </div>
-                <form method="POST" action="{{ route('logout') }}">@csrf<button class="apx-secondary apx-role-logout" type="submit"><svg>
-                            <use href="#apx-logout" />
-                        </svg>تسجيل الخروج</button></form>
+
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+
+                    <button class="apx-secondary apx-role-logout" type="submit">
+                        <svg><use href="#apx-logout"/></svg>
+                        تسجيل الخروج
+                    </button>
+
+                </form>
+
             </div>
+
         </aside>
+
+        <!-- Main -->
+
         <div class="apx-role-main">
-            <header class="apx-role-topbar"><a class="apx-brand apx-mobile-brand" href="{{ route('dashboard') }}"><span class="apx-brand-mark"><svg>
-                            <use href="#apx-dumbbell" />
-                        </svg></span><span>OPTI<span>FIT</span></span></a>
-                <div class="apx-role-topbar-title"><small>مساحة صاحب النادي</small><strong>إدارة البيانات المسجلة</strong></div>
-                <div class="apx-role-actions"><button class="apx-secondary" type="button" data-apx-theme-open><svg>
-                            <use href="#apx-palette" />
-                        </svg>المظهر</button>
-                    <form method="POST" action="{{ route('logout') }}">@csrf<button class="apx-icon-button" type="submit" aria-label="تسجيل الخروج"><svg>
-                                <use href="#apx-logout" />
-                            </svg></button></form>
+
+            <header class="apx-role-topbar">
+
+                <a class="apx-brand apx-mobile-brand" href="{{ route('dashboard') }}">
+
+                    <span class="apx-brand-mark">
+                        <svg><use href="#apx-dumbbell"/></svg>
+                    </span>
+
+                    <span>OPTI<span>FIT</span></span>
+
+                </a>
+
+                <div class="apx-role-topbar-title">
+                    <strong>صاحب النادي</strong>
                 </div>
+
+                <div class="apx-role-actions">
+
+                    <button
+                        class="apx-icon-button"
+                        type="button"
+                        data-apx-theme-open
+                        aria-label="تغيير المظهر">
+
+                        <svg><use href="#apx-palette"/></svg>
+
+                    </button>
+
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+
+                        <button
+                            class="apx-icon-button"
+                            type="submit"
+                            aria-label="تسجيل الخروج">
+
+                            <svg><use href="#apx-logout"/></svg>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
             </header>
+
             <main id="role-content" class="apx-role-content">
-                <section id="overview" class="apx-role-hero">
-                    <div><span class="apx-eyebrow">OWNER COMMAND CENTER</span>
-                        <h1>ناديك. بيانات حقيقية.</h1>
-                        <p>هذه اللوحة تقرأ نوادي حسابك وحالة اعتمادها ومعلوماتها المرتبطة مباشرة من Laravel وMySQL.</p>
-                    </div><a class="apx-secondary" href="{{ route('owner.gyms.create') }}"><svg>
-                            <use href="#apx-plus" />
-                        </svg>إضافة نادٍ</a>
+
+                <!-- Heading -->
+
+                <section class="owner-heading">
+
+                    <div>
+                        <h1>لوحة التحكم</h1>
+                        <p>مرحباً، {{ $live['user']['name'] }}</p>
+                    </div>
+
+                    <a class="owner-add-button" href="{{ route('owner.gyms.create') }}">
+                        <svg><use href="#apx-plus"/></svg>
+                        إضافة نادي
+                    </a>
+
                 </section>
-                <section class="apx-stats" aria-label="إحصاءات النوادي">
-                    <article class="apx-stat">
-                        <div class="apx-stat-head">إجمالي النوادي<span><svg>
-                                    <use href="#apx-building" />
-                                </svg></span></div>
-                        <div class="apx-stat-value">{{ $gyms->count() }}</div>
-                        <div class="apx-stat-hint">نوادٍ مرتبطة بحسابك</div>
+
+                <!-- Statistics -->
+
+                <section class="owner-overview" aria-label="إحصاءات النوادي">
+
+                    <article class="owner-glass owner-total-card">
+
+                        <div class="owner-total-head">
+
+                            <h2>إجمالي النوادي</h2>
+
+                            <span class="owner-icon">
+                                <svg><use href="#apx-building"/></svg>
+                            </span>
+
+                        </div>
+
+                        <div class="owner-total-number">
+                            {{ $gyms->count() }}
+                        </div>
+
+                        <div class="owner-total-footer">
+
+                            <div>
+                                <span>معتمدة</span>
+                                <strong>
+                                    {{ $gyms->where('status', 'approved')->count() }}
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>مرفوضة</span>
+                                <strong>
+                                    {{ $gyms->where('status', 'rejected')->count() }}
+                                </strong>
+                            </div>
+
+                        </div>
+
                     </article>
-                    <article class="apx-stat">
-                        <div class="apx-stat-head">قيد المراجعة<span><svg>
-                                    <use href="#apx-clock" />
-                                </svg></span></div>
-                        <div class="apx-stat-value">{{ $gyms->where('status','pending')->count() }}</div>
-                        <div class="apx-stat-hint">بانتظار مراجعة الإدارة</div>
+
+                    <article class="owner-glass owner-metrics">
+
+                        <div class="owner-metric">
+
+                            <span class="owner-icon">
+                                <svg><use href="#apx-clock"/></svg>
+                            </span>
+
+                            <div class="owner-metric-info">
+                                <h3>قيد المراجعة</h3>
+                            </div>
+
+                            <strong class="owner-metric-value">
+                                {{ $gyms->where('status', 'pending')->count() }}
+                            </strong>
+
+                        </div>
+
+                        <div class="owner-metric">
+
+                            <span class="owner-icon">
+                                <svg><use href="#apx-star"/></svg>
+                            </span>
+
+                            <div class="owner-metric-info">
+
+                                <h3>التقييمات</h3>
+
+                                <p>
+                                    متوسط التقييم
+                                    {{ $live['ownerStats']['average_rating'] ?? 0 }}
+                                    من 5
+                                </p>
+
+                            </div>
+
+                            <strong class="owner-metric-value">
+                                {{ $live['ownerStats']['reviews'] ?? 0 }}
+                            </strong>
+
+                        </div>
+
+                        <div class="owner-metric">
+
+                            <span class="owner-icon">
+                                <svg><use href="#apx-heart"/></svg>
+                            </span>
+
+                            <div class="owner-metric-info">
+                                <h3>مرات الحفظ</h3>
+                            </div>
+
+                            <strong class="owner-metric-value">
+                                {{ $live['ownerStats']['favorites'] ?? 0 }}
+                            </strong>
+
+                        </div>
+
                     </article>
-                    <article class="apx-stat">
-                        <div class="apx-stat-head">التقييمات<span><svg>
-                                    <use href="#apx-star" />
-                                </svg></span></div>
-                        <div class="apx-stat-value">{{ $live['ownerStats']['reviews'] ?? 0 }}</div>
-                        <div class="apx-stat-hint">متوسط {{ $live['ownerStats']['average_rating'] ?? 0 }} من 5</div>
-                    </article>
-                    <article class="apx-stat">
-                        <div class="apx-stat-head">مرات الحفظ<span><svg>
-                                    <use href="#apx-heart" />
-                                </svg></span></div>
-                        <div class="apx-stat-value">{{ $live['ownerStats']['favorites'] ?? 0 }}</div>
-                        <div class="apx-stat-hint">من المستخدمين الحقيقيين</div>
-                    </article>
+
                 </section>
-                <section id="gyms" class="apx-panel">
-                    <header class="apx-panel-head">
-                        <div>
-                            <h2>نواديّ</h2>
-                            <p>المعلومات الفعلية المحفوظة لهذا الحساب.</p>
-                        </div><span class="apx-count">{{ $gyms->count() }} نادي</span>
+
+                <!-- My Gyms -->
+
+                <section id="gyms">
+
+                    <header class="owner-section-head">
+
+                        <h2>نواديّ</h2>
+
+                        <a href="{{ route('owner.gyms.index') }}">
+                            عرض جميع النوادي
+                        </a>
+
                     </header>
-                    @if($gyms->isEmpty())<div class="apx-empty-state"><svg>
-                            <use href="#apx-building" />
-                        </svg><strong>لا توجد نوادٍ مرتبطة بهذا الحساب.</strong></div>@else<div class="apx-gym-grid">@foreach($gyms as $gym) @php($extra = $live['ownerExtras'][$gym['id']] ?? [])
-                        <article class="apx-gym-card" id="gym-{{ $gym['id'] }}">
-                            <div class="apx-gym-card-top">
-                                <div>
-                                    <h3>{{ $gym['name'] }}</h3>
-                                    <p>{{ $extra['city'] ?? '' }}{{ filled($gym['area']) ? ' · '.$gym['area'] : '' }}</p>
-                                </div><span class="apx-status-badge {{ $gym['status'] }}">{{ $statusLabels[$gym['status']] ?? $gym['status'] }}</span>
-                            </div>
-                            <div class="apx-completion"><span><i style="width:{{ $gym['complete'] }}%"></i></span><small>{{ $gym['complete'] }}% مكتمل</small></div>
-                            <div class="apx-detail-list">
-                                <div class="apx-detail-row"><span>العنوان</span><strong>{{ $extra['address'] ?: 'غير مضاف' }}</strong></div>
-                                <div class="apx-detail-row"><span>الهاتف</span><strong dir="ltr">{{ $gym['phone'] ?: '—' }}</strong></div>
-                                <div class="apx-detail-row"><span>الاشتراكات</span><strong>{{ count($extra['memberships'] ?? []) }}</strong></div>
-                                <div class="apx-detail-row"><span>ساعات العمل</span><strong>{{ count($extra['hours'] ?? []) }}</strong></div>
-                            </div>
-                            @if(!empty($extra['activities']) || !empty($extra['facilities']))<div class="apx-chip-list">@foreach(array_slice(array_merge($extra['activities'] ?? [], $extra['facilities'] ?? []),0,6) as $item)<span class="apx-chip">{{ $item }}</span>@endforeach</div>@endif<a class="apx-secondary" href="{{ route('owner.gyms.edit', $gym['id']) }}"><svg>
-                                    <use href="#apx-edit" />
-                                </svg>إدارة كل البيانات</a>
-                        </article>@endforeach
-                    </div>@endif
+
+                    @if($gyms->isEmpty())
+
+                        <div class="owner-glass owner-empty">
+
+                            <h3>لا توجد نوادي</h3>
+
+                            <p>لم تقم بإضافة أي نادي بعد.</p>
+
+                            <a class="owner-add-button" href="{{ route('owner.gyms.create') }}">
+                                إضافة نادي
+                            </a>
+
+                        </div>
+
+                    @else
+
+                        <div class="owner-gyms-grid">
+
+                            @foreach($gyms as $gym)
+
+                                @php
+                                    $extra = $live['ownerExtras'][$gym['id']] ?? [];
+
+                                    $completion = max(
+                                        0,
+                                        min(100, (float) ($gym['complete'] ?? 0))
+                                    );
+                                @endphp
+
+                                <article class="owner-glass owner-gym" id="gym-{{ $gym['id'] }}">
+
+                                    <div class="owner-gym-header">
+
+                                        <span class="owner-gym-avatar">
+                                            <svg><use href="#apx-dumbbell"/></svg>
+                                        </span>
+
+                                        <div class="owner-gym-name">
+
+                                            <h3>{{ $gym['name'] }}</h3>
+
+                                            <p>
+                                                {{ $extra['city'] ?? '' }}
+
+                                                {{ filled($gym['area'] ?? null) ? ' · '.$gym['area'] : '' }}
+                                            </p>
+
+                                        </div>
+
+                                        <span class="apx-status-badge {{ $gym['status'] }}">
+
+                                            {{ $statusLabels[$gym['status']] ?? $gym['status'] }}
+
+                                        </span>
+
+                                    </div>
+
+                                    <!-- Completion -->
+
+                                    <div class="owner-progress">
+
+                                        <div class="owner-progress-head">
+
+                                            <span>اكتمال بيانات النادي</span>
+
+                                            <strong>{{ $completion }}%</strong>
+
+                                        </div>
+
+                                        <div class="owner-progress-track">
+
+                                            <i @style(['width: '.$completion.'%'])></i>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- Information -->
+
+                                    <div class="owner-gym-details">
+
+                                        <div class="owner-detail">
+
+                                            <span>العنوان</span>
+
+                                            <strong>
+                                                {{ ($extra['address'] ?? '') ?: 'غير مضاف' }}
+                                            </strong>
+
+                                        </div>
+
+                                        <div class="owner-detail">
+
+                                            <span>الهاتف</span>
+
+                                            <strong dir="ltr">
+                                                {{ ($gym['phone'] ?? '') ?: '—' }}
+                                            </strong>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="owner-gym-numbers">
+
+                                        <div class="owner-gym-number">
+
+                                            <strong>
+                                                {{ count($extra['memberships'] ?? []) }}
+                                            </strong>
+
+                                            <span>الاشتراكات</span>
+
+                                        </div>
+
+                                        <div class="owner-gym-number">
+
+                                            <strong>
+                                                {{ count($extra['hours'] ?? []) }}
+                                            </strong>
+
+                                            <span>ساعات العمل</span>
+
+                                        </div>
+
+                                    </div>
+
+                                    @if(!empty($extra['activities']) || !empty($extra['facilities']))
+
+                                        <div class="apx-chip-list">
+
+                                            @foreach(array_slice(array_merge($extra['activities'] ?? [], $extra['facilities'] ?? []), 0, 6) as $item)
+
+                                                <span class="apx-chip">
+                                                    {{ $item }}
+                                                </span>
+
+                                            @endforeach
+
+                                        </div>
+
+                                    @endif
+
+                                    <a
+                                        class="owner-edit-button"
+                                        href="{{ route('owner.gyms.edit', $gym['id']) }}">
+
+                                        <svg><use href="#apx-edit"/></svg>
+
+                                        تعديل بيانات النادي
+
+                                    </a>
+
+                                </article>
+
+                            @endforeach
+
+                        </div>
+
+                    @endif
+
                 </section>
-                <section id="details" class="apx-note"><strong>إدارة متكاملة:</strong> الإضافة والتعديل والمرافق والأنشطة والاشتراكات والساعات والصور مرتبطة مباشرة بقاعدة MySQL وتتحقق من ملكية النادي على الخادم.</section>
+
             </main>
+
         </div>
-    </div>@include('optifit_apex.partials.theme-studio')<script defer src="{{ asset('optifit-apex-assets/js/apex-shared.js') }}"></script>
+
+    </div>
+
+    <!-- Mobile Navigation -->
+
+    <nav class="owner-mobile-nav" aria-label="التنقل على الهاتف">
+
+        <a class="is-active" href="{{ route('dashboard') }}" aria-current="page">
+            <svg><use href="#apx-home"/></svg>
+            لوحة التحكم
+        </a>
+
+        <a href="{{ route('owner.gyms.index') }}">
+            <svg><use href="#apx-building"/></svg>
+            النوادي
+        </a>
+
+        <a href="{{ route('owner.gyms.create') }}">
+            <svg><use href="#apx-plus"/></svg>
+            إضافة نادي
+        </a>
+
+        <a href="{{ route('owner.profile.edit') }}">
+            <svg><use href="#apx-user"/></svg>
+            حسابي
+        </a>
+
+    </nav>
+
+    @include('optifit_apex.partials.theme-studio')
+
+    <script defer src="{{ asset('optifit-apex-assets/js/apex-shared.js') }}"></script>
+
 </body>
 
 </html>

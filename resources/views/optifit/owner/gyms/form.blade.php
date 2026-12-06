@@ -1,24 +1,40 @@
-@php($editing = $gym->exists)
+ @php($editing = $gym->exists)
+
 @extends('layouts.optifit-apex')
-@section('title', ($editing ? 'إدارة '.$gym->gym_name : 'إضافة نادٍ').' | OptiFit APEX')
-@section('eyebrow', $editing ? 'OWNER / MANAGE GYM' : 'OWNER / NEW GYM')
-@section('page-heading', $editing ? $gym->gym_name : 'إضافة نادٍ')
-@section('actions')<a class="apx-secondary" href="{{ route('owner.gyms.index') }}">كل النوادي</a>@endsection
+
+@section('title', ($editing ? 'تعديل '.$gym->gym_name : 'اضافه نادي').' | OptiFit')
+
+@section('eyebrow', '')
+
+@section('page-heading', $editing ? $gym->gym_name : ' أضافة نادي ')
+
+@section('actions')
+    <a class="apx-secondary" href="{{ route('owner.gyms.index') }}">
+        كل النوادي
+    </a>
+@endsection
+
 @section('content')
 
 <section class="apx-page-hero">
-    <div>
-        <span class="apx-eyebrow">{{ $editing ? 'GYM OPERATIONS CENTER' : 'BUILD YOUR PRESENCE' }}</span>
-        <h1>{{ $editing ? 'حدّث ناديك.' : 'أضف ناديك.' }} <em>بدقة.</em></h1>
-        <p>{{ $editing ? 'كل تعديل جوهري أو تحديث للمرافق يعيد الطلب للمراجعة لحماية جودة البيانات.' : 'ابدأ بالمعلومات الأساسية والوثائق الرسمية، ثم أضف الأنشطة والمرافق والأسعار والصور.' }}</p>
-    </div>
-    @if($editing)
-    <span class="apx-status-chip {{ $gym->verification_status }}">
-        {{ ['pending'=>'قيد المراجعة','approved'=>'معتمد','rejected'=>'مرفوض'][$gym->verification_status] ?? $gym->verification_status }}
-    </span>
-    @endif
-</section>
 
+    <div>
+        <h1>{{ $editing ? 'تعديل بيانات النادي' : 'إضافة نادي جديد' }}</h1>
+    </div>
+
+    @if($editing)
+
+        <span class="apx-status-chip {{ $gym->verification_status }}">
+            {{ [
+                'pending' => 'قيد المراجعة',
+                'approved' => 'معتمد',
+                'rejected' => 'مرفوض'
+            ][$gym->verification_status] ?? $gym->verification_status }}
+        </span>
+
+    @endif
+
+</section>
 <section class="apx-panel">
     <header class="apx-panel-head">
         <div>

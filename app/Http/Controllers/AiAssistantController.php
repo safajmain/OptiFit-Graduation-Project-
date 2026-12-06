@@ -72,11 +72,7 @@ class AiAssistantController extends Controller
             }
 
             $status = $response->status();
-
-            return response()->json([
-                'message' => 'تعذر الحصول على رد من المساعد الذكي.',
-            ], in_array($status, [422, 429, 503]) ? $status : 502);
-
+ 
         } catch (ConnectionException $e) {
 
             return response()->json([
@@ -147,10 +143,11 @@ class AiAssistantController extends Controller
         }
 
         $status = $response->status();
-
-        return response()->json([
-            'message' => 'تعذر الحصول على الرسالة الذكية.',
-        ], in_array($status, [422, 429, 503]) ? $status : 502);
+return response()->json([
+    'message' => 'تعذر الحصول على الرسالة الذكية.',
+    'ai_status' => $status,
+    'ai_error' => $response->json() ?? $response->body(),
+], in_array($status, [422, 429, 503]) ? $status : 502);
 
     } catch (ConnectionException $e) {
 

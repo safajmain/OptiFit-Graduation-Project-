@@ -22,12 +22,12 @@
     @php
     $roleId = (int) auth()->user()->role_id;
     $nav = match ($roleId) {
-    2 => [
-    ['dashboard', 'apx-home', 'لوحة المالك'],
+   2 => [
+    ['dashboard', 'apx-home', 'لوحة التحكم'],
     ['owner.gyms.index', 'apx-building', 'إدارة النوادي'],
-    ['owner.gyms.create', 'apx-plus', 'إضافة نادٍ'],
+    ['owner.gyms.create', 'apx-plus', 'إضافة نادي'],
     ['owner.profile.edit', 'apx-user', 'ملفي الشخصي'],
-    ],
+],
     3 => [
     ['dashboard', 'apx-home', 'لوحة الإدارة'],
     ['admin.gyms.index', 'apx-shield', 'مراجعة النوادي'],
@@ -47,7 +47,7 @@
         <aside class="apx-feature-sidebar">
             <a class="apx-brand" href="{{ route('dashboard') }}"><span class="apx-brand-mark"><svg>
                         <use href="#apx-dumbbell" />
-                    </svg></span><span>OPTI<span>FIT</span> <small>APEX</small></span></a>
+                    </svg></span> <span>OPTI<span>FIT</span></span></a>
             <nav class="apx-feature-nav" aria-label="التنقل الرئيسي">
                 @foreach($nav as [$routeName, $icon, $label])
                 <a href="{{ route($routeName) }}" class="{{ request()->routeIs($routeName) || request()->routeIs($routeName.'.*') ? 'is-active' : '' }}">
