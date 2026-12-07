@@ -6,7 +6,7 @@
 <section class="apx-page-hero">
     <div><span class="apx-eyebrow">SIDE BY SIDE</span>
         <h1>قارن قبل أن <em>تقرر.</em></h1>
-        <p>اختر حتى ثلاثة نوادٍ معتمدة وقارن السعر والتقييم والمرافق والأنشطة.</p>
+        <p>اختر حتى ثلاثة نوادي معتمدة وقارن السعر والتقييم والمرافق والأنشطة.</p>
     </div>
 </section>
 <section class="apx-panel">

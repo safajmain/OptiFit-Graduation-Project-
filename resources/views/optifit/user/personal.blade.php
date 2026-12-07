@@ -9,8 +9,7 @@
         <div>
             <span class="apx-eyebrow">PERSONAL PROFILE</span>
             <h2>المعلومات الأساسية</h2>
-            <p>جميع الحقول مطلوبة وتُحفظ في ملفك داخل قاعدة البيانات.</p>
-        </div>
+         </div>
         <span class="apx-count">1 / 4</span>
     </header>
 

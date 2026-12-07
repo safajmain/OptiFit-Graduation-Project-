@@ -3,10 +3,12 @@
 @section('eyebrow', 'USER / ACCOUNT')
 @section('page-heading', 'إعدادات الحساب')
 @section('content')
-<section class="apx-page-hero"><div><span class="apx-eyebrow">ACCOUNT CONTROL</span><h1>حسابك، <em>بأمان.</em></h1><p>حدّث الاسم والبريد وكلمة المرور عبر Laravel Breeze نفسه، دون تغيير نظام المصادقة.</p></div></section>
+<section class="apx-page-hero"><div><span class="apx-eyebrow">ACCOUNT CONTROL</span><h1>حسابك، <em>بأمان.</em></h1>
+ </div></section>
 <div class="profile-settings-grid">
     <section class="apx-panel">
-        <header class="apx-panel-head"><div><h2>معلومات الحساب</h2><p>الاسم والبريد الإلكتروني المرتبطان بتسجيل الدخول.</p></div><svg aria-hidden="true"><use href="#apx-user"/></svg></header>
+        <header class="apx-panel-head"><div><h2>معلومات الحساب</h2>
+     </div><svg aria-hidden="true"><use href="#apx-user"/></svg></header>
         <div class="apx-panel-body">
             <form method="POST" action="{{ route('profile.update') }}" data-apx-submit>
                 @csrf @method('PATCH')
@@ -23,7 +25,8 @@
         </div>
     </section>
     <section class="apx-panel">
-        <header class="apx-panel-head"><div><h2>تغيير كلمة المرور</h2><p>استخدم كلمة مرور طويلة وفريدة لحماية الحساب.</p></div><svg aria-hidden="true"><use href="#apx-lock"/></svg></header>
+        <header class="apx-panel-head"><div><h2>تغيير كلمة المرور</h2>
+     </div><svg aria-hidden="true"><use href="#apx-lock"/></svg></header>
         <form class="apx-panel-body" method="POST" action="{{ route('password.update') }}" data-apx-submit>
             @csrf @method('PUT')
             <div class="apx-grid-2">
@@ -35,7 +38,8 @@
         </form>
     </section>
     <section class="apx-panel apx-danger-zone">
-        <header class="apx-panel-head"><div><h2>حذف الحساب</h2><p>إجراء نهائي يحذف الحساب وبياناته وفق العلاقات الموجودة في قاعدة البيانات.</p></div><svg aria-hidden="true"><use href="#apx-alert"/></svg></header>
+        <header class="apx-panel-head"><div><h2>حذف الحساب</h2>
+     </div><svg aria-hidden="true"><use href="#apx-alert"/></svg></header>
         <form class="apx-panel-body" method="POST" action="{{ route('profile.destroy') }}" onsubmit="return confirm('هذا الإجراء نهائي. هل تريد حذف حسابك فعلًا؟')">
             @csrf @method('DELETE')
             <div class="apx-field"><label for="delete_account_password">كلمة المرور الحالية للتأكيد</label><input id="delete_account_password" name="password" type="password" autocomplete="current-password">@if($errors->userDeletion->has('password'))<p class="apx-error">{{ $errors->userDeletion->first('password') }}</p>@endif</div>

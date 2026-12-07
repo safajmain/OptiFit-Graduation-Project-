@@ -1,7 +1,14 @@
- .../css/apex-role-dashboard.css                    |  545 [32m++++++++[m[31m-[m
- resources/views/layouts/optifit-apex.blade.php     |   10 [32m+[m[31m-[m
- resources/views/optifit/owner/dashboard.blade.php  | 1183 [32m++++++++++++++++++[m[31m--[m
- resources/views/optifit/owner/gyms/form.blade.php  |   40 [32m+[m[31m-[m
- resources/views/optifit/owner/gyms/index.blade.php |  182 [32m++[m[31m-[m
- .../optifit_apex/partials/theme-studio.blade.php   |  140 [32m++[m[31m-[m
- 6 files changed, 1932 insertions(+), 168 deletions(-)
+
+@echo off
+title OptiFit - Start All Services
+
+echo Starting OptiFit...
+
+start "Laravel" cmd /k "php artisan serve"
+start "Vite" cmd /k "npm run dev"
+start "Gym Recommendation API" cmd /k "cd gym-recommendation && python api.py"
+start "Shaker Nada AI" cmd /k "cd Shaker-Nada-AI-feature-immersive-ai-experience\ai-backend && uvicorn main:app --host 127.0.0.1 --port 8002"
+
+echo.
+echo OptiFit services are starting...
+pause

@@ -78,8 +78,7 @@
     <div>
         <span class="apx-eyebrow">OWNER ACCOUNT</span>
         <h1>حسابك، <em>بأمان.</em></h1>
-        <p>إدارة بيانات صاحب النادي ورقم التواصل المرتبط بالنادي.</p>
-    </div>
+     </div>
 </section>
 
 @if(session('status') === 'profile-updated')
@@ -133,8 +132,7 @@
     <header class="apx-panel-head">
         <div>
             <h2>معلومات صاحب النادي</h2>
-            <p>الاسم والبريد ورقم الهاتف.</p>
-        </div>
+         </div>
     </header>
 
     <div class="apx-panel-body">

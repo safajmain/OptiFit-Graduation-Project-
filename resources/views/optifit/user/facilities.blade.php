@@ -10,7 +10,7 @@
 @include('optifit_apex.partials.onboarding-top', [
     'title' => 'المرافق المفضلة', 'step' => 3,
     'heading' => 'التفاصيل تصنع الفرق.',
-    'description' => 'حدد المرافق المهمة لتجربتك، وسنعرض مدى تطابقها مع البيانات الحقيقية المسجلة لكل نادٍ.',
+    'description' => 'حدد المرافق المهمة لتجربتك، وسنعرض مدى تطابقها مع البيانات الحقيقية المسجلة لكل نادي.',
 ])
 <section class="apx-form-card">
     <header class="apx-form-card-header"><div><span class="apx-eyebrow">FACILITY PREFERENCES</span><h2>ما المرافق التي تحتاجها؟</h2><p>اختر مرفقًا واحدًا على الأقل لإكمال المطابقة.</p></div><span class="apx-count">3 / 4</span></header>

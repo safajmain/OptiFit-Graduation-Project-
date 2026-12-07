@@ -19,7 +19,7 @@
 
     <section class="apx-page-hero">
         <div>
-            <h1>نواديّ</h1>
+            <h1>قائمة النوادي</h1>
         </div>
     </section>
 

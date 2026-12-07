@@ -22,8 +22,8 @@
     <svg aria-hidden="true">
         <use href="#apx-map"></use>
     </svg>
-    <h2>لا توجد نوادٍ متاحة على الخريطة</h2>
-    <p>لا توجد حاليًا نوادٍ معتمدة لديها إحداثيات.</p>
+    <h2>لا توجد نوادي متاحة على الخريطة</h2>
+    <p>لا توجد حاليًا ننوادي معتمدة  لديها إحداثيات.</p>
     <a class="apx-primary" href="{{ route('gyms.index') }}">البحث عن النوادي</a>
 </section>
 @else
@@ -206,7 +206,7 @@
                 if (nearbyResults) {
                     nearbyResults.replaceChildren();
                     if (nearby.length === 0) {
-                        nearbyResults.textContent = 'لا توجد نوادٍ مسجّلة ومعتمدة ضمن 5 كم من الموقع المختار.';
+                        nearbyResults.textContent = 'لا توجد نوادي مسجّلة ومعتمدة ضمن 5 كم من الموقع المختار.';
                     } else {
                         const summary = document.createElement('p');
                         summary.textContent = 'عدد النوادي ضمن 5 كم: ' + nearby.length;
