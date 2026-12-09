@@ -57,13 +57,13 @@ $profileActive = request()->routeIs(
 
 <aside class="sidebar is-expanded" id="dashboard-sidebar" data-sidebar aria-label="التنقل الرئيسي">
     <div class="sidebar-head">
-        <a class="sidebar-brand" href="{{ route('dashboard') }}" aria-label="OptiFit APEX - لوحة المستخدم">
+        <a class="sidebar-brand" href="{{ route('dashboard') }}" aria-label="OptiFit   - لوحة المستخدم">
             <span class="brand-mark">
                 <svg aria-hidden="true">
                     <use href="#apx-dumbbell" />
                 </svg>
             </span>
-            <span class="brand-name">OPTI<span>FIT</span> <small>APEX</small></span>
+            <span class="brand-name">OPTI<span>FIT</span> </span>
         </a>
 
         <button class="sidebar-collapse" type="button" data-sidebar-collapse aria-label="طي القائمة" aria-expanded="true">

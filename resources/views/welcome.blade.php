@@ -55,7 +55,7 @@
                 <span class="brand-mark" aria-hidden="true">
                     <svg><use href="#welcome-dumbbell"></use></svg>
                 </span>
-                <span class="brand-word">OPTI<span>FIT</span> <small>APEX</small></span>
+                <span class="brand-word">OPTI<span>FIT</span> <small> </small></span>
             </a>
 
             <nav class="desktop-nav" aria-label="القائمة الرئيسية">
@@ -109,8 +109,7 @@
                         <span>مستواك.</span>
                     </h1>
                     <p class="hero-description">
-                        OptiFit تجمع هدفك الرياضي، أنشطتك المفضلة، المرافق التي تحتاجها ووقتك المتاح
-                        لتبني لك رحلة بحث أوضح عن النادي المناسب.
+                         OptiFit بتجمع أهدافك وأنشطتك واحتياجاتك عشان تلاقي النادي المناسب إلك بسهولة.
                     </p>
 
                     <div class="hero-actions">
@@ -130,7 +129,7 @@
                             </a>
                         @endauth
                         <a class="button button-ghost button-large" href="{{ route('gym-owner.register') }}">
-                            أضف ناديك
+                            أضف النادي الخاص بك
                             <svg aria-hidden="true"><use href="#welcome-building"></use></svg>
                         </a>
                     </div>
@@ -174,11 +173,10 @@
         </section>
 
         <div class="energy-band" aria-hidden="true">
-            <span>FIND YOUR EDGE</span>
+            
             <i></i>
-            <span>OWN YOUR JOURNEY</span>
-            <i></i>
-            <span>OPTIFIT APEX</span>
+            <span>OPTIFIT  </span>
+              <i></i>
         </div>
 
         <section class="journey-section" id="journey" aria-labelledby="journey-title">
@@ -186,8 +184,7 @@
                 <div class="section-heading">
                     <p class="eyebrow">BUILT AROUND YOU</p>
                     <h2 id="journey-title">من تفضيلاتك إلى <span>اختيار أوضح.</span></h2>
-                    <p>كل خطوة في البداية مرتبطة بحسابك وتُحفظ داخل نظام OptiFit الحالي.</p>
-                </div>
+                 </div>
 
                 <div class="feature-grid">
                     <article class="feature-card">
@@ -227,14 +224,14 @@
             <div class="welcome-container owner-panel">
                 <div class="owner-copy">
                     <p class="eyebrow">FOR GYM OWNERS</p>
-                    <h2 id="owner-title">ناديك يستحق حضورًا <span>أقوى.</span></h2>
+                    <h2 id="owner-title">  مكانك يستحق ظهورًا أقوى.</h2>
                     <p>
-                        قدّم طلب تسجيل ناديك من خلال النموذج المخصص لأصحاب النوادي،
+                        قدّم طلب تسجيل النادي الخاص بك من خلال النموذج المخصص لأصحاب النوادي،
                         وتابع حالة الطلب من خلال حسابك.
                     </p>
                 </div>
                 <a class="button button-primary button-large" href="{{ route('gym-owner.register') }}">
-                    أضف ناديك
+                    أضف النادي الخاص بك
                     <svg aria-hidden="true"><use href="#welcome-building"></use></svg>
                 </a>
             </div>

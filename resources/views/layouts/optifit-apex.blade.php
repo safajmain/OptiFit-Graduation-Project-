@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#0d120f">
     <script src="{{ asset('optifit-apex-assets/js/apex-theme.js') }}"></script>
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'OptiFit APEX')</title>
+    <title>@yield('title', 'OptiFit ')</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -17,6 +17,9 @@
 </head>
 
 <body class="apx-feature-page">
+<div style="background:red;color:white;padding:30px;text-align:center;font-size:22px;">
+        LAYOUT TEST - OPTIFIT
+    </div>
     @include('optifit_apex.partials.icons')
     <a class="apx-skip" href="#feature-main">انتقل إلى المحتوى الرئيسي</a>
     @php
@@ -67,7 +70,7 @@
                 <a class="apx-brand apx-feature-mobile-brand" href="{{ route('dashboard') }}"><span class="apx-brand-mark"><svg>
                             <use href="#apx-dumbbell" />
                         </svg></span><span>OPTI<span>FIT</span></span></a>
-                <div class="apx-feature-crumb"><small>@yield('eyebrow', 'OPTIFIT / APEX')</small><strong>@yield('page-heading', 'OptiFit')</strong></div>
+                <div class="apx-feature-crumb"><small>@yield('eyebrow', 'OPTIFIT ')</small><strong>@yield('page-heading', 'OptiFit')</strong></div>
                 <div class="apx-feature-actions">
                     @yield('actions')
                     <button class="apx-icon-button" type="button" data-apx-theme-open aria-label="تغيير مظهر الصفحة"><svg>
@@ -88,6 +91,9 @@
                 </div>@endif
                 @yield('content')
             </main>
+
+            {{-- الفوتر المشترك --}}
+            @include('optifit_apex.partials.footer')
         </div>
     </div>
     @include('optifit_apex.partials.theme-studio')

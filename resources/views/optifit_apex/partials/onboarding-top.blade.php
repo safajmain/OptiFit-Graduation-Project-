@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#0d120f">
     <script src="{{ asset('optifit-apex-assets/js/apex-theme.js') }}"></script>
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title }} | OptiFit APEX</title>
+    <title>{{ $title }} | OptiFit  </title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0d120f">
     <script src="{{ asset('optifit-apex-assets/js/apex-theme.js') }}"></script>
-    <title>إنشاء حساب | OptiFit APEX</title>
+    <title>إنشاء حساب | OptiFit </title>
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link href="{{ asset('optifit-apex-assets/css/apex-shared.css') }}" rel="stylesheet">
@@ -13,7 +13,7 @@
 @include('optifit_apex.partials.icons')
 <a class="apx-skip" href="#register-form">انتقل إلى نموذج التسجيل</a>
 <header class="apx-auth-top">
-    <a class="apx-brand" href="{{ url('/') }}"><span class="apx-brand-mark"><svg><use href="#apx-dumbbell"/></svg></span><span>OPTI<span>FIT</span> <small>APEX</small></span></a>
+    <a class="apx-brand" href="{{ url('/') }}"><span class="apx-brand-mark"><svg><use href="#apx-dumbbell"/></svg></span><span>OPTI<span>FIT</span>  </span></a>
     <div class="apx-auth-actions"><button class="apx-icon-button" type="button" data-apx-theme-open aria-label="تغيير مظهر الصفحة"><svg><use href="#apx-palette"/></svg></button><a class="apx-secondary" href="{{ route('gym-owner.register') }}">سجّل ناديك</a><a class="apx-primary" href="{{ route('login') }}">تسجيل الدخول</a></div>
 </header>
 <main class="apx-auth-layout">

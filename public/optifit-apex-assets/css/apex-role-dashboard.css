@@ -542,3 +542,54 @@
 }
 
 
+/* Keep footer at the bottom */
+.apx-role-main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.apx-role-content {
+    flex: 1;
+    width: 100%;
+}
+
+.optifit-footer {
+    margin-top: auto !important;
+    flex-shrink: 0;
+}
+
+
+/* Owner dashboard footer layout */
+
+.owner-page .apx-role-layout {
+    min-height: 100vh;
+}
+
+.owner-page .apx-role-main {
+    min-width: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.owner-page .apx-role-content {
+    width: 100%;
+    flex: 1 0 auto;
+}
+
+.owner-page .optifit-footer {
+    flex-shrink: 0;
+    width: 100%;
+    margin-top: auto;
+}
+
+@media (max-width: 780px) {
+    .owner-page .apx-role-main {
+        min-height: 100vh;
+    }
+
+    .owner-page .optifit-footer {
+        padding-bottom: 85px;
+    }
+}

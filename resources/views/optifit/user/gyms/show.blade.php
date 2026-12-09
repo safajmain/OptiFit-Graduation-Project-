@@ -1,6 +1,6 @@
 @extends('layouts.optifit-user')
-@section('title', $gym->gym_name.' | OptiFit APEX')
-@section('eyebrow', 'USER / GYM DETAILS')
+@section('title', $gym->gym_name.' | OptiFit  ')
+@section('eyebrow')
 @section('page-heading', $gym->gym_name)
 @section('actions')<a class="apx-secondary" href="{{ route('gyms.index') }}">عودة للبحث</a>@endsection
 @section('content')
@@ -51,11 +51,7 @@
 @endpush
 
 <section class="apx-page-hero">
-    <div><span class="apx-eyebrow">APPROVED GYM / #{{ $gym->gym_id }}</span>
-        <h1>{{ $gym->gym_name }} <em>بالتفصيل.</em></h1>
-        <p>{{ $gym->description ?: 'لم يضف النادي وصفًا بعد.' }}</p>
-    </div>
-    <form method="POST" action="{{ $isFavorite ? route('favorites.destroy',$gym) : route('favorites.store',$gym) }}">@csrf @if($isFavorite) @method('DELETE') @endif<button class="{{ $isFavorite?'apx-danger':'apx-primary' }}" type="submit"><svg>
+     <form method="POST" action="{{ $isFavorite ? route('favorites.destroy',$gym) : route('favorites.store',$gym) }}">@csrf @if($isFavorite) @method('DELETE') @endif<button class="{{ $isFavorite?'apx-danger':'apx-primary' }}" type="submit"><svg>
                 <use href="#apx-heart" />
             </svg>{{ $isFavorite?'إزالة من المفضلة':'إضافة للمفضلة' }}</button></form>
 </section>

@@ -28,7 +28,7 @@
 
     <script src="{{ asset('optifit-apex-assets/js/apex-theme.js') }}"></script>
 
-    <title>لوحة الإدارة | OptiFit APEX</title>
+    <title>لوحة الإدارة | OptiFi</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

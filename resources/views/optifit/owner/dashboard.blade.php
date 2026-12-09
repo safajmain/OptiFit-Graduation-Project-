@@ -663,7 +663,101 @@
             }
         }
 
-        .apx-role-page {
+    </style>
+</head>
+
+<body class="apx-role-page owner-page">
+
+    @include('optifit_apex.partials.icons')
+
+    <a class="apx-skip" href="#role-content">
+        انتقل إلى محتوى اللوحة
+    </a>
+
+    <div class="apx-role-layout">
+
+        <!-- Sidebar -->
+
+        <aside class="apx-role-sidebar">
+
+            <a class="apx-brand" href="{{ route('dashboard') }}">
+                <span class="apx-brand-mark">
+                    <svg>
+                        <use href="#apx-dumbbell"/>
+                    </svg>
+                </span>
+
+                <span>OPTI<span>FIT</span></span>
+            </a>
+
+            <nav class="apx-role-nav" aria-label="تنقل صاحب النادي">
+
+                <a class="is-active" href="{{ route('dashboard') }}" aria-current="page">
+                    <svg><use href="#apx-home"/></svg>
+
+لوحة التحكم
+                </a>
+
+                <a href="{{ route('owner.gyms.index') }}">
+                    <svg><use href="#apx-building"/></svg>
+                    إدارة النوادي
+                </a>
+
+                <a href="{{ route('owner.gyms.create') }}">
+                    <svg><use href="#apx-plus"/></svg>
+                    إضافة نادي
+                </a>
+
+                <a href="{{ route('owner.profile.edit') }}">
+                    <svg><use href="#apx-user"/></svg>
+                    ملفي الشخصي
+                </a>
+
+            </nav>
+
+            <div class="apx-role-sidebar-footer">
+
+                <div class="apx-role-profile">
+
+                    <span class="apx-role-avatar">
+                        {{ $ownerInitial }}
+                    </span>
+
+                    <div>
+                        <strong>{{ $live['user']['name'] }}</strong>
+                        <small>{{ $live['user']['email'] }}</small>
+                    </div>
+
+                </div>
+
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+
+                    <button class="apx-secondary apx-role-logout" type="submit">
+                        <svg><use href="#apx-logout"/></svg>
+                        تسجيل الخروج
+                    </button>
+
+                </form>
+
+            </div>
+
+        </aside>
+
+        <!-- Main -->
+
+        <div class="apx-role-main">
+
+            <header class="apx-role-topbar">
+
+                <a class="apx-brand apx-mobile-brand" href="{{ route('dashboard') }}">
+
+                    <span class="apx-brand-mark">
+                        <svg><use href="#apx-dumbbell"/></svg>
+                    </span>
+
+                    <span>OPTI<span>FIT</span></span>
+.apx-role-page {
     min-height: 100vh;
     background: var(--apx-bg);
     color: var(--apx-text);
@@ -1208,102 +1302,6 @@
 
 
 
-
-    </style>
-</head>
-
-<body class="apx-role-page owner-page">
-
-    @include('optifit_apex.partials.icons')
-
-    <a class="apx-skip" href="#role-content">
-        انتقل إلى محتوى اللوحة
-    </a>
-
-    <div class="apx-role-layout">
-
-        <!-- Sidebar -->
-
-        <aside class="apx-role-sidebar">
-
-            <a class="apx-brand" href="{{ route('dashboard') }}">
-                <span class="apx-brand-mark">
-                    <svg>
-                        <use href="#apx-dumbbell"/>
-                    </svg>
-                </span>
-
-                <span>OPTI<span>FIT</span></span>
-            </a>
-
-            <nav class="apx-role-nav" aria-label="تنقل صاحب النادي">
-
-                <a class="is-active" href="{{ route('dashboard') }}" aria-current="page">
-                    <svg><use href="#apx-home"/></svg>
-
-لوحة التحكم
-                </a>
-
-                <a href="{{ route('owner.gyms.index') }}">
-                    <svg><use href="#apx-building"/></svg>
-                    إدارة النوادي
-                </a>
-
-                <a href="{{ route('owner.gyms.create') }}">
-                    <svg><use href="#apx-plus"/></svg>
-                    إضافة نادي
-                </a>
-
-                <a href="{{ route('owner.profile.edit') }}">
-                    <svg><use href="#apx-user"/></svg>
-                    ملفي الشخصي
-                </a>
-
-            </nav>
-
-            <div class="apx-role-sidebar-footer">
-
-                <div class="apx-role-profile">
-
-                    <span class="apx-role-avatar">
-                        {{ $ownerInitial }}
-                    </span>
-
-                    <div>
-                        <strong>{{ $live['user']['name'] }}</strong>
-                        <small>{{ $live['user']['email'] }}</small>
-                    </div>
-
-                </div>
-
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-
-                    <button class="apx-secondary apx-role-logout" type="submit">
-                        <svg><use href="#apx-logout"/></svg>
-                        تسجيل الخروج
-                    </button>
-
-                </form>
-
-            </div>
-
-        </aside>
-
-        <!-- Main -->
-
-        <div class="apx-role-main">
-
-            <header class="apx-role-topbar">
-
-                <a class="apx-brand apx-mobile-brand" href="{{ route('dashboard') }}">
-
-                    <span class="apx-brand-mark">
-                        <svg><use href="#apx-dumbbell"/></svg>
-                    </span>
-
-                    <span>OPTI<span>FIT</span></span>
- 
                 </a>
 
                 <div class="apx-role-topbar-title">
@@ -1637,7 +1635,9 @@
 
                 </section>
 
-            </main>
+             </main>
+
+            @include('optifit_apex.partials.footer')
 
         </div>
 
@@ -1674,5 +1674,4 @@
     <script defer src="{{ asset('optifit-apex-assets/js/apex-shared.js') }}"></script>
 
 </body>
-
 </html>

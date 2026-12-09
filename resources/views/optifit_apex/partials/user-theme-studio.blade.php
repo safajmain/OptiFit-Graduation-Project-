@@ -2,7 +2,7 @@
 <aside class="theme-studio" data-theme-studio role="dialog" aria-modal="true" aria-labelledby="theme-title" aria-hidden="true">
     <div class="studio-handle" aria-hidden="true"></div>
     <div class="studio-head">
-        <div><span class="eyebrow">APEX VISUAL SYSTEM</span><h2 id="theme-title">اختر طاقة الواجهة.</h2><p>14 ثيمًا موحدًا في جميع صفحات المستخدم.</p></div>
+        <div><span class="eyebrow">  VISUAL SYSTEM</span><h2 id="theme-title">اختر طاقة الواجهة.</h2><p>14 ثيمًا موحدًا في جميع صفحات المستخدم.</p></div>
         <button class="dialog-close" type="button" data-theme-close aria-label="إغلاق إعدادات المظهر"><svg aria-hidden="true"><use href="#apx-close"/></svg></button>
     </div>
     <div class="studio-preview"><div><span>ACTIVE THEME</span><strong data-theme-name>أخضر كهربائي</strong><small>تغيير بصري لا يعدّل بيانات حسابك.</small></div><svg aria-hidden="true"><use href="#apx-dumbbell"/></svg></div>

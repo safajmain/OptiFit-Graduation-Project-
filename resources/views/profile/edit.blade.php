@@ -1,5 +1,5 @@
 @extends('layouts.optifit-user')
-@section('title', 'إعدادات الحساب | OptiFit APEX')
+@section('title', 'إعدادات الحساب | OptiFit  ')
 @section('eyebrow', 'USER / ACCOUNT')
 @section('page-heading', 'إعدادات الحساب')
 @section('content')

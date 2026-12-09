@@ -1,6 +1,6 @@
 @extends('layouts.optifit-user')
 
-@section('title', 'استكشف النوادي | OptiFit APEX')
+@section('title', 'استكشف النوادي | OptiFit  ')
 @section('eyebrow', 'USER / DISCOVER')
 @section('page-heading', 'استكشف النوادي')
 
@@ -354,7 +354,7 @@
     id="discover-no-results"
     class="discover-status"
     hidden>
-    لا توجد نوادٍ ضمن 5 كم من الموقع المختار
+    لا توجد نوادي ضمن 5 كم من الموقع المختار
     في نتائج الصفحة الحالية.
 </p>
 
@@ -507,7 +507,7 @@
 
             compareHint.textContent =
                 selected.length > 3 ?
-                'يمكنك اختيار 3 نوادٍ كحد أقصى.' :
+                'يمكنك اختيار 3 نوادي كحد أقصى.' :
                 'اختر ناديين أو ثلاثة للمقارنة.';
 
             compareBoxes.forEach(function(box) {

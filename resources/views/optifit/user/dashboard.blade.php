@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#0d120f">
     <script src="{{ asset('optifit-apex-assets/js/apex-theme.js') }}"></script>
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>لوحة المستخدم | OptiFit APEX</title>
+    <title>لوحة المستخدم | OptiFit  </title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -200,7 +200,7 @@
 
             <section class="gyms-section" id="recommended-gyms" aria-labelledby="gyms-title">
                 <div class="section-heading gyms-heading">
-                    <div><span class="eyebrow">CURATED FROM MYSQL</span><h2 id="gyms-title">نوادٍ على <em>مقاسك.</em></h2><p>مرتبة بعدد نقاط الالتقاء الفعلية بين بيانات النادي وتفضيلات حسابك.</p></div>
+                    <div> <h2 id="gyms-title">أطلع وحدد مكانك الأفضل </h2></div>
                     <span class="results-count">{{ count($dashboard['gyms']) }} نتيجة</span>
                 </div>
 
@@ -235,21 +235,19 @@
                             </div>
                         </article>
                     @empty
-                        <div class="empty-state"><span><svg><use href="#ap-dumbbell"/></svg></span><h3>لا توجد نوادٍ معتمدة حاليًا</h3><p>ستظهر هنا النوادي المعتمدة من قاعدة البيانات فور توفرها.</p></div>
+                        <div class="empty-state"><span><svg><use href="#ap-dumbbell"/></svg></span><h3>لا توجد نوادي معتمدة حاليًا</h3><p>ستظهر هنا النوادي المعتمدة من قاعدة البيانات فور توفرها.</p></div>
                     @endforelse
                 </div>
             </section>
 
-            <footer class="dashboard-footer"><span>OptiFit  </span>
-             </footer>
+@include('optifit_apex.partials.footer')             </footer>
         </main>
     </div>
 
     @foreach ($dashboard['gyms'] as $gym)
         <dialog class="gym-dialog" id="gym-dialog-{{ $gym['id'] }}" aria-labelledby="gym-dialog-title-{{ $gym['id'] }}">
             <div class="dialog-head">
-                <div><span class="eyebrow">GYM DETAILS</span><h2 id="gym-dialog-title-{{ $gym['id'] }}">{{ $gym['name'] }}</h2></div>
-                <button class="dialog-close" type="button" data-dialog-close aria-label="إغلاق تفاصيل {{ $gym['name'] }}"><svg><use href="#ap-close"/></svg></button>
+                 <button class="dialog-close" type="button" data-dialog-close aria-label="إغلاق تفاصيل {{ $gym['name'] }}"><svg><use href="#ap-close"/></svg></button>
             </div>
             <div class="dialog-body">
                 <p>{{ $gym['description'] ?: 'لا يوجد وصف مضاف لهذا النادي بعد.' }}</p>

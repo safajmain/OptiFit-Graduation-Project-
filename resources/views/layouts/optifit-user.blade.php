@@ -9,7 +9,7 @@
 
     <script src="{{ asset('optifit-apex-assets/js/apex-theme.js') }}"></script>
 
-    <title>@yield('title', 'OptiFit APEX')</title>
+    <title>@yield('title', 'OptiFit  ')</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,8 +21,7 @@
     <link href="{{ asset('optifit-apex-assets/css/apex-features.css') }}" rel="stylesheet">
     <link href="{{ asset('optifit-apex-assets/css/user-shell.css') }}" rel="stylesheet">
 
-    <!-- Shaker & Nada AI Assets -->
-    @vite('resources/js/app.js')
+     @vite('resources/js/app.js')
 
     @stack('head')
 </head>
@@ -173,55 +172,20 @@
 
             <div class="user-page-content">
 
-                @yield('content')
+    @yield('content')
 
-            </div>
+</div>
 
-        </main>
-
+ <div style="background:red;color:white;padding:30px;text-align:center;font-size:22px;">
+    FOOTER TEST - USER
+</div>
+</main>
     </div>
 
     @include('optifit_apex.partials.user-theme-studio')
 
-    <!-- ====================================== -->
-    <!-- Shaker & Nada AI Assistant -->
-    <!-- ====================================== -->
-
-    @php
-        // Determine assistant gender
-        $userGender = strtolower(trim(
-            auth()->user()?->preferences?->gender ?? ''
-        ));
-
-        $assistantGender = match ($userGender) {
-            'female', 'أنثى', 'انثى' => 'female',
-            default => 'male',
-        };
-
-        // Detect current page for AI Smart Popups
-        $assistantPage = match (request()->route()?->getName()) {
-            'dashboard' => 'dashboard',
-            'gyms.index' => 'gyms',
-            'gyms.show' => 'gym-details',
-            'gyms.compare' => 'gym-comparison',
-            'gyms.map' => 'gym-map',
-            'favorites.index' => 'favorites',
-            'profile.edit' => 'profile',
-            'user.personal' => 'personal-information',
-            'user.activities' => 'activities',
-            'user.facilities' => 'facilities',
-            'user.times' => 'available-times',
-            'user.recommendations' => 'recommendations',
-            'assistant.index' => 'smart-assistant',
-            'reminders.index' => 'reminders',
-            default => '',
-        };
-    @endphp
-
-    <div id="optifit-robot3d-root"
-         data-gender="{{ $assistantGender }}"
-         data-page="{{ $assistantPage }}">
-    </div>
+ 
+ 
 
     <!-- User Dashboard JavaScript -->
 

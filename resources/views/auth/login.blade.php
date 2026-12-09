@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#0d120f">
     <meta name="description" content="سجّل الدخول إلى حسابك الحقيقي في OptiFit.">
 
-    <title>تسجيل الدخول | OptiFit APEX</title>
+    <title>تسجيل الدخول | OptiFit  </title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,7 +47,7 @@
                 <span class="brand-mark" aria-hidden="true">
                     <svg><use href="#login-dumbbell"></use></svg>
                 </span>
-                <span class="brand-word">OPTI<span>FIT</span> <small>APEX</small></span>
+                <span class="brand-word">OPTI<span>FIT</span>  </span>
             </a>
 
             <div class="visual-copy">

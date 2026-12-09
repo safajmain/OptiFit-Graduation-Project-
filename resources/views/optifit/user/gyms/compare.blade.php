@@ -1,5 +1,5 @@
 @extends('layouts.optifit-user')
-@section('title', 'مقارنة النوادي | OptiFit APEX')
+@section('title', 'مقارنة النوادي | OptiFit  ')
 @section('eyebrow', 'USER / COMPARE')
 @section('page-heading', 'مقارنة النوادي')
 @section('content')
@@ -64,15 +64,10 @@
         </span>
 
         <h2 style="margin: 14px 0;">
-            ✨ اكتشف النادي الأنسب إلك
+            ✨ اكتشف ناديك الأنسب 
         </h2>
 
-        <p style="margin-bottom: 20px;">
-            خلصت المقارنة؟ خلّي OptiFit يحلل
-            تفضيلاتك المحفوظة بالبروفايل،
-            ويقترح عليك النادي الأنسب،
-            حتى لو ما كان من النوادي اللي اخترتها.
-        </p>
+       
 
         <a class="apx-primary"
             href="{{ route('assistant.index') }}">

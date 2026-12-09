@@ -8,7 +8,7 @@
 
     <script src="{{ asset('optifit-apex-assets/js/apex-theme.js') }}"></script>
 
-    <title>تسجيل النادي | OptiFit APEX</title>
+    <title>تسجيل النادي | OptiFit  </title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -123,7 +123,7 @@
                     <use href="#apx-dumbbell" />
                 </svg>
             </span>
-            <span>OPTI<span>FIT</span> <small>APEX</small></span>
+            <span>OPTI<span>FIT</span>  </span>
         </a>
 
         <div class="apx-auth-actions">
@@ -539,7 +539,11 @@
                         </svg>
                     </button>
 
-                     
+                    <p class="apx-owner-note">
+                        <strong>مهم:</strong>
+                        الإرسال لا يعني اعتماد النادي؛
+                        يبقى طلبه قيد المراجعة وفق الصلاحيات الحالية.
+                    </p>
 
                 </form>
 

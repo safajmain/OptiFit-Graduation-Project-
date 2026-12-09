@@ -1,6 +1,6 @@
 @extends('layouts.optifit-apex')
 
-@section('title', 'بروفايل صاحب النادي | OptiFit APEX')
+@section('title', 'بروفايل صاحب النادي | OptiFit  ')
 @section('eyebrow', 'GYM OWNER / ACCOUNT')
 @section('page-heading', 'ملفي الشخصي')
 

@@ -1,6 +1,6 @@
 @extends('layouts.optifit-user')
 
-@section('title', 'خريطة النوادي | OptiFit APEX')
+@section('title', 'خريطة النوادي | OptiFit  ')
 @section('eyebrow', 'USER / MAP')
 @section('page-heading', 'خريطة النوادي')
 

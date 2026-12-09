@@ -48,9 +48,5 @@ return [
         ),
         'timeout' => env('GYM_RECOMMENDATION_TIMEOUT', 10),
     ],
-    'ai_assistant' => [
-    'url' => env('AI_ASSISTANT_URL', 'http://127.0.0.1:8002'),
-    'token' => env('AI_ASSISTANT_TOKEN'),
-    'timeout' => env('AI_ASSISTANT_TIMEOUT', 60),
-],
+  
 ];

@@ -1,9 +1,8 @@
 
 @extends('layouts.optifit-apex')
 
-@section('title', 'مراجعة '.$gym->gym_name.' | OptiFit APEX')
-@section('eyebrow', 'ADMIN / REVIEW #'.$gym->gym_id)
-@section('page-heading', $gym->gym_name)
+@section('title', 'مراجعة '.$gym->gym_name.' | OptiFit  ')
+ @section('page-heading', $gym->gym_name)
 
 @section('actions')
 <a class="apx-secondary" href="{{ route('admin.gyms.index') }}">
@@ -42,7 +41,7 @@
 
 <style>
 /* =========================================
-   OPTIFIT APEX - ADMIN GYM REVIEW
+   OPTIFIT  - ADMIN GYM REVIEW
 ========================================= */
 
 .admin-review {

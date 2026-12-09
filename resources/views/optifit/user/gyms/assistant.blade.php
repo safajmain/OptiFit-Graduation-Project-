@@ -3,8 +3,7 @@
 
 @section('title', 'توصيات OptiFit الذكية')
 @section('eyebrow', 'USER / SMART MATCH')
-@section('page-heading', 'المساعد الذكي')
-
+ 
 @section('content')
 
 <style>
@@ -76,11 +75,7 @@
 
         <h1>اكتشف النادي <em>الأنسب إلك.</em></h1>
 
-        <p>
-            OptiFit بحلل تفضيلاتك المحفوظة بالبروفايل
-            وبيقيّم النوادي المعتمدة حسب الأنشطة والمرافق والموقع والميزانية
-            وساعات الدوام.
-        </p>
+ 
     </div>
 
     <a class="apx-secondary"
@@ -111,7 +106,7 @@
 
     <article class="apx-mini-stat">
         <strong>{{ $comparisonGyms->count() }}</strong>
-        <span>نوادٍ تم تقييمها</span>
+        <span>نوادي تم تقييمها </span>
     </article>
 </div>
 

@@ -5,23 +5,22 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0d120f">
   <script src="{{ asset('optifit-apex-assets/js/apex-theme.js') }}"></script>
-  <meta name="description" content="OptiFit APEX — واجهة تجريبية لاكتشاف النوادي الرياضية ومقارنة خدماتها.">
-  <title>OptiFit APEX | Fitness Experience</title>
+<meta name="description" content="OptiFit — واجهة لاكتشاف النوادي الرياضية ومقارنة خدماتها.">  <title>OptiFit | Fitness Experience</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset('optifit-apex-assets/css/apex.css') }}">
   <script>
     window.OPTIFIT_APEX_BOOT = {
-      gyms: @json($demoGyms),
-      currentUserName: @json($currentUserName),
-      preview: true,
-      loginUrl: @json($loginUrl),
-      registerUrl: @json($registerUrl),
-      gymOwnerUrl: @json($gymOwnerUrl),
-      googleAuthUrl: @json($googleAuthUrl)
+        gyms: php artisan optimize:clear,
+        currentUserName: @json($currentUserName ?? 'Guest'),
+        preview: true,
+        loginUrl: @json($loginUrl ?? '/login'),
+        registerUrl: @json($registerUrl ?? '/register'),
+        gymOwnerUrl: @json($gymOwnerUrl ?? '/gym-owner'),
+        googleAuthUrl: @json($googleAuthUrl ?? '/auth/google')
     };
-  </script>
+</script>
   <script src="{{ asset('optifit-apex-assets/js/apex.js') }}" defer></script>
 </head>
 <body>
@@ -56,8 +55,8 @@
 <div class="studio-backdrop" id="apex-studio-backdrop"></div>
 <section class="studio" id="apex-studio" role="dialog" aria-modal="true" aria-label="تخصيص ألوان OptiFit" aria-hidden="true" dir="rtl">
   <div class="mobile-drag"></div>
-  <div class="studio-top"><div><div class="studio-kicker">APEX / PERSONALIZATION</div><h2>مظهر على ذوقك.</h2><div class="studio-sub">14 ثيم + لون خاص في لوحة زجاجية أنيقة.</div></div><button class="close" id="apex-close-studio" aria-label="إغلاق لوحة الألوان"><svg><use href="#ap-x"/></svg></button></div>
-  <div class="studio-scroll"><div class="theme-preview"><div><div class="sample-top">OPTIFIT APEX</div><div class="sample-main">هدفك. طاقتك. لونك.</div><span class="sample-btn">جرّب قوتك</span></div><div class="sample-pattern"><span></span><span></span><span></span></div></div>
+  <div class="studio-top"><div><div class="studio-kicker"> / PERSONALIZATION</div><h2>مظهر على ذوقك.</h2><div class="studio-sub">14 ثيم + لون خاص في لوحة زجاجية أنيقة.</div></div><button class="close" id="apex-close-studio" aria-label="إغلاق لوحة الألوان"><svg><use href="#ap-x"/></svg></button></div>
+  <div class="studio-scroll"><div class="theme-preview"><div><div class="sample-top">OPTIFIT  </div><div class="sample-main">هدفك. طاقتك. لونك.</div><span class="sample-btn">جرّب قوتك</span></div><div class="sample-pattern"><span></span><span></span><span></span></div></div>
     <div class="studio-label">الثيمات الجاهزة <span class="count">14 THEMES</span></div><div class="swatches" id="apex-swatches"></div>
     <div class="current-theme"><span class="current-dot"></span><span>الثيم الحالي: <b id="apex-active-theme-name">أخضر كهربائي</b></span></div>
     <div class="custom-box"><div class="custom-row"><div class="custom-info"><b>اصنع لونك الخاص</b><p>أي لون تختاره بيظهر مباشرة.</p></div><input type="color" class="colorpicker" id="apex-custom-color" value="#7df8e6" aria-label="اختيار لون مخصص"></div><button class="custom-apply" id="apex-apply-custom">تطبيق اللون المخصص</button></div>
