@@ -215,3 +215,60 @@ body {
         animation: none
     }
 }
+
+/* =====================================
+   OPTIFIT - FINAL FOOTER PAGE LAYOUT
+===================================== */
+
+/* الصفحة بكامل ارتفاع الشاشة */
+.dashboard-shell {
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    align-items: stretch;
+}
+
+/* المحتوى الرئيسي */
+.dashboard-main {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto !important;
+    min-width: 0;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+}
+
+/* المحتوى يأخذ المساحة الفارغة */
+.dashboard-main > .user-page-content {
+    flex: 1 0 auto !important;
+    width: 100%;
+}
+
+/* الفوتر يلتصق بأسفل الصفحة */
+.dashboard-main > .optifit-footer {
+    margin-top: auto !important;
+    width: 100%;
+    flex-shrink: 0;
+}
+
+/* ألوان الفوتر حسب الثيم */
+.optifit-footer {
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    border-top: 1px solid var(--border) !important;
+}
+
+.optifit-footer .footer-logo span,
+.optifit-footer .footer-column h3,
+.optifit-footer .footer-about h3,
+.optifit-footer .footer-bottom span {
+    color: var(--accent) !important;
+}
+
+.optifit-footer .footer-tagline,
+.optifit-footer .footer-made,
+.optifit-footer .footer-column a,
+.optifit-footer .footer-about p,
+.optifit-footer .footer-about span,
+.optifit-footer .footer-bottom p {
+    color: var(--muted) !important;
+}

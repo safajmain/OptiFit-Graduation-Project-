@@ -11,9 +11,8 @@ export function createChatWidget(robotRoot) {
 
   const API_URL = '/api/chat';
 
-  let currentGender = robotRoot.dataset.gender === 'female'
-    ? 'female'
-    : 'male'; let conversationId = null;
+  let currentGender = 'male';
+  let conversationId = null;
   let currentProfile = null;
   let sending = false;
   let sessionVersion = 0;
@@ -31,7 +30,8 @@ export function createChatWidget(robotRoot) {
       <div class="sn-chat-identity">
         <span class="sn-chat-status-dot"></span>
         <div>
-<h2 id="sn-chat-title">${currentGender === 'female' ? 'ندى' : 'شاكر'}</h2>          <p>مساعدك الرياضي الذكي</p>
+          <h2 id="sn-chat-title">شاكر</h2>
+          <p>مساعدك الرياضي الذكي</p>
         </div>
       </div>
       <button type="button" class="sn-chat-close" aria-label="إغلاق المحادثة">×</button>
@@ -154,28 +154,31 @@ export function createChatWidget(robotRoot) {
     popupAbortController = controller;
 
     try {
-  const response = await fetch(POPUP_API_URL, {
-    method: 'POST',
-    headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-        'X-CSRF-TOKEN': document.querySelector(
-            'meta[name="csrf-token"]'
-        ).content
-    },
-    credentials: 'same-origin',
-    signal: controller.signal,
-    body: JSON.stringify({
-        page: detail.page,
-        event: detail.event || 'page_entered',
-        gender: currentGender
-    })
-});
+      const response = await fetch(POPUP_API_URL, {
+        method: 'POST',
+      headers: {
+    'Content-Type': 'application/json',
+    'Accept': 'application/json',
+    'X-CSRF-TOKEN': document.querySelector(
+        'meta[name="csrf-token"]'
+    )?.getAttribute('content') || ''
+},
+        signal: controller.signal,
+        body: JSON.stringify({
+          page: detail.page,
+          event: detail.event || 'page_entered',
+          gender: currentGender,
+          context: detail.context ?? {}
+        })
+      });
+
       if (!response.ok) {
         throw new Error('Smart Popup HTTP ' + response.status);
       }
 
       const data = await response.json();
+      console.log('CHAT RESPONSE:', data);
+console.log('HTTP STATUS:', response.status);
 
       if (
         controller.signal.aborted ||
@@ -197,9 +200,7 @@ export function createChatWidget(robotRoot) {
 
       smartPopup.style.setProperty(
         '--smart-popup-accent',
-        currentGender === 'female'
-          ? '255, 121, 189'
-          : '97, 169, 255'
+        '198, 255, 69'
       );
 
       smartPopup.hidden = false;
@@ -367,14 +368,11 @@ export function createChatWidget(robotRoot) {
     let top;
     let width;
 
-    if (screenWidth <= 640) {
-      // Mobile: messages below the robot and above the bottom composer.
-      width = screenWidth - 24;
+    if (screenWidth <= 900) {
+      width = Math.min(screenWidth - 24, 520);
       left = 12;
-      top = Math.max(
-        margin,
-        Math.min(robotRect.bottom + 12, composerRect.top - 150)
-      );
+
+      top = 20;
     } else {
       const leftSpace = Math.max(0, robotRect.left - gap - margin);
       const rightSpace = Math.max(0, screenWidth - robotRect.right - gap - margin);
@@ -387,16 +385,20 @@ export function createChatWidget(robotRoot) {
         ? robotRect.left - gap - width
         : robotRect.right + gap;
       left = Math.max(margin, Math.min(left, screenWidth - width - margin));
-      top = Math.max(
-        margin,
-        Math.min(robotRect.top + 20, composerRect.top - 170)
-      );
+    // Move desktop conversation higher
+// Fixed top position for desktop chat
+top = 12;
     }
 
-    const maxHeight = Math.max(
-      100,
-      Math.min(500, composerRect.top - top - 12)
-    );
+    const maxHeight = screenWidth <= 900
+      ? Math.max(
+        0,
+        Math.min(robotRect.top, composerRect.top) - top - 15
+      )
+      : Math.max(
+        100,
+        Math.min(500, composerRect.top - top - 12)
+      );
 
     messages.style.setProperty('--sn-floating-left', `${Math.round(left)}px`);
     messages.style.setProperty('--sn-floating-top', `${Math.round(top)}px`);
@@ -640,20 +642,29 @@ export function createChatWidget(robotRoot) {
     scrollToLatestMessage();
 
     try {
+      const requestStart = performance.now();
       const response = await fetch(API_URL, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-          'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-        },
-        credentials: 'same-origin', body: JSON.stringify({
+headers: {
+    'Content-Type': 'application/json',
+    'Accept': 'application/json',
+    'X-CSRF-TOKEN': document.querySelector(
+        'meta[name="csrf-token"]'
+    )?.getAttribute('content') || ''
+},
+body: JSON.stringify({
           message,
           gender: currentGender,
-          conversation_id: conversationId
+          conversation_id: conversationId,
+          profile: currentProfile
         })
       });
       const data = await response.json();
+      console.log(
+    'AI RESPONSE TIME:',
+    ((performance.now() - requestStart) / 1000).toFixed(2),
+    'seconds'
+);
 
       // Replies from a previous gender/profile session must be ignored.
       if (requestVersion !== sessionVersion) return;
@@ -692,9 +703,7 @@ export function createChatWidget(robotRoot) {
 
   addMessage(
     'assistant',
-    currentGender === 'female'
-      ? 'أهلاً! أنا ندى، مساعدتك الرياضية الذكية. كيف بقدر أساعدك؟'
-      : 'أهلاً! أنا شاكر، مساعدك الرياضي الذكي. كيف بقدر أساعدك؟'
+    'أهلاً! أنا شاكر، مساعدك الرياضي الذكي. كيف بقدر أساعدك؟'
   );
 
   return { panel, addMessage, openChat, closeChat };

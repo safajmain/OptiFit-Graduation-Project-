@@ -328,42 +328,73 @@ Route::middleware(['auth', 'verified', 'role:2'])
     });
 
 // User routes
+// User routes
 Route::middleware(['auth', 'verified', 'role:1'])->group(function () {
-    Route::get('/gyms', [GymDirectoryController::class, 'index'])->name('gyms.index');
-    Route::get('/gyms/compare', [GymDirectoryController::class, 'compare'])->name('gyms.compare');
-    Route::get('/gyms/map', [GymDirectoryController::class, 'map'])->name('gyms.map');
-    Route::get('/assistant', [GymDirectoryController::class, 'assistant'])->name('assistant.index');
-    Route::get('/gyms/{gym}', [GymDirectoryController::class, 'show'])->name('gyms.show');
 
-    Route::get('/favorites', [FavoriteGymController::class, 'index'])->name('favorites.index');
-    Route::post('/gyms/{gym}/favorite', [FavoriteGymController::class, 'store'])->name('favorites.store');
-    Route::delete('/gyms/{gym}/favorite', [FavoriteGymController::class, 'destroy'])->name('favorites.destroy');
+    Route::get('/gyms', [GymDirectoryController::class, 'index'])
+        ->name('gyms.index');
 
-    Route::post('/gyms/{gym}/reviews', [GymReviewController::class, 'store'])->name('reviews.store');
-    Route::delete('/gyms/{gym}/reviews/{review}', [GymReviewController::class, 'destroy'])->name('reviews.destroy');
+    Route::get('/gyms/compare', [GymDirectoryController::class, 'compare'])
+        ->name('gyms.compare');
 
-    Route::get('/reminders', [ReminderController::class, 'index'])->name('reminders.index');
-    Route::post('/reminders', [ReminderController::class, 'store'])->name('reminders.store');
-    Route::put('/reminders/{reminder}', [ReminderController::class, 'update'])->name('reminders.update');
-    Route::patch('/reminders/{reminder}/toggle', [ReminderController::class, 'toggle'])->name('reminders.toggle');
-    Route::delete('/reminders/{reminder}', [ReminderController::class, 'destroy'])->name('reminders.destroy');
-});
+    Route::get('/gyms/map', [GymDirectoryController::class, 'map'])
+        ->name('gyms.map');
 
+    Route::get('/assistant', [GymDirectoryController::class, 'assistant'])
+        ->name('assistant.index');
+
+    Route::get('/gyms/{gym}', [GymDirectoryController::class, 'show'])
+        ->name('gyms.show');
+
+    Route::get('/favorites', [FavoriteGymController::class, 'index'])
+        ->name('favorites.index');
+
+    Route::post('/gyms/{gym}/favorite', [FavoriteGymController::class, 'store'])
+        ->name('favorites.store');
+
+    Route::delete('/gyms/{gym}/favorite', [FavoriteGymController::class, 'destroy'])
+        ->name('favorites.destroy');
+
+    Route::post('/gyms/{gym}/reviews', [GymReviewController::class, 'store'])
+        ->name('reviews.store');
+
+    Route::delete('/gyms/{gym}/reviews/{review}', [GymReviewController::class, 'destroy'])
+        ->name('reviews.destroy');
+
+    Route::get('/reminders', [ReminderController::class, 'index'])
+        ->name('reminders.index');
+
+    Route::post('/reminders', [ReminderController::class, 'store'])
+        ->name('reminders.store');
+
+    Route::put('/reminders/{reminder}', [ReminderController::class, 'update'])
+        ->name('reminders.update');
+
+Route::patch('/reminders/{reminder}/toggle', [ReminderController::class, 'toggle'])
+    ->name('reminders.toggle');
+
+Route::delete('/reminders/{reminder}', [ReminderController::class, 'destroy'])
+    ->name('reminders.destroy');
+
+Route::post('/api/chat', [
+    \App\Http\Controllers\AssistantController::class,
+    'chat'
+])->name('assistant.chat');
+
+Route::post('/api/smart-popup', [
+    \App\Http\Controllers\AssistantController::class,
+    'smartPopup'
+])->name('assistant.smart-popup');
+
+}); // إغلاق مجموعة مسارات المستخدم
+
+// Admin routes
 // Admin routes
 Route::middleware(['auth', 'verified', 'role:3'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
-        Route::get('/gyms', [AdminGymController::class, 'index'])
-            ->name('gyms.index');
 
-        Route::get('/gyms/{gym}', [AdminGymController::class, 'show'])
-            ->name('gyms.show');
-
-        Route::patch('/gyms/{gym}/status', [AdminGymController::class, 'updateStatus'])
-            ->name('gyms.status');
-
-        // عرض وثيقة رسمية - للأدمن فقط
         Route::get('/gyms/{gym}/documents/{document}', [AdminGymController::class, 'showDocument'])
             ->name('gyms.documents.show');
 
@@ -374,6 +405,3 @@ Route::middleware(['auth', 'verified', 'role:3'])
 
 require __DIR__ . '/auth.php';
 require __DIR__ . '/optifit_apex_preview.php';
-
-
- 

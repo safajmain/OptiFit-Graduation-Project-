@@ -1,3 +1,4 @@
+
 <?php
 
 return [
@@ -6,12 +7,6 @@ return [
     |--------------------------------------------------------------------------
     | Third Party Services
     |--------------------------------------------------------------------------
-    |
-    | This file is for storing the credentials for third party services such
-    | as Mailgun, Postmark, AWS and more. This file provides the de facto
-    | location for this type of information, allowing packages to have
-    | a conventional file to locate the various service credentials.
-    |
     */
 
     'postmark' => [
@@ -48,5 +43,12 @@ return [
         ),
         'timeout' => env('GYM_RECOMMENDATION_TIMEOUT', 10),
     ],
-  
+
+    // Shaker & Nada AI
+    'shaker_nada' => [
+        'url' => env('SHAKER_NADA_URL', 'http://127.0.0.1:8000'),
+        'internal_token' => env('SHAKER_NADA_INTERNAL_TOKEN'),
+        'timeout' => env('SHAKER_NADA_TIMEOUT', 30),
+    ],
+
 ];

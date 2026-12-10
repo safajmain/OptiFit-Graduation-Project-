@@ -17,9 +17,7 @@
 </head>
 
 <body class="apx-feature-page">
-<div style="background:red;color:white;padding:30px;text-align:center;font-size:22px;">
-        LAYOUT TEST - OPTIFIT
-    </div>
+ 
     @include('optifit_apex.partials.icons')
     <a class="apx-skip" href="#feature-main">انتقل إلى المحتوى الرئيسي</a>
     @php

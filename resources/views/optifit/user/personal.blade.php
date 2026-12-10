@@ -265,6 +265,134 @@
             font-size: 10px;
         }
     }
+
+
+/* ================================
+   MOBILE RESPONSIVE FIX
+================================ */
+
+@media (max-width: 768px) {
+
+    html,
+    body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .apx-form-card {
+        width: calc(100% - 24px) !important;
+        max-width: 100% !important;
+        margin: 15px auto !important;
+        box-sizing: border-box !important;
+        min-width: 0 !important;
+    }
+
+    .apx-form-card-header,
+    .apx-form-card-body {
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    .apx-form-card-header {
+        padding: 16px !important;
+        gap: 10px;
+    }
+
+    .apx-form-card-header h2 {
+        font-size: 20px !important;
+    }
+
+    .apx-form-card-body {
+        padding: 16px !important;
+    }
+
+    .apx-form-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+        width: 100% !important;
+    }
+
+    .apx-span-2 {
+        grid-column: 1 / -1 !important;
+        min-width: 0 !important;
+    }
+
+    .apx-field {
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+
+    .apx-field input,
+    .apx-field select {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    .apx-field button {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .bmi-card {
+        width: 100% !important;
+        padding: 14px 10px !important;
+        box-sizing: border-box !important;
+    }
+
+    .bmi-number {
+        font-size: 36px !important;
+    }
+
+    .bmi-labels {
+        font-size: 10px !important;
+        gap: 2px !important;
+    }
+
+    .budget-box {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 16px !important;
+    }
+
+    .apx-form-actions {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+        width: 100% !important;
+    }
+
+    .apx-form-actions a,
+    .apx-form-actions button {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 380px) {
+    .apx-form-card {
+        width: calc(100% - 16px) !important;
+    }
+
+    .apx-form-card-body {
+        padding: 12px !important;
+    }
+
+    .apx-form-grid {
+        gap: 10px !important;
+    }
+
+    .apx-form-card-header h2 {
+        font-size: 18px !important;
+    }
+}
+
 </style>
 
 <script>
@@ -393,44 +521,110 @@
         let marker = null;
         let selectedCoordinates = null;
 
-        openButton.addEventListener('click', function() {
-            modal.style.display = 'flex';
 
-            if (typeof L === 'undefined') {
-                selectedText.textContent = 'تعذّر تحميل الخريطة. تأكد من اتصال الإنترنت.';
-                return;
+openButton.addEventListener('click', function() {
+    modal.style.display = 'flex';
+
+    if (typeof L === 'undefined') {
+        selectedText.textContent = 'تعذّر تحميل الخريطة. تأكد من اتصال الإنترنت.';
+        return;
+    }
+
+    if (!map) {
+        map = L.map('locationPickerMap').setView([31.95, 35.93], 11);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        // اختيار الموقع يدوياً بالضغط على الخريطة
+        map.on('click', function(event) {
+            selectedCoordinates = event.latlng;
+
+            if (marker) {
+                marker.setLatLng(event.latlng);
+            } else {
+                marker = L.marker(event.latlng).addTo(map);
             }
 
-            if (!map) {
-                map = L.map('locationPickerMap').setView([31.95, 35.93], 11);
+            selectedText.textContent =
+                'الموقع المحدد: ' +
+                event.latlng.lat.toFixed(6) + ', ' +
+                event.latlng.lng.toFixed(6);
 
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                    maxZoom: 19,
-                    attribution: '&copy; OpenStreetMap contributors'
-                }).addTo(map);
+            confirmButton.disabled = false;
+        });
+    }
 
-                map.on('click', function(event) {
-                    selectedCoordinates = event.latlng;
+    setTimeout(function() {
+        map.invalidateSize();
+    }, 200);
 
-                    if (marker) {
-                        marker.setLatLng(event.latlng);
-                    } else {
-                        marker = L.marker(event.latlng).addTo(map);
-                    }
+    // طلب تحديد الموقع الحالي GPS
+    if (!navigator.geolocation) {
+        selectedText.textContent =
+            'متصفحك لا يدعم تحديد الموقع. اختر موقعك يدوياً من الخريطة.';
+        return;
+    }
 
-                    selectedText.textContent =
-                        'الموقع المحدد: ' +
-                        event.latlng.lat.toFixed(6) + ', ' +
-                        event.latlng.lng.toFixed(6);
+    selectedText.textContent = 'جاري تحديد موقعك الحالي...';
+    confirmButton.disabled = true;
 
-                    confirmButton.disabled = false;
-                });
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+            const lat = position.coords.latitude;
+            const lng = position.coords.longitude;
+
+            selectedCoordinates = L.latLng(lat, lng);
+
+            map.setView([lat, lng], 16);
+
+            if (marker) {
+                marker.setLatLng([lat, lng]);
+            } else {
+                marker = L.marker([lat, lng]).addTo(map);
             }
+
+            selectedText.textContent =
+                'تم تحديد موقعك بنجاح. يمكنك اختيار موقع آخر بالضغط على الخريطة.';
+
+            confirmButton.disabled = false;
 
             setTimeout(function() {
                 map.invalidateSize();
-            }, 100);
-        });
+            }, 200);
+        },
+
+        function(error) {
+            confirmButton.disabled = true;
+
+            if (error.code === 1) {
+                selectedText.textContent =
+                    'لم يتم منح إذن الموقع. اسمح لـ Safari بالوصول إلى موقعك، أو اختر موقعك يدوياً من الخريطة.';
+
+            } else if (error.code === 2) {
+                selectedText.textContent =
+                    'تعذّر تحديد موقعك الحالي. تأكد من تشغيل خدمات الموقع، أو اختر موقعك يدوياً.';
+
+            } else if (error.code === 3) {
+                selectedText.textContent =
+                    'انتهت مهلة تحديد الموقع. حاول مرة أخرى أو اختر موقعك يدوياً.';
+
+            } else {
+                selectedText.textContent =
+                    'حدث خطأ أثناء تحديد الموقع. يمكنك اختيار موقعك يدوياً.';
+            }
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 20000,
+            maximumAge: 0
+        }
+    );
+});
 
         function closeMap() {
             modal.style.display = 'none';

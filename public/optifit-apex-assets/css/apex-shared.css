@@ -189,3 +189,250 @@
     width: 100%;
     flex-shrink: 0;
 }
+
+
+/* ======================================
+   OPTIFIT FOOTER - DYNAMIC REDESIGN
+====================================== */
+
+.optifit-footer {
+    width: 100%;
+    margin-top: auto !important;
+    padding: 35px 5% 18px !important;
+    background: var(--apx-surface) !important;
+    border-top: 1px solid var(--apx-border) !important;
+    color: var(--apx-text) !important;
+    font-family: 'Tajawal', sans-serif;
+    box-sizing: border-box;
+    transition: background .3s, color .3s;
+}
+
+.optifit-footer-container {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+.optifit-footer-top {
+    display: grid !important;
+    grid-template-columns: 1.2fr 1fr 1fr 1.2fr;
+    gap: 35px !important;
+    padding-bottom: 30px !important;
+}
+
+.optifit-footer-logo {
+    color: var(--apx-text) !important;
+    font-size: 27px;
+    font-weight: 900;
+}
+
+.optifit-footer-logo span,
+.optifit-footer-column h3,
+.optifit-footer-founders strong,
+.optifit-footer-quote {
+    color: var(--apx-a) !important;
+}
+
+.optifit-footer-brand p,
+.optifit-footer-column a,
+.optifit-footer-founders span,
+.optifit-footer-story p {
+    color: var(--apx-muted) !important;
+}
+
+.optifit-footer-links {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px !important;
+}
+
+.optifit-footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.optifit-footer-column h3 {
+    font-size: 16px;
+    margin: 0 0 8px;
+}
+
+.optifit-footer-column a {
+    font-size: 14px;
+    transition: color .2s;
+}
+
+.optifit-footer-column a:hover {
+    color: var(--apx-a) !important;
+}
+
+.optifit-footer-story {
+    text-align: center;
+    padding: 20px 0 !important;
+    border-top: 1px solid var(--apx-border);
+    border-bottom: 1px solid var(--apx-border);
+}
+
+.optifit-footer-story h3 {
+    color: var(--apx-text);
+}
+
+.optifit-footer-heart {
+    color: var(--apx-a);
+}
+
+.optifit-footer-founders {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 15px;
+}
+
+.optifit-footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-top: 18px !important;
+    color: var(--apx-muted) !important;
+    font-size: 12px;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .optifit-footer-top {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px !important;
+    }
+
+    .optifit-footer-links {
+        justify-content: flex-start;
+        gap: 35px !important;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .optifit-footer {
+        padding: 28px 18px 18px !important;
+        margin-top: auto !important;
+    }
+
+    .optifit-footer-top {
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+        text-align: center;
+    }
+
+    .optifit-footer-brand {
+        text-align: center;
+    }
+
+    .optifit-footer-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px 12px !important;
+        text-align: center;
+    }
+
+    .optifit-footer-column {
+        align-items: center;
+    }
+
+    .optifit-footer-story {
+        padding: 18px 0 !important;
+    }
+
+    .optifit-footer-story p {
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    .optifit-footer-bottom {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 10px;
+    }
+}
+
+/* FOOTER AT PAGE BOTTOM */
+.dashboard-shell {
+    min-height: 100vh;
+}
+
+.dashboard-main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.optifit-footer {
+    margin-top: auto !important;
+    flex-shrink: 0;
+}
+
+
+/* Footer positioning */
+.dashboard-main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-main > .optifit-footer {
+    margin-top: auto !important;
+    flex-shrink: 0;
+}
+
+
+/* =================================
+   OPTIFIT PAGE LAYOUT & FOOTER
+================================= */
+
+.dashboard-shell {
+    min-height: 100vh;
+    align-items: stretch;
+}
+
+.dashboard-main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.user-page-content {
+    flex: 1 0 auto;
+    width: 100%;
+    min-width: 0;
+}
+
+.dashboard-main > .optifit-footer {
+    margin-top: auto !important;
+    width: 100%;
+    flex-shrink: 0;
+}
+
+/* Footer dynamic theme */
+.optifit-footer {
+    background: var(--apx-surface) !important;
+    color: var(--apx-text) !important;
+    border-top: 1px solid var(--apx-border) !important;
+}
+
+.footer-logo span,
+.footer-column h3,
+.footer-about h3,
+.footer-bottom span {
+    color: var(--apx-a) !important;
+}
+
+.footer-tagline,
+.footer-column a,
+.footer-about p,
+.footer-about span,
+.footer-bottom p {
+    color: var(--apx-muted) !important;
+}
+

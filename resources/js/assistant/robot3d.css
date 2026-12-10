@@ -1,182 +1,135 @@
-/* Shaker & Nada - 3D Robot Container */
 
+ 
+/* ==========================================
+   SHAKER & NADA
+   RESPONSIVE 3D ROBOT
+   DEFAULT POSITION: LEFT
+   DRAGGABLE: MOUSE + TOUCH
+   ========================================== */
+
+
+/* Main Robot Container */
 #optifit-robot3d-root {
-  position: fixed;
+    position: fixed !important;
 
-  right: 20px;
-  bottom: 20px;
+    /* Default Position - Left */
+    left: 20px;
+    right: auto;
+    top: auto;
+    bottom: 20px;
 
-  width: 210px;
-  height: 260px;
+    /* Desktop Size */
+    width: 210px;
+    height: 260px;
 
-  z-index: 990;
+    /* Visibility */
+    z-index: 9999 !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
 
-  background: transparent;
-  overflow: visible;
+    /* Appearance */
+    background: transparent;
+    overflow: visible;
 
-  /*
-     * Keep the current Laravel UI clickable.
-     * Interaction will be enabled in a later step.
-     */
-  pointer-events: none;
+    /* Interaction */
+    pointer-events: auto;
+    touch-action: none;
+
+    /* Animation */
+    transform-origin: left bottom;
+    transition: transform 350ms ease;
 }
+
 
 /* Three.js Canvas */
 #optifit-robot3d-root canvas {
-  display: block;
+    display: block !important;
 
-  width: 100%;
-  height: 100%;
+    width: 100% !important;
+    height: 100% !important;
 
-  background: transparent;
+    background: transparent;
+    pointer-events: none;
 }
 
-/* Tablet screens */
-@media (max-width: 900px) {
-  #optifit-robot3d-root {
-    width: 170px;
-    height: 210px;
 
-    right: 12px;
-    bottom: 12px;
-  }
+/* Robot Trigger */
+#optifit-robot3d-root .sn-robot-trigger {
+    pointer-events: auto;
+    touch-action: none;
+    cursor: grab;
 }
 
-/* Mobile screens */
-@media (max-width: 600px) {
-  #optifit-robot3d-root {
-    width: 130px;
-    height: 165px;
-
-    right: 8px;
-    bottom: 8px;
-  }
+#optifit-robot3d-root .sn-robot-trigger:active {
+    cursor: grabbing;
 }
 
-/* Mobile Robot — Responsive V2 */
-@media (max-width: 640px) {
-  #optifit-robot3d-root {
-    width: clamp(110px, 33vw, 145px);
-    height: clamp(140px, 42vw, 183px);
 
-    right: max(8px, env(safe-area-inset-right));
-    bottom: max(10px, env(safe-area-inset-bottom));
-  }
-}
-
-/* Mobile Robot - Compact Size */
-@media (max-width: 640px) {
-  #optifit-robot3d-root {
-    width: clamp(100px, 27vw, 120px);
-    height: clamp(126px, 34vw, 150px);
-
-    right: max(8px, env(safe-area-inset-right));
-    bottom: max(8px, env(safe-area-inset-bottom));
-  }
+/* Immersive Chat Mode */
+#optifit-robot3d-root.sn-robot--immersive {
+    transform: scale(1.4);
+    z-index: 10000 !important;
 }
 
 
 /* ==========================================
-   OptiFit AI - Smooth Robot Scaling V2
+   TABLET
    ========================================== */
 
-/* Normal robot */
-#optifit-robot3d-root {
-  width: 250px;
-  height: 315px;
+@media (max-width: 900px) {
+    #optifit-robot3d-root {
+        width: 160px;
+        height: 200px;
 
-  transform-origin: right bottom;
-  transform: scale(1);
-
-  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Expanded robot */
-
-#optifit-robot3d-root.sn-robot--immersive {
-  transform: scale(2.0);
-  z-index: 1200;
+        left: 12px;
+        right: auto;
+        bottom: 12px;
+    }
 }
 
 
-/* Medium desktop */
-@media (min-width: 1301px) and (max-width: 1499px) {
-  #optifit-robot3d-root.sn-robot--immersive {
-    transform: scale(1.75);
-  }
-}
+/* ==========================================
+   MOBILE
+   ========================================== */
 
-/* Small desktop */
-@media (min-width: 1121px) and (max-width: 1300px) {
-  #optifit-robot3d-root.sn-robot--immersive {
-    transform: scale(1.5);
-  }
-}
-
-@media (min-width: 901px) and (max-width: 1120px) {
-  #optifit-robot3d-root.sn-robot--immersive {
-    transform: scale(1.35);
-  }
-}
-
-/* Tablet */
-@media (min-width: 641px) and (max-width: 900px) {
-  #optifit-robot3d-root {
-    width: 195px;
-    height: 250px;
-  }
-
-  #optifit-robot3d-root.sn-robot--immersive {
-    transform: scale(1.1);
-  }
-}
-
-@media (min-width: 701px) and (max-width: 799px) {
-  #optifit-robot3d-root.sn-robot--immersive {
-    transform: scale(1.2);
-  }
-}
-
-
-
-/* Larger robot before opening chat - 800px to 900px */
-@media (min-width: 800px) and (max-width: 900px) {
-  #optifit-robot3d-root {
-    width: 235px;
-    height: 300px;
-  }
-
-  #optifit-robot3d-root.sn-robot--immersive {
-    transform: scale(1.33);
-  }
-}
-
-
-
-/* Mobile */
 @media (max-width: 640px) {
-  #optifit-robot3d-root {
-    width: 145px;
-    height: 190px;
-  }
+    #optifit-robot3d-root {
+        width: 120px;
+        height: 150px;
 
-  #optifit-robot3d-root.sn-robot--immersive {
-    transform:
-      translateY(calc(-100dvh + 257.5px)) scale(1.25);
-  }
+        left: max(8px, env(safe-area-inset-left));
+        right: auto;
+
+        bottom: max(12px, env(safe-area-inset-bottom));
+
+        z-index: 9999 !important;
+    }
+
+    #optifit-robot3d-root.sn-robot--immersive {
+        transform: scale(1.05);
+    }
 }
 
-/* Short mobile screens */
-@media (max-width: 640px) and (max-height: 650px) {
-  #optifit-robot3d-root.sn-robot--immersive {
-    transform:
-      translateY(calc(-100dvh + 229px)) scale(1.1);
-  }
+
+/* ==========================================
+   SMALL PHONES
+   ========================================== */
+
+@media (max-width: 380px) {
+    #optifit-robot3d-root {
+        width: 105px;
+        height: 132px;
+    }
 }
 
-/* Accessibility */
+
+/* ==========================================
+   ACCESSIBILITY
+   ========================================== */
+
 @media (prefers-reduced-motion: reduce) {
-  #optifit-robot3d-root {
-    transition: none;
-  }
+    #optifit-robot3d-root {
+        transition: none;
+    }
 }

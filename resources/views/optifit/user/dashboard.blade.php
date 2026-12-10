@@ -271,22 +271,24 @@
 
          @include('optifit_apex.partials.user-theme-studio')
 
-    @php
-        $userGender = strtolower(trim(
-            auth()->user()?->preferences?->gender ?? ''
-        ));
+     
 
-        $assistantGender = match ($userGender) {
-            'female', 'أنثى', 'انثى' => 'female',
-            default => 'male',
-        };
-    @endphp
-
-    <div id="optifit-robot3d-root"
-         data-gender="{{ $assistantGender }}"
-         data-page="dashboard">
-    </div>
+     <!-- #endregion -->
 
     <script defer src="{{ asset('optifit-apex-assets/js/user-dashboard.js') }}"></script>
+
+{{-- Shaker & Nada AI Robot --}}
+@php
+    $assistantGender = auth()->user()->preferences?->gender === 'female'
+        ? 'female'
+        : 'male';
+@endphp
+
+<div
+    id="optifit-robot3d-root"
+    data-gender="{{ $assistantGender }}">
+</div>
 </body>
 </html>
+
+ 

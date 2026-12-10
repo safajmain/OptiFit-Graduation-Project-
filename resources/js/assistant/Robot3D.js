@@ -17,18 +17,13 @@ export function createRobot3D(container, gender = 'male') {
   let active = true;
   let frameId = 0;
 
-  const theme = (g) => g === 'female' ? {
-    shell: 0xf04c9e,
-    shellLight: 0xff94c6,
-    shellDark: 0xb92569,
-    glow: 0xff5fbd,
-    eye: 0xff89dc
-  } : {
-    shell: 0x286deb,
-    shellLight: 0x65b0ff,
-    shellDark: 0x1646ae,
-    glow: 0x35c5ff,
-    eye: 0x75e4ff
+  // Shared OptiFit Apex palette for both personas.
+  const theme = {
+    shell: 0xc6ff45,
+    shellLight: 0xe9ffd0,
+    shellDark: 0x85b526,
+    glow: 0xc6ff45,
+    eye: 0xe9ffd0
   };
 
   const scene = new THREE.Scene();
@@ -51,7 +46,7 @@ export function createRobot3D(container, gender = 'male') {
   const key = new THREE.DirectionalLight(0xffffff, 3.2);
   key.position.set(-2.5, 4.5, 6);
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0x9fc8ff, 2.6);
+  const rim = new THREE.DirectionalLight(0xe9ffd0, 2.6);
   rim.position.set(3, 2, -3);
   scene.add(rim);
   const fill = new THREE.DirectionalLight(0xffffff, 1.1);
@@ -65,26 +60,26 @@ export function createRobot3D(container, gender = 'male') {
     clearcoat: 1, clearcoatRoughness: 0.095
   }));
   const darkMetal = track(new THREE.MeshStandardMaterial({
-    color: 0x172038, metalness: 0.68, roughness: 0.29
+    color: 0x262e28, metalness: 0.68, roughness: 0.29
   }));
   const visor = track(new THREE.MeshPhysicalMaterial({
-    color: 0x050c1e, metalness: 0.16, roughness: 0.11,
+    color: 0x101510, metalness: 0.16, roughness: 0.11,
     clearcoat: 1, clearcoatRoughness: 0.045
   }));
   const blackGlass = track(new THREE.MeshPhysicalMaterial({
-    color: 0x07152c, metalness: 0.23, roughness: 0.12,
+    color: 0x151c14, metalness: 0.23, roughness: 0.12,
     clearcoat: 1, clearcoatRoughness: 0.06
   }));
   const whiteHighlight = track(new THREE.MeshBasicMaterial({ color: 0xffffff }));
-  const shell = glossy(0x286deb);
-  const shellLight = glossy(0x65b0ff);
-  const shellDark = glossy(0x1646ae);
+  const shell = glossy(0xc6ff45);
+  const shellLight = glossy(0xe9ffd0);
+  const shellDark = glossy(0x85b526);
   const glow = track(new THREE.MeshStandardMaterial({
-    color: 0x35c5ff, emissive: 0x35c5ff,
+    color: 0xc6ff45, emissive: 0xc6ff45,
     emissiveIntensity: 2.1, metalness: 0.04, roughness: 0.26
   }));
-  const eyeGlow = track(new THREE.MeshBasicMaterial({ color: 0x75e4ff }));
-  const subtleGlow = track(new THREE.MeshBasicMaterial({ color: 0x35c5ff,
+  const eyeGlow = track(new THREE.MeshBasicMaterial({ color: 0xe9ffd0 }));
+  const subtleGlow = track(new THREE.MeshBasicMaterial({ color: 0xc6ff45,
     transparent: true, opacity: 0.35, depthWrite: false }));
 
   function mesh(geometry, material, parent, position = [0, 0, 0]) {
@@ -111,7 +106,7 @@ export function createRobot3D(container, gender = 'male') {
     [0.37, -1.06], [0.46, -0.86], [0.50, -0.67],
     [0.48, -0.48], [0.40, -0.34], [0.24, -0.27], [0.05, -0.27]
   ].map(([r, y]) => new THREE.Vector2(r, y));
-  mesh(new THREE.LatheGeometry(bodyPoints, 40), shell, robot);
+  const torso = mesh(new THREE.LatheGeometry(bodyPoints, 40), shell, robot);
   mesh(new THREE.CylinderGeometry(0.18, 0.19, 0.12, 28), darkMetal, robot, [0, -0.23, 0]);
   mesh(new THREE.TorusGeometry(0.20, 0.027, 8, 30), shellLight, robot, [0, -0.25, 0]).rotation.x = Math.PI / 2;
 
@@ -126,6 +121,51 @@ export function createRobot3D(container, gender = 'male') {
     mesh(round(0.045, 0.16, 0.028, 0.015), glow, dumbbell, [x, 0, 0]);
     mesh(round(0.028, 0.095, 0.03, 0.01), whiteHighlight, dumbbell, [x, 0, 0.015]);
   }
+ 
+// MALE ACCESSORY - LARGE PREMIUM NECKTIE
+const maleTie = new THREE.Group();
+maleTie.position.set(0, -0.43, 0.57);
+robot.add(maleTie);
+
+const tieMaterial = track(new THREE.MeshPhysicalMaterial({
+    color: 0x173b70,
+    metalness: 0.35,
+    roughness: 0.18,
+    clearcoat: 1
+}));
+
+// Large knot
+const tieKnot = mesh(
+    ball(1),
+    tieMaterial,
+    maleTie,
+    [0, 0, 0.025]
+);
+tieKnot.scale.set(0.105, 0.095, 0.07);
+
+// Wide tie
+const tieShape = new THREE.Shape();
+tieShape.moveTo(-0.075, -0.065);
+tieShape.lineTo(0.075, -0.065);
+tieShape.lineTo(0.17, -0.37);
+tieShape.lineTo(0, -0.53);
+tieShape.lineTo(-0.17, -0.37);
+tieShape.closePath();
+
+mesh(
+    new THREE.ExtrudeGeometry(tieShape, {
+        depth: 0.06,
+        bevelEnabled: true,
+        bevelSegments: 4,
+        bevelSize: 0.018,
+        bevelThickness: 0.015
+    }),
+    tieMaterial,
+    maleTie,
+    [0, 0, 0.035]
+);
+
+
   const heartGroup = new THREE.Group();
   heartGroup.position.set(0, -0.69, 0.608);
   robot.add(heartGroup);
@@ -196,15 +236,128 @@ export function createRobot3D(container, gender = 'male') {
     mesh(round(0.08, 0.31, 0.26, 0.038), glow,
       headPivot, [side * 0.855, -0.015, 0.16]);
   }
-  // Antenna with metallic curved shaft and glowing ball.
-  lightTube([[0, 0.64, 0], [0.035, 0.78, 0],
-    [0.11, 0.87, 0]], 0.042, headPivot, darkMetal);
-  mesh(ball(0.12), glow, headPivot, [0.11, 0.95, 0]);
-  mesh(ball(0.055), whiteHighlight, headPivot, [0.075, 0.985, 0.048]);
+  // Build both lightweight antenna variants once; toggle on persona change.
+  const maleAntenna = new THREE.Group();
+  const femaleAntenna = new THREE.Group();
+  headPivot.add(maleAntenna, femaleAntenna);
+  lightTube([[0, 0.64, 0], [0, 0.78, 0], [0, 0.89, 0]], 0.042, maleAntenna, darkMetal);
+  mesh(round(0.19, 0.16, 0.18, 0.065), glow, maleAntenna, [0, 0.95, 0]);
+  lightTube([[0, 0.64, 0], [0.035, 0.78, 0], [0.15, 0.87, 0]], 0.035, femaleAntenna, darkMetal);
+  mesh(ball(0.105), glow, femaleAntenna, [0.17, 0.94, 0]);
+  mesh(ball(0.045), whiteHighlight, femaleAntenna, [0.14, 0.97, 0.055]);
+
+// FEMALE ACCESSORY - Elegant 3D Bow
+ 
+
+  // FEMALE ACCESSORY - Large Elegant 3D Bow
+  const femaleBow = new THREE.Group();
+  headPivot.add(femaleBow);
+
+  const bowMaterial = track(new THREE.MeshPhysicalMaterial({
+    color: 0xff78b5,
+    metalness: 0.18,
+    roughness: 0.20,
+    clearcoat: 1
+  }));
+
+  // Left loop
+  const leftBow = mesh(
+    ball(1),
+    bowMaterial,
+    femaleBow,
+    [-0.20, 0.78, 0.30]
+  );
+  leftBow.scale.set(0.25, 0.17, 0.10);
+  leftBow.rotation.z = -0.42;
+
+  // Right loop
+  const rightBow = mesh(
+    ball(1),
+    bowMaterial,
+    femaleBow,
+    [0.20, 0.78, 0.30]
+  );
+  rightBow.scale.set(0.25, 0.17, 0.10);
+  rightBow.rotation.z = 0.42;
+
+  // Center knot
+  const bowKnot = mesh(
+    ball(1),
+    bowMaterial,
+    femaleBow,
+    [0, 0.78, 0.37]
+  );
+  bowKnot.scale.set(0.11, 0.11, 0.09);
+
+  // Highlight
+  mesh(
+    ball(0.035),
+    whiteHighlight,
+    femaleBow,
+    [-0.035, 0.83, 0.44]
+  );
 
   // FACE — two independently animated eyes (rings, pupils, highlights), eyebrows and mouth.
+ 
+// MALE ACCESSORY - PREMIUM 3D GLASSES
+const maleGlasses = new THREE.Group();
+headPivot.add(maleGlasses);
+
+const frameMaterial = track(
+    new THREE.MeshPhysicalMaterial({
+        color: 0xdce4e8,
+        metalness: 0.9,
+        roughness: 0.16,
+        clearcoat: 1,
+        clearcoatRoughness: 0.08
+    })
+);
+
+
+const lensMaterial = track(
+    new THREE.MeshPhysicalMaterial({
+        color: 0xe8f4fa,
+        transparent: true,
+        opacity: 0.22,
+        roughness: 0.15,
+        metalness: 0.1,
+        depthWrite: false
+    })
+);
+
+// Glasses lenses and frames
+for (const side of [-1, 1]) {
+    const x = side * 0.25;
+
+    const frame = mesh(
+        new THREE.TorusGeometry(0.165, 0.025, 12, 40),
+        frameMaterial,
+        maleGlasses,
+        [x, 0.10, 0.675]
+    );
+
+    const lens = mesh(
+        new THREE.CircleGeometry(0.14, 40),
+        lensMaterial,
+        maleGlasses,
+        [x, 0.10, 0.666]
+    );
+}
+
+// Bridge
+lightTube(
+    [[-0.085, 0.10, 0.68], [0, 0.12, 0.70],
+     [0.085, 0.10, 0.68]],
+    0.022,
+    maleGlasses,
+    frameMaterial
+);
+
   const eyes = [];
   const brows = [];
+  const maleBrows = [];
+  const femaleBrows = [];
+  const lashes = [];
   for (const side of [-1, 1]) {
     const eye = new THREE.Group();
 
@@ -214,13 +367,24 @@ eye.position.set(side * 0.25, 0.10, 0.605);
     mesh(ball(0.083, 20, 16), eyeGlow, eye, [0, 0, 0.012]);
     mesh(ball(0.047, 16, 12), visor, eye, [0.006, -0.003, 0.081]);
     mesh(ball(0.019, 12, 10), whiteHighlight, eye, [-0.027, 0.035, 0.117]);
+    const lashGroup = new THREE.Group();
+    eye.add(lashGroup);
+    for (let i = 0; i < 3; i++) {
+      const angle = 0.20 + i * 0.29;
+      const x = Math.cos(angle), y = Math.sin(angle);
+      lightTube([[side * x * 0.153, y * 0.153, 0.025],
+        [side * x * 0.197, y * 0.197 + 0.014, 0.026]], 0.009, lashGroup, eyeGlow);
+    }
+    lashes.push(lashGroup);
     eyes.push(eye);
     const brow = new THREE.Group();
 
 brow.position.set(side * 0.25, 0.34, 0.593);
     headPivot.add(brow);
-    lightTube([[-0.105, -0.015, 0], [0, 0.025, 0], [0.105, -0.015, 0]],
-      0.012, brow, glow);
+    maleBrows.push(lightTube([[-0.12, 0, 0], [0, 0.012, 0], [0.12, 0, 0]],
+      0.018, brow, glow));
+    femaleBrows.push(lightTube([[-0.105, -0.015, 0], [0, 0.04, 0], [0.105, -0.015, 0]],
+      0.011, brow, glow));
     brows.push(brow);
   }
 
@@ -241,7 +405,7 @@ brow.position.set(side * 0.25, 0.34, 0.593);
   const halo = new THREE.Group();
   scene.add(halo);
   const haloMaterial = track(new THREE.MeshBasicMaterial({
-    color: 0x35c5ff, transparent: true, opacity: 0.32,
+    color: 0xc6ff45, transparent: true, opacity: 0.32,
     depthWrite: false, blending: THREE.AdditiveBlending
   }));
   const haloRing = mesh(new THREE.TorusGeometry(0.42, 0.065, 9, 48),
@@ -249,10 +413,38 @@ brow.position.set(side * 0.25, 0.34, 0.593);
   haloRing.rotation.x = Math.PI / 2;
   haloRing.scale.y = 0.55;
 
+
+function setTheme(accentColor) {
+    const base = new THREE.Color(accentColor || '#c6ff45');
+
+    const hsl = {};
+    base.getHSL(hsl);
+
+    const light = new THREE.Color().setHSL(
+        hsl.h,
+        hsl.s * 0.55,
+        Math.min(0.92, hsl.l + 0.34)
+    );
+
+    const dark = new THREE.Color().setHSL(
+        hsl.h,
+        Math.min(1, hsl.s * 1.1),
+        Math.max(0.16, hsl.l * 0.62)
+    );
+
+    theme.shell = base.getHex();
+    theme.shellLight = light.getHex();
+    theme.shellDark = dark.getHex();
+    theme.glow = base.getHex();
+    theme.eye = light.getHex();
+
+    setGender(currentGender);
+}
+
   function setGender(nextGender) {
     if (!['male', 'female'].includes(nextGender)) return;
     currentGender = nextGender;
-    const c = theme(currentGender);
+    const c = theme;
     shell.color.setHex(c.shell);
     shellLight.color.setHex(c.shellLight);
     shellDark.color.setHex(c.shellDark);
@@ -261,9 +453,26 @@ brow.position.set(side * 0.25, 0.34, 0.593);
     eyeGlow.color.setHex(c.eye);
     subtleGlow.color.setHex(c.glow);
     haloMaterial.color.setHex(c.glow);
-    rim.color.setHex(currentGender === 'female' ? 0xffb3e0 : 0x9fc8ff);
+    rim.color.setHex(c.eye);
+    const female = currentGender === 'female';
+    torso.scale.x = female ? 0.96 : 1.08;
+    headPivot.scale.set(female ? 0.90 : 0.97, female ? 0.96 : 0.92, 1);
+    shoulders.forEach(({ pivot, side }) => {
+      pivot.position.x = side * (female ? 0.51 : 0.59);
+      pivot.scale.set(female ? 0.88 : 1.08, 1, female ? 0.94 : 1.05);
+    });
+   maleAntenna.visible = !female;
+femaleAntenna.visible = false;
+femaleBow.visible = female;
+    maleBrows.forEach(b => { b.visible = !female; });
+    femaleBrows.forEach(b => { b.visible = female; });
+    lashes.forEach(l => { l.visible = female; });
     dumbbell.visible = currentGender === 'male';
-    heartGroup.visible = currentGender === 'female';
+heartGroup.visible = currentGender === 'female';
+
+maleTie.visible = currentGender === 'male';
+maleTie.visible = currentGender === 'male';
+maleGlasses.visible = currentGender === 'male';
   }
   setGender(currentGender);
 
@@ -363,6 +572,12 @@ case 'tired':
       default:
         break;
     }
+    // Persona-specific gesture accents; same existing animation loop.
+    if (currentGender === 'female' && (state === 'happy' || state === 'excited')) {
+      leftAngle = -0.22;
+      rightAngle = 0.86 + Math.sin(t * 5.2) * 0.19;
+      headTilt *= 0.75;
+    }
     // Periodic natural blink, except explicit face states.
     const blink = (t % 4.8) < 0.14 ? 0.14 : 1;
     if (state === 'idle') eyeHeight *= blink;
@@ -407,7 +622,7 @@ case 'tired':
         state = nextState;
       }
     },
-    setGender,
+  setGender,  setTheme, 
     destroy() {
       if (!active) return;
       active = false;

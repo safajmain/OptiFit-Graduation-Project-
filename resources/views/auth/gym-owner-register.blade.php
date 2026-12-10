@@ -157,10 +157,7 @@
                     ناديك يستحق <em>مساحة أقوى.</em>
                 </h1>
 
-                <p>
-                    أنشئ حساب المالك وسجّل بيانات النادي في معاملة MySQL واحدة؛
-                    بعدها يظهر الطلب بحالة قيد المراجعة.
-                </p>
+                
             </div>
 
             <div class="apx-auth-facts">
@@ -188,10 +185,7 @@
 
                     <h2>أضف ناديك.</h2>
 
-                    <p>
-                        الحقول المطلوبة تُرسل مباشرة إلى Laravel،
-                        بدون حفظ متصفح بديل.
-                    </p>
+                    
                 </header>
 
                 @if($errors->any())
@@ -363,7 +357,7 @@
                             </div>
 
                             <div class="apx-field @error('area') has-error @enderror">
-                                <label for="area">المنطقة (اختياري)</label>
+                                <label for="area">المنطقة  </label>
 
                                 <input
                                     id="area"
@@ -392,7 +386,7 @@
                             </div>
 
                             <div class="apx-field @error('phone') has-error @enderror">
-                                <label for="phone">الهاتف (اختياري)</label>
+                                <label for="phone">الهاتف  </label>
 
                                 <input
                                     id="phone"
@@ -408,7 +402,7 @@
                             </div>
 
                             <div class="apx-field @error('website_url') has-error @enderror">
-                                <label for="website_url">الموقع الإلكتروني (اختياري)</label>
+                                <label for="website_url">الموقع الإلكتروني  </label>
 
                                 <input
                                     id="website_url"
@@ -424,7 +418,7 @@
                             </div>
 
                             <div class="apx-field apx-span-2 @error('description') has-error @enderror">
-                                <label for="description">وصف النادي (اختياري)</label>
+                                <label for="description">وصف النادي  </label>
 
                                 <textarea
                                     id="description"

@@ -170,15 +170,15 @@
 
             @endif
 
-            <div class="user-page-content">
+        <div class="user-page-content">
 
     @yield('content')
 
 </div>
 
- <div style="background:red;color:white;padding:30px;text-align:center;font-size:22px;">
-    FOOTER TEST - USER
-</div>
+{{-- Footer --}}
+@include('optifit_apex.partials.footer')
+
 </main>
     </div>
 
@@ -196,6 +196,18 @@
 
     @stack('scripts')
 
-</body>
 
+{{-- Shaker & Nada AI Widget --}}
+@php
+    $assistantGender = auth()->user()->preferences?->gender === 'female'
+        ? 'female'
+        : 'male';
+@endphp
+
+<div
+    id="optifit-robot3d-root"
+    data-gender="{{ $assistantGender }}"
+></div>
+
+</body>
 </html>

@@ -7,12 +7,53 @@
 @section('content')
 
 <style>
-    .smart-recommendation {
-        padding: 26px;
-        margin: 22px 0;
-        border: 1px solid rgba(94, 234, 212, .3);
-        border-radius: 20px;
-        background: linear-gradient(135deg, #173842, #102b35);
+ 
+<style>
+   
+.smart-recommendation {
+    padding: 26px;
+    margin: 22px 0;
+    border: 2px solid var(--apx-a) !important;
+    border-radius: 20px;
+    background: linear-gradient(
+        135deg,
+        var(--apx-surface),
+        var(--apx-alt)
+    );
+    color: var(--apx-text);
+    box-shadow: 0 0 0 2px color-mix(
+        in srgb, var(--apx-a) 12%, transparent
+    );border: 1px solid var(--apx-border);
+
+      border-radius: 16px;
+              border: 1px solid var(--apx-border);
+
+}
+
+
+    /* بوكسات أفضل بديلين */
+    .smart-alternative-card {
+        padding: 20px;
+        border-radius: 16px;
+        background: linear-gradient(
+            135deg,
+            var(--apx-surface),
+            var(--apx-alt)
+        );
+        border: 1px solid var(--apx-border);
+        color: var(--apx-text);
+        transition: background .35s, border-color .35s;
+    }
+
+    /* العناوين والنصوص */
+    .smart-recommendation h2,
+    .smart-recommendation h3,
+    .smart-recommendation p,
+    .smart-recommendation li,
+    .smart-alternative-card h3,
+    .smart-alternative-card p,
+    .smart-alternative-card li {
+        color: var(--apx-text);
     }
 
     .smart-recommendation h2 {
@@ -20,22 +61,46 @@
         font-size: clamp(1.5rem, 3vw, 2.2rem);
     }
 
+    .smart-alternative-card h3 {
+        margin: 8px 0;
+    }
+
     .smart-recommendation p {
         line-height: 1.9;
     }
 
+    /* أسباب التوصية */
     .smart-reasons {
         margin: 16px 0;
         padding-inline-start: 24px;
         line-height: 2;
     }
 
+    .smart-alternative-card ul {
+        padding-inline-start: 22px;
+        line-height: 1.9;
+    }
+/* توحيد إطار النادي الأنسب مع بوكسات البدائل */
+section.smart-recommendation {
+    border: 1px solid var(--apx-border) !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 16px !important;
+}
+    /* السعر */
     .smart-price {
         font-weight: bold;
-        color: #5eead4;
+        color: var(--apx-a);
         margin: 12px 0;
     }
 
+    /* عنوان التوصية */
+    .smart-recommendation .apx-eyebrow,
+    .smart-alternative-card .apx-eyebrow {
+        color: var(--apx-a);
+    }
+
+    /* قسم البدائل */
     .smart-alternatives {
         margin-top: 28px;
     }
@@ -44,27 +109,40 @@
         margin-bottom: 16px;
     }
 
-    .smart-alternative-card {
-        padding: 20px;
-        border-radius: 16px;
-        background: #17313b;
-        border: 1px solid rgba(255, 255, 255, .1);
-    }
-
-    .smart-alternative-card h3 {
-        margin: 8px 0;
-    }
-
-    .smart-alternative-card ul {
-        padding-inline-start: 22px;
-        line-height: 1.9;
-    }
-
+    /* الأزرار */
     .smart-alternative-card .apx-primary,
     .smart-recommendation .apx-primary {
         display: inline-flex;
         margin-top: 14px;
     }
+
+    .smart-recommendation {
+    direction: rtl !important;
+    text-align: right !important;
+    padding: 26px 32px !important;
+    box-sizing: border-box !important;
+}
+
+.smart-recommendation h2,
+.smart-recommendation h3,
+.smart-recommendation p,
+.smart-recommendation ul {
+    text-align: right !important;
+    margin-right: 0 !important;
+}
+
+.smart-recommendation .smart-reasons {
+    padding-right: 24px !important;
+    padding-left: 0 !important;
+}
+
+@media (max-width: 600px) {
+    .smart-recommendation {
+        padding: 18px !important;
+    }
+}
+</style>
+
 </style>
 
 <section class="apx-page-hero">
