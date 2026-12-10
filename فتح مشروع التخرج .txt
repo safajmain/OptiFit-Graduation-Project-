@@ -1,0 +1,14 @@
+cd gym-recommendation
+
+python -m pip install -r requirements.txt
+
+python api.py
+
+
+-----
+
+php artisan serve
+
+
+-------
+

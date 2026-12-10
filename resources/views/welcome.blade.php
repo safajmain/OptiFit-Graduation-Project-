@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('optifit-apex-assets/css/welcome.css') }}">
- 
+ <link rel="stylesheet" href="{{ asset('optifit-apex-assets/css/apex-shared.css') }}">
 </head>
 <body>
     <svg class="icon-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -238,24 +238,9 @@
             </div>
         </section>
     </main>
+ 
+@include('optifit_apex.partials.footer')
 
-    <footer class="welcome-footer">
-        <div class="welcome-container footer-inner">
-            <a class="brand brand-footer" href="{{ url('/') }}" aria-label="OptiFit - الصفحة الرئيسية">
-                <span class="brand-word">OPTI<span>FIT</span></span>
-            </a>
-            <p>رحلتك الرياضية تبدأ بخطوة.</p>
-            <nav aria-label="روابط الحساب">
-                @guest
-                    <a href="{{ route('login') }}">تسجيل الدخول</a>
-                    <a href="{{ route('register') }}">إنشاء حساب</a>
-                @else
-                    <a href="{{ route('dashboard') }}">حسابي</a>
-                @endguest
-                <a href="{{ route('gym-owner.register') }}">أضف ناديك</a>
-            </nav>
-        </div>
-    </footer>
 
  
 </body>

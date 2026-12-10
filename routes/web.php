@@ -1,4 +1,5 @@
 <?php
+use App\Http\Controllers\PushSubscriptionController;
  use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Auth\GymOwnerRegistrationController;
 use App\Http\Controllers\AdminGymController;
@@ -331,6 +332,12 @@ Route::middleware(['auth', 'verified', 'role:2'])
 // User routes
 Route::middleware(['auth', 'verified', 'role:1'])->group(function () {
 
+// Web Push subscriptions
+Route::post('/push/subscribe', [PushSubscriptionController::class, 'store'])
+    ->name('push.subscribe');
+
+Route::delete('/push/unsubscribe', [PushSubscriptionController::class, 'destroy'])
+    ->name('push.unsubscribe');
     Route::get('/gyms', [GymDirectoryController::class, 'index'])
         ->name('gyms.index');
 
@@ -389,16 +396,30 @@ Route::post('/api/smart-popup', [
 }); // إغلاق مجموعة مسارات المستخدم
 
 // Admin routes
+
 // Admin routes
 Route::middleware(['auth', 'verified', 'role:3'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
 
+        // قائمة النوادي للمراجعة
+        Route::get('/gyms', [AdminGymController::class, 'index'])
+            ->name('gyms.index');
+
+        // تفاصيل النادي
+        Route::get('/gyms/{gym}', [AdminGymController::class, 'show'])
+            ->name('gyms.show');
+
+        // اعتماد أو رفض النادي
+        Route::patch('/gyms/{gym}/status', [AdminGymController::class, 'updateStatus'])
+            ->name('gyms.status');
+
+        // عرض الوثائق الرسمية
         Route::get('/gyms/{gym}/documents/{document}', [AdminGymController::class, 'showDocument'])
             ->name('gyms.documents.show');
 
-        // مراجعة وثيقة رسمية - للأدمن فقط
+        // اعتماد أو رفض الوثائق
         Route::patch('/gyms/{gym}/documents/{document}/status', [AdminGymController::class, 'updateDocumentStatus'])
             ->name('gyms.documents.status');
     });

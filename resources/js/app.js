@@ -92,3 +92,19 @@ if (document.readyState === 'loading') {
 } else {
     mountAssistant();
 }
+
+
+
+// OptiFit Web Push - Register Service Worker
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', async () => {
+        try {
+            const registration = await navigator.serviceWorker.register('/sw.js');
+
+            console.log('OptiFit Service Worker registered:', registration);
+
+        } catch (error) {
+            console.error('Service Worker registration failed:', error);
+        }
+    });
+}

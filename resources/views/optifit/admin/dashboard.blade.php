@@ -640,7 +640,9 @@
 
                 </section>
 
-            </main>
+                        </main>
+
+            @include('optifit_apex.partials.footer')
 
         </div>
 
