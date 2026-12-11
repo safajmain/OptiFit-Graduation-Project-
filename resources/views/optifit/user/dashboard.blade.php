@@ -134,6 +134,7 @@
             @endif
 
             <section class="dashboard-hero" aria-labelledby="hero-title">
+               <div class="hero-gym-photo" aria-hidden="true"></div>
                 <svg class="hero-watermark" aria-hidden="true"><use href="#ap-dumbbell"/></svg>
                 <div class="hero-copy">
                     <span class="eyebrow">DISCOVER. TRAIN. EVOLVE.</span>
@@ -240,7 +241,7 @@
                 </div>
             </section>
 
-@include('optifit_apex.partials.footer')             </footer>
+@include('optifit_apex.partials.footer')             
         </main>
     </div>
 

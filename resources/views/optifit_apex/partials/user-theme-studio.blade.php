@@ -1,4 +1,4 @@
- 
+
 <button class="theme-backdrop" type="button" data-theme-close aria-label="إغلاق إعدادات المظهر"></button>
 
 <aside class="theme-studio" data-theme-studio role="dialog" aria-modal="true" aria-labelledby="theme-title" aria-hidden="true">
@@ -7,9 +7,8 @@
 
     <div class="studio-head">
         <div>
-            <span class="eyebrow">CUSTOMIZE YOUR EXPERIENCE</span>
-            <h2 id="theme-title">خصّص مظهر OptiFit.</h2>
-            <p>14 لوناً لتختار الهوية التي تناسب ذوقك.</p>
+            <span class="eyebrow">YOUR STYLE, YOUR SPACE</span>
+            <h2 id="theme-title">خلّي OptiFit على ذوقك.</h2>
         </div>
 
         <button class="dialog-close" type="button" data-theme-close aria-label="إغلاق إعدادات المظهر">
@@ -21,9 +20,9 @@
 
     <div class="studio-preview">
         <div>
-            <span>الثيم الحالي</span>
-            <strong data-theme-name>أخضر كهربائي</strong>
-            <small>تغيير بصري لا يعدّل بيانات حسابك.</small>
+            <span>لونك الحالي</span>
+            <strong data-theme-name>ليموني منعش</strong>
+            <small>غيّر الأجواء وقت ما تحب، من غير ما يتغيّر أي شيء بحسابك.</small>
         </div>
         <svg aria-hidden="true">
             <use href="#apx-dumbbell"/>
@@ -33,27 +32,27 @@
     <div class="studio-content">
 
         <div class="studio-label">
-            <strong>اختر لونك المفضل</strong>
-            <span>14 COLORS</span>
+            <strong>أي لون بشبهك اليوم؟</strong>
+            <span>14 لون على ذوقك</span>
         </div>
 
-        <div class="theme-grid" role="group" aria-label="اختيار ثيم الواجهة">
+        <div class="theme-grid" role="group" aria-label="اختيار لون واجهة OptiFit">
 
             @foreach ([
-                ['volt','أخضر ليموني','#c8ff46','ليموني'],
-                ['glacier','أزرق سماوي','#66dfff','سماوي'],
-                ['ultraviolet','بنفسجي','#d2a4ff','بنفسجي'],
-                ['ember','برتقالي','#ffab82','برتقالي'],
-                ['royal','ذهبي','#ffdd7b','ذهبي'],
-                ['tidal','تركوازي','#63f4e0','تركوازي'],
+                ['volt','ليموني منعش','#c8ff46','ليموني'],
+                ['glacier','سماوي هادئ','#66dfff','سماوي'],
+                ['ultraviolet','بنفسجي حالم','#d2a4ff','بنفسجي'],
+                ['ember','برتقالي دافئ','#ffab82','برتقالي'],
+                ['royal','ذهبي أنيق','#ffdd7b','ذهبي'],
+                ['tidal','تركوازي منعش','#63f4e0','تركوازي'],
                 ['cobalt','أزرق ملكي','#8eadff','أزرق'],
-                ['sakura','وردي','#ff9bce','وردي'],
-                ['crimson','أحمر','#ff6d78','أحمر'],
-                ['graphite','فضي','#e3eaf3','فضي'],
-                ['copper','نحاسي','#f2b881','نحاسي'],
-                ['solar','أصفر','#f8e869','أصفر'],
-                ['mint','أخضر نعناعي','#95ffc2','نعناعي'],
-                ['fuchsia','فوشيا','#ff91f5','فوشيا']
+                ['sakura','وردي ناعم','#ff9bce','وردي'],
+                ['crimson','أحمر جريء','#ff6d78','أحمر'],
+                ['graphite','فضي كلاسيكي','#e3eaf3','فضي'],
+                ['copper','نحاسي دافئ','#f2b881','نحاسي'],
+                ['solar','أصفر مشرق','#f8e869','أصفر'],
+                ['mint','نعناعي هادئ','#95ffc2','نعناعي'],
+                ['fuchsia','فوشيا حيوي','#ff91f5','فوشيا']
             ] as [$id,$label,$color,$short])
 
                 <button
@@ -80,8 +79,8 @@
             class="reset-theme"
             type="button"
             data-theme-reset
-            title="استعادة الثيم الافتراضي"
-            aria-label="استعادة الثيم الافتراضي">
+            title="رجّع اللون الأصلي"
+            aria-label="استعادة اللون الافتراضي">
 
             <svg viewBox="0 0 24 24"
                  width="21"
@@ -99,7 +98,7 @@
         </button>
 
         <button class="primary-button" type="button" data-theme-close>
-            تم
+            هيك أحلى!
         </button>
 
     </div>

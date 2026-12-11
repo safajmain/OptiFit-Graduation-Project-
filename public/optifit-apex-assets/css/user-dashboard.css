@@ -1681,3 +1681,111 @@ svg {
         border-radius: 18px 18px 18px 18px !important;
     }
 }
+ /* OptiFit Premium Hero — Dynamic Theme */
+
+.dashboard-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.dashboard-hero .hero-gym-photo {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 56%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            to left,
+            var(--background) 0%,
+            transparent 75%
+        ),
+        linear-gradient(
+            to top,
+            color-mix(in srgb, var(--accent) 13%, transparent),
+            transparent 70%
+        ),
+       url('/optifit-apex-assets/img/optifit-hero-gym.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.65;
+    filter: saturate(0.75);
+    transition: opacity .35s ease;
+}
+
+.dashboard-hero .hero-copy,
+.dashboard-hero .hero-profile {
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width: 768px) {
+    .dashboard-hero .hero-gym-photo {
+        width: 100%;
+        height: 55%;
+        top: auto;
+        bottom: 0;
+        opacity: 0.25;
+    }
+}
+
+
+/* Hero photo and profile positioning fix */
+
+.dashboard-hero .hero-gym-photo {
+    z-index: 0 !important;
+}
+
+.dashboard-hero .hero-watermark {
+    z-index: 0;
+}
+
+.dashboard-hero .hero-copy {
+    position: relative;
+    z-index: 3;
+}
+
+.dashboard-hero .hero-profile {
+    position: absolute;
+    z-index: 2;
+    left: 5%;
+    top: 12%;
+    width: 220px;
+}
+
+@media (max-width: 1100px) and (min-width: 621px) {
+    .dashboard-hero .hero-copy {
+        max-width: 65%;
+    }
+
+    .dashboard-hero .hero-copy h2 {
+        font-size: clamp(35px, 4.5vw, 60px);
+    }
+
+    .dashboard-hero .hero-profile {
+        left: 3%;
+        top: 10%;
+        width: 175px;
+        padding: 16px;
+    }
+}
+
+@media (max-width: 620px) {
+    .dashboard-hero .hero-profile {
+        left: 22px;
+        right: 22px;
+        top: auto;
+        bottom: 22px;
+        width: auto;
+        transform: none;
+    }
+
+    .dashboard-hero .hero-copy {
+        max-width: 100%;
+    }
+}
