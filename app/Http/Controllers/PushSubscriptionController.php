@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class PushSubscriptionController extends Controller
 {
@@ -16,12 +17,23 @@ class PushSubscriptionController extends Controller
             'contentEncoding' => ['nullable', 'string', 'max:255'],
         ]);
 
-        $request->user()->updatePushSubscription(
-            $data['endpoint'],
-            $data['keys']['p256dh'],
-            $data['keys']['auth'],
-            $data['contentEncoding'] ?? null
-        );
+        DB::transaction(function () use ($request, $data) {
+
+            // Remove this browser subscription from previous accounts.
+            DB::table('push_subscriptions')
+                ->where('endpoint', $data['endpoint'])
+                ->where('subscribable_type', $request->user()->getMorphClass())
+                ->where('subscribable_id', '!=', $request->user()->getKey())
+                ->delete();
+
+            // Save or update subscription for the current account.
+            $request->user()->updatePushSubscription(
+                $data['endpoint'],
+                $data['keys']['p256dh'],
+                $data['keys']['auth'],
+                $data['contentEncoding'] ?? null
+            );
+        });
 
         return response()->json([
             'success' => true,

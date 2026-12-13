@@ -66,16 +66,15 @@
 
 .optifit-footer {
     --apx-a: var(--accent, #22c55e);
---apx-text: var(--text);
---apx-muted: var(--text-muted);
---apx-a: var(--accent);
+    --apx-text: var(--text);
+    --apx-muted: var(--text-muted);
+    --apx-a: var(--accent);
 
-width: 94%;
-max-width: 1250px;
-margin: 25px auto 0;
-padding: 25px 4% 15px;
-border-radius: 24px;
-
+    width: 94%;
+    max-width: 1250px;
+    margin: 25px auto 0;
+    padding: 25px 4% 15px;
+    border-radius: 24px;
 
     background: var(--surface, #111827);
     color: var(--text, #f1f5f9);
@@ -88,7 +87,6 @@ border-radius: 24px;
     overflow: hidden;
 }
 
- 
 .optifit-footer *,
 .optifit-footer *::before,
 .optifit-footer *::after {

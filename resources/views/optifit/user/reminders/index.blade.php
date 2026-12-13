@@ -9,46 +9,64 @@
 
 <section class="apx-page-hero">
     <div>
-        <span class="apx-eyebrow">TRAINING ROUTINE</span>
-        <h1>لا تفوّت <em>تمرينك.</em></h1>
+        <span class="apx-eyebrow">YOUR ROUTINE, YOUR WAY</span>
+        <h1>خليك على <em>موعد مع هدفك.</em></h1>
     </div>
 </section>
 
-{{-- Web Push Notifications --}}
+{{-- Push Notifications --}}
 <section
-    class="apx-panel"
+    class="apx-panel optifit-notification-panel"
     id="optifit-push-settings"
     data-vapid-public-key="{{ config('webpush.vapid.public_key') }}"
     data-csrf-token="{{ csrf_token() }}"
 >
-    <header class="apx-panel-head">
-        <div>
-            <h2>إشعارات التذكيرات</h2>
-            <p>استقبل تنبيهات مواعيدك حتى عندما تغلق الموقع.</p>
+    <div class="optifit-notification-content">
+
+        <div class="optifit-notification-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                <path d="M10 21h4"/>
+            </svg>
         </div>
-    </header>
 
-    <div class="apx-panel-body">
-        <p id="optifit-push-status" role="status" aria-live="polite">
-            جارٍ التحقق من حالة الإشعارات...
-        </p>
+        <div class="optifit-notification-info">
+            <div class="optifit-notification-heading">
+                <h2>تنبيهات التمرين</h2>
+                <span class="optifit-notification-badge" id="optifit-push-badge">
+                    جارٍ التحقق
+                </span>
+            </div>
 
-        <div class="apx-inline-actions">
+            <p class="optifit-notification-description">
+                خلّينا نذكّرك بمواعيد تمارينك، حتى لو كنت خارج الموقع.
+            </p>
+
+            <p id="optifit-push-status" role="status" aria-live="polite">
+                جارٍ التحقق من حالة الإشعارات...
+            </p>
+        </div>
+
+        <div class="optifit-notification-action">
             <button
                 type="button"
-                class="apx-primary"
-                id="optifit-push-enable">
-                تفعيل الإشعارات
+                class="optifit-notification-button"
+                id="optifit-push-enable"
+                hidden>
+                تفعيل التنبيهات
             </button>
 
             <button
                 type="button"
-                class="apx-secondary"
+                class="optifit-notification-button is-secondary"
                 id="optifit-push-disable"
                 hidden>
-                إيقاف الإشعارات
+                إيقاف التنبيهات
             </button>
         </div>
+
     </div>
 </section>
 
@@ -56,8 +74,8 @@
 <section class="apx-panel">
     <header class="apx-panel-head">
         <div>
-            <h2>تذكير جديد</h2>
-            <p>يمكنك إنشاء تذكير لمرة واحدة أو يوميًا أو أسبوعيًا.</p>
+            <h2>خلّينا نرتّب تمرينك</h2>
+            <p>اختار الوقت اللي بناسبك، وإحنا بنساعدك تتذكّره.</p>
         </div>
     </header>
 
@@ -71,18 +89,19 @@
         <div class="apx-grid-2">
 
             <div class="apx-field">
-                <label for="title">العنوان</label>
+                <label for="title">اسم التذكير</label>
                 <input
                     id="title"
                     name="title"
                     required
                     maxlength="150"
+                    placeholder="مثلاً: تمرين اليوم"
                     value="{{ old('title') }}"
                 >
             </div>
 
             <div class="apx-field">
-                <label for="reminder_time">الوقت</label>
+                <label for="reminder_time">وقت التذكير</label>
                 <input
                     id="reminder_time"
                     name="reminder_time"
@@ -93,7 +112,7 @@
             </div>
 
             <div class="apx-field">
-                <label for="start_date">تاريخ البداية</label>
+                <label for="start_date">من تاريخ</label>
                 <input
                     id="start_date"
                     name="start_date"
@@ -104,7 +123,7 @@
             </div>
 
             <div class="apx-field">
-                <label for="end_date">تاريخ النهاية</label>
+                <label for="end_date">لغاية تاريخ (اختياري)</label>
                 <input
                     id="end_date"
                     name="end_date"
@@ -114,18 +133,24 @@
             </div>
 
             <div class="apx-field">
-                <label for="repeat_type">التكرار</label>
+                <label for="repeat_type">كم مرة نذكّرك؟</label>
                 <select id="repeat_type" name="repeat_type">
-                    <option value="once">مرة واحدة</option>
-                    <option value="daily">يومي</option>
-                    <option value="weekly">أسبوعي</option>
+                    <option value="once" @selected(old('repeat_type', 'once') === 'once')>
+                        مرة واحدة
+                    </option>
+                    <option value="daily" @selected(old('repeat_type') === 'daily')>
+                        كل يوم
+                    </option>
+                    <option value="weekly" @selected(old('repeat_type') === 'weekly')>
+                        كل أسبوع
+                    </option>
                 </select>
             </div>
 
             <div class="apx-field">
-                <label for="day_of_week">اليوم الأسبوعي</label>
+                <label for="day_of_week">أي يوم بالأسبوع؟</label>
                 <select id="day_of_week" name="day_of_week">
-                    <option value="">غير مطلوب</option>
+                    <option value="">اختار اليوم إذا كان التذكير أسبوعي</option>
 
                     @foreach([
                         'Sunday' => 'الأحد',
@@ -147,12 +172,13 @@
             </div>
 
             <div class="apx-field apx-span-all">
-                <label for="message">الرسالة</label>
+                <label for="message">شو بتحب نذكّرك؟</label>
                 <textarea
                     id="message"
                     name="message"
                     required
                     maxlength="2000"
+                    placeholder="اكتب رسالة صغيرة تشجّعك على الالتزام..."
                 >{{ old('message') }}</textarea>
             </div>
 
@@ -160,7 +186,7 @@
 
         <div class="apx-form-actions">
             <button class="apx-primary" type="submit">
-                <svg><use href="#apx-plus"/></svg>
+                <svg aria-hidden="true"><use href="#apx-plus"/></svg>
                 حفظ التذكير
             </button>
         </div>
@@ -172,8 +198,8 @@
 
     <header class="apx-panel-head">
         <div>
-            <h2>تذكيراتك</h2>
-            <p>{{ $reminders->count() }} تذكير محفوظ.</p>
+            <h2>مواعيدك الجاية</h2>
+            <p>عندك {{ $reminders->count() }} تذكير محفوظ.</p>
         </div>
     </header>
 
@@ -197,7 +223,7 @@
                     </div>
 
                     <span class="apx-status-chip {{ $reminder->is_active ? 'approved' : 'rejected' }}">
-                        {{ $reminder->is_active ? 'مفعّل' : 'متوقف' }}
+                        {{ $reminder->is_active ? 'نشط' : 'متوقف' }}
                     </span>
                 </div>
 
@@ -213,14 +239,14 @@
                         @method('PATCH')
 
                         <button class="apx-secondary" type="submit">
-                            {{ $reminder->is_active ? 'إيقاف' : 'تفعيل' }}
+                            {{ $reminder->is_active ? 'إيقاف مؤقت' : 'إعادة التفعيل' }}
                         </button>
                     </form>
 
                     <form
                         method="POST"
                         action="{{ route('reminders.destroy', $reminder) }}"
-                        data-confirm="حذف هذا التذكير؟"
+                        data-confirm="متأكد إنك بدك تحذف هذا التذكير؟"
                     >
                         @csrf
                         @method('DELETE')
@@ -237,14 +263,165 @@
         @empty
 
             <div class="apx-empty">
-                <svg><use href="#apx-bell"/></svg>
-                لا توجد تذكيرات محفوظة.
+                <svg aria-hidden="true"><use href="#apx-bell"/></svg>
+                لسه ما أضفت أي تذكير. ابدأ بأول تذكير إلك!
             </div>
 
         @endforelse
 
     </div>
 </section>
+
+<style>
+/* OptiFit Compact Notification Settings */
+
+#optifit-push-settings.optifit-notification-panel {
+    padding: 0;
+    overflow: hidden;
+    border-radius: 22px;
+}
+
+.optifit-notification-content {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 23px 26px;
+    direction: rtl;
+}
+
+.optifit-notification-icon {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: color-mix(in srgb, var(--accent, #c8ff46) 12%, transparent);
+    color: var(--accent, #c8ff46);
+}
+
+.optifit-notification-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.optifit-notification-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.optifit-notification-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 7px;
+}
+
+.optifit-notification-heading h2 {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--text, #f5f5f5);
+    margin: 0;
+}
+
+.optifit-notification-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+    background: color-mix(in srgb, var(--accent, #c8ff46) 10%, transparent);
+    color: var(--accent, #c8ff46);
+    white-space: nowrap;
+}
+
+.optifit-notification-description {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--muted, #a1a1aa);
+    margin: 0 0 5px;
+}
+
+#optifit-push-status {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--muted, #a1a1aa);
+    margin: 0;
+}
+
+.optifit-notification-action {
+    flex-shrink: 0;
+}
+
+.optifit-notification-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 40px;
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: var(--accent, #c8ff46);
+    color: #101510;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .2s, opacity .2s, background .2s;
+}
+
+.optifit-notification-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.optifit-notification-button.is-secondary {
+    background: color-mix(in srgb, var(--accent, #c8ff46) 9%, transparent);
+    border-color: color-mix(in srgb, var(--accent, #c8ff46) 22%, transparent);
+    color: var(--text, #f5f5f5);
+}
+
+.optifit-notification-button:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+.optifit-notification-button[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 700px) {
+    .optifit-notification-content {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 19px 17px;
+    }
+
+    .optifit-notification-icon {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+    }
+
+    .optifit-notification-info {
+        flex: 1 1 calc(100% - 60px);
+    }
+
+    .optifit-notification-heading h2 {
+        font-size: 16px;
+    }
+
+    .optifit-notification-action {
+        width: 100%;
+    }
+
+    .optifit-notification-button {
+        width: 100%;
+    }
+}
+</style>
 
 @endsection
 
@@ -260,6 +437,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     const enableButton = document.getElementById('optifit-push-enable');
     const disableButton = document.getElementById('optifit-push-disable');
     const status = document.getElementById('optifit-push-status');
+    const badge = document.getElementById('optifit-push-badge');
 
     const publicKey = panel.dataset.vapidPublicKey;
     const csrfToken = panel.dataset.csrfToken;
@@ -271,6 +449,13 @@ document.addEventListener('DOMContentLoaded', async function () {
     function setSubscribed(subscribed) {
         enableButton.hidden = subscribed;
         disableButton.hidden = !subscribed;
+
+        badge.textContent = subscribed ? 'مفعّلة' : 'غير مفعّلة';
+    }
+
+    function setLoading(loading) {
+        enableButton.disabled = loading;
+        disableButton.disabled = loading;
     }
 
     function urlBase64ToUint8Array(base64String) {
@@ -288,16 +473,14 @@ document.addEventListener('DOMContentLoaded', async function () {
     }
 
     async function getRegistration() {
-
         if (!('serviceWorker' in navigator)) {
-            throw new Error('متصفحك لا يدعم Service Worker.');
+            throw new Error('متصفحك لا يدعم إشعارات الخلفية.');
         }
 
         return await navigator.serviceWorker.ready;
     }
 
     async function saveSubscription(subscription) {
-
         const response = await fetch('/push/subscribe', {
             method: 'POST',
             credentials: 'same-origin',
@@ -317,52 +500,58 @@ document.addEventListener('DOMContentLoaded', async function () {
     }
 
     // Check existing subscription
-    try {
+// Check existing subscription and sync it with the current user
+try {
+    const registration = await getRegistration();
 
-        const registration = await getRegistration();
+    const existingSubscription =
+        await registration.pushManager.getSubscription();
 
-        const existingSubscription =
-            await registration.pushManager.getSubscription();
+    if (existingSubscription && Notification.permission === 'granted') {
 
-        setSubscribed(!!existingSubscription);
+        // Save the browser subscription for the currently logged-in user
+        await saveSubscription(existingSubscription);
 
-        showStatus(
-            existingSubscription
-                ? 'إشعارات التذكيرات مفعّلة على هذا المتصفح.'
-                : 'إشعارات التذكيرات غير مفعّلة.'
-        );
+        setSubscribed(true);
+        showStatus('رح توصلك تنبيهات مواعيدك على هذا المتصفح.');
 
-    } catch (error) {
+    } else {
 
-        showStatus(error.message);
+        setSubscribed(false);
+        showStatus('فعّل التنبيهات حتى نذكّرك بمواعيدك.');
 
     }
 
-    // Enable Push Notifications
+} catch (error) {
+
+    console.error('Push subscription sync error:', error);
+
+    setSubscribed(false);
+    showStatus(error.message || 'تعذر التحقق من اشتراك الإشعارات.');
+
+}
+    // Enable notifications
     enableButton.addEventListener('click', async function () {
-
         try {
-
-            enableButton.disabled = true;
-
-            showStatus('جارٍ تفعيل الإشعارات...');
+            setLoading(true);
+            showStatus('جارٍ تفعيل التنبيهات...');
 
             if (!('Notification' in window)) {
                 throw new Error('متصفحك لا يدعم الإشعارات.');
             }
 
             if (!('PushManager' in window)) {
-                throw new Error('متصفحك لا يدعم Push Notifications.');
+                throw new Error('متصفحك لا يدعم إشعارات الخلفية.');
             }
 
             if (!publicKey) {
-                throw new Error('مفتاح VAPID العام غير مضبوط.');
+                throw new Error('إعدادات الإشعارات غير مكتملة.');
             }
 
             const permission = await Notification.requestPermission();
 
             if (permission !== 'granted') {
-                throw new Error('لم يتم السماح بإرسال الإشعارات.');
+                throw new Error('اسمح بالإشعارات من إعدادات المتصفح لتفعيلها.');
             }
 
             const registration = await getRegistration();
@@ -371,45 +560,31 @@ document.addEventListener('DOMContentLoaded', async function () {
                 await registration.pushManager.getSubscription();
 
             if (!subscription) {
-
                 subscription = await registration.pushManager.subscribe({
                     userVisibleOnly: true,
                     applicationServerKey:
                         urlBase64ToUint8Array(publicKey)
                 });
-
             }
 
             await saveSubscription(subscription);
 
             setSubscribed(true);
-
-            showStatus('تم تفعيل إشعارات OptiFit بنجاح.');
+            showStatus('تمام! رح نذكّرك بمواعيد تمارينك.');
 
         } catch (error) {
-
             console.error('Push subscription error:', error);
-
-            showStatus(
-                error.message || 'حدث خطأ أثناء تفعيل الإشعارات.'
-            );
-
+            showStatus(error.message || 'تعذر تفعيل التنبيهات.');
         } finally {
-
-            enableButton.disabled = false;
-
+            setLoading(false);
         }
-
     });
 
-    // Disable Push Notifications
+    // Disable notifications
     disableButton.addEventListener('click', async function () {
-
         try {
-
-            disableButton.disabled = true;
-
-            showStatus('جارٍ إيقاف الإشعارات...');
+            setLoading(true);
+            showStatus('جارٍ إيقاف التنبيهات...');
 
             const registration = await getRegistration();
 
@@ -417,7 +592,6 @@ document.addEventListener('DOMContentLoaded', async function () {
                 await registration.pushManager.getSubscription();
 
             if (subscription) {
-
                 const response = await fetch('/push/unsubscribe', {
                     method: 'DELETE',
                     credentials: 'same-origin',
@@ -435,28 +609,22 @@ document.addEventListener('DOMContentLoaded', async function () {
                     throw new Error('تعذر إلغاء الاشتراك من الخادم.');
                 }
 
-                await subscription.unsubscribe();
+                const unsubscribed = await subscription.unsubscribe();
 
+                if (!unsubscribed) {
+                    throw new Error('تعذر إيقاف الاشتراك من المتصفح.');
+                }
             }
 
             setSubscribed(false);
-
-            showStatus('تم إيقاف إشعارات OptiFit.');
+            showStatus('تم إيقاف التنبيهات على هذا المتصفح.');
 
         } catch (error) {
-
             console.error('Push unsubscribe error:', error);
-
-            showStatus(
-                error.message || 'حدث خطأ أثناء إيقاف الإشعارات.'
-            );
-
+            showStatus(error.message || 'تعذر إيقاف التنبيهات.');
         } finally {
-
-            disableButton.disabled = false;
-
+            setLoading(false);
         }
-
     });
 
 });

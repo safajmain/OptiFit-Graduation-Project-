@@ -1,0 +1,332 @@
+
+/* ==========================================
+   PREMIUM REGISTRATION BACKGROUND
+========================================== */
+
+html {
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+body.apx-auth-page {
+    position: relative !important;
+    isolation: isolate;
+
+    height: auto !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow-x: hidden !important;
+
+    background:
+        radial-gradient(
+            ellipse at 12% 45%,
+            rgba(135, 190, 65, .10),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 88% 45%,
+            rgba(199, 255, 69, .07),
+            transparent 38%
+        ),
+        #090f0b !important;
+}
+
+/* ==========================================
+   COMPACT PAGE HEIGHT
+========================================== */
+
+body.apx-auth-page .apx-auth-layout {
+    height: auto !important;
+    min-height: 0 !important;
+
+    margin-top: 18px !important;
+    margin-bottom: 12px !important;
+
+    padding-bottom: 0 !important;
+
+    align-items: flex-start !important;
+}
+
+body.apx-auth-page .apx-auth-form-side {
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+body.apx-auth-page .apx-auth-card {
+    height: auto !important;
+    min-height: 0 !important;
+
+    margin-bottom: 0 !important;
+}
+
+/* ==========================================
+   PREMIUM DUMBBELL DECORATIONS
+========================================== */
+
+body.apx-auth-page::before,
+body.apx-auth-page::after {
+    content: "";
+    position: fixed;
+
+    top: 50%;
+    bottom: auto;
+
+    width: 135px;
+    height: 85px;
+
+    z-index: -1;
+    pointer-events: none;
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    opacity: .25;
+
+    filter:
+        drop-shadow(0 0 5px rgba(199,255,69,.35))
+        drop-shadow(0 0 18px rgba(199,255,69,.12));
+}
+
+/* Left dumbbell */
+body.apx-auth-page::before {
+    left: 4%;
+
+    transform: translateY(-50%) rotate(-24deg);
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 150' fill='none'%3E%3Cg stroke='%23c7ff45' stroke-width='5'%3E%3Crect x='85' y='66' width='130' height='18' rx='8' fill='%23182419'/%3E%3Crect x='42' y='35' width='32' height='80' rx='9' fill='%23131d17'/%3E%3Crect x='74' y='45' width='17' height='60' rx='5' fill='%23202c23'/%3E%3Crect x='209' y='45' width='17' height='60' rx='5' fill='%23202c23'/%3E%3Crect x='226' y='35' width='32' height='80' rx='9' fill='%23131d17'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Right dumbbell */
+body.apx-auth-page::after {
+    right: 4%;
+
+    transform: translateY(-50%) rotate(24deg);
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 150' fill='none'%3E%3Cg stroke='%23c7ff45' stroke-width='5'%3E%3Crect x='85' y='66' width='130' height='18' rx='8' fill='%23182419'/%3E%3Crect x='42' y='35' width='32' height='80' rx='9' fill='%23131d17'/%3E%3Crect x='74' y='45' width='17' height='60' rx='5' fill='%23202c23'/%3E%3Crect x='209' y='45' width='17' height='60' rx='5' fill='%23202c23'/%3E%3Crect x='226' y='35' width='32' height='80' rx='9' fill='%23131d17'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Keep the form above decoration */
+body.apx-auth-page .apx-auth-top,
+body.apx-auth-page .apx-auth-layout {
+    position: relative;
+    z-index: 2;
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+    body.apx-auth-page::before,
+    body.apx-auth-page::after {
+        width: 65px;
+        height: 45px;
+        opacity: .10;
+    }
+
+    body.apx-auth-page::before {
+        left: -20px;
+    }
+
+    body.apx-auth-page::after {
+        right: -20px;
+    }
+
+    body.apx-auth-page .apx-auth-layout {
+        margin-top: 12px !important;
+        margin-bottom: 10px !important;
+    }
+}
+
+/* =====================================
+   MODERN PREMIUM OWNER REGISTRATION
+===================================== */
+
+html,
+body.apx-auth-page {
+    min-height: 100%;
+    margin: 0;
+}
+
+body.apx-auth-page {
+    --owner-accent: var(--accent, #c7ff45);
+
+    min-height: 100vh !important;
+    background:
+        radial-gradient(
+            ellipse at 50% 35%,
+            rgba(115, 160, 65, .16),
+            transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 10% 90%,
+            rgba(199, 255, 69, .07),
+            transparent 40%
+        ),
+        #0b120e !important;
+
+    color: #f4f7f1;
+    overflow-x: hidden;
+}
+
+/* Remove old artwork */
+body.apx-auth-page .apx-auth-art {
+    display: none !important;
+}
+
+body.apx-auth-page::before,
+body.apx-auth-page::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Header */
+body.apx-auth-page .apx-auth-top {
+    background: rgba(8, 15, 10, .92) !important;
+    border-bottom: 1px solid rgba(199, 255, 69, .13);
+}
+
+/* Center registration */
+body.apx-auth-page .apx-auth-layout {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+
+    width: 100% !important;
+    max-width: none !important;
+
+    margin: 42px auto !important;
+    padding: 0 20px !important;
+
+    min-height: 0 !important;
+    background: transparent !important;
+}
+
+/* Form */
+body.apx-auth-page .apx-auth-form-side {
+    width: 100% !important;
+    max-width: 700px !important;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+/* Main card */
+body.apx-auth-page .apx-auth-card {
+    width: 100% !important;
+    max-width: 700px !important;
+
+    padding: 42px !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(27, 42, 31, .97),
+            rgba(15, 25, 19, .98)
+        ) !important;
+
+    border: 1px solid rgba(199, 255, 69, .25) !important;
+    border-radius: 25px !important;
+
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, .35),
+        0 0 45px rgba(199, 255, 69, .045) !important;
+}
+
+/* Heading */
+body.apx-auth-page .apx-auth-card > header {
+    text-align: center !important;
+    margin-bottom: 28px !important;
+}
+
+body.apx-auth-page .apx-auth-card > header h2 {
+    font-size: 36px !important;
+    font-weight: 900 !important;
+    margin: 12px 0 !important;
+    color: #f5f8f2 !important;
+}
+
+body.apx-auth-page .apx-auth-card > header p {
+    color: #aab7aa !important;
+}
+
+/* Steps */
+body.apx-auth-page .owner-steps {
+    margin: 30px 0 38px !important;
+    gap: 12px !important;
+}
+
+body.apx-auth-page .owner-step b {
+    width: 42px !important;
+    height: 42px !important;
+}
+
+body.apx-auth-page .owner-step.is-current b {
+    background: var(--owner-accent) !important;
+    color: #101710 !important;
+    border-color: var(--owner-accent) !important;
+}
+
+/* Sections */
+body.apx-auth-page .apx-form-section {
+    margin-bottom: 25px !important;
+}
+
+body.apx-auth-page .apx-form-section h3 {
+    color: #f5f8f2 !important;
+    font-size: 23px !important;
+    font-weight: 900 !important;
+}
+
+/* Inputs */
+body.apx-auth-page .apx-field input:not([type="hidden"]),
+body.apx-auth-page .apx-field textarea,
+body.apx-auth-page .apx-field select {
+    min-height: 52px !important;
+    background: #111e16 !important;
+    border: 1px solid #39483c !important;
+    border-radius: 12px !important;
+    color: #fff !important;
+}
+
+body.apx-auth-page .apx-field input:focus,
+body.apx-auth-page .apx-field textarea:focus {
+    border-color: var(--owner-accent) !important;
+    box-shadow: 0 0 0 3px rgba(199, 255, 69, .10) !important;
+}
+
+/* Buttons */
+body.apx-auth-page #owner-next,
+body.apx-auth-page #owner-submit {
+    min-height: 54px !important;
+    border-radius: 12px !important;
+    background: var(--owner-accent) !important;
+    color: #101710 !important;
+    font-weight: 900 !important;
+}
+
+/* Bottom note */
+body.apx-auth-page .apx-owner-note {
+    border-radius: 12px !important;
+    background: rgba(199, 255, 69, .045) !important;
+}
+
+/* Mobile */
+@media(max-width: 600px) {
+    body.apx-auth-page .apx-auth-layout {
+        margin: 20px auto !important;
+        padding: 0 12px !important;
+    }
+
+    body.apx-auth-page .apx-auth-card {
+        padding: 25px 17px !important;
+        border-radius: 19px !important;
+    }
+
+    body.apx-auth-page .apx-auth-card > header h2 {
+        font-size: 29px !important;
+    }
+}

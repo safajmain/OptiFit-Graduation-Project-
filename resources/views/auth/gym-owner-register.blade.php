@@ -14,10 +14,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <link href="{{ asset('optifit-apex-assets/css/apex-shared.css') }}" rel="stylesheet">
-    <link href="{{ asset('optifit-apex-assets/css/apex-register.css') }}" rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-    <style>
+<link href="{{ asset('optifit-apex-assets/css/apex-shared.css') }}" rel="stylesheet">
+
+<link href="{{ asset('optifit-apex-assets/css/apex-register.css') }}" rel="stylesheet">
+
+<!-- New Gym Owner Registration Design -->
+<link href="{{ asset('optifit-apex-assets/css/owner-register-theme.css') }}?v=7" rel="stylesheet">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">    <style>
         .owner-steps {
             display: flex;
             gap: 8px;
@@ -149,33 +153,86 @@
 
     <main class="apx-auth-layout">
 
-        <section class="apx-auth-art" aria-labelledby="owner-heading">
-            <div>
-                <span class="apx-eyebrow">GROW WITH OPTIFIT</span>
 
-                <h1 id="owner-heading">
-                    ناديك يستحق <em>مساحة أقوى.</em>
-                </h1>
+<section class="apx-auth-art" aria-labelledby="owner-heading">
 
-                
-            </div>
+    <div class="register-scene" aria-hidden="true">
 
-            <div class="apx-auth-facts">
-                <div class="apx-auth-fact">
-                    <svg>
-                        <use href="#apx-building" />
-                    </svg>
-                    حساب المالك والنادي يُحفظان معًا
-                </div>
+        <div class="register-gym-lights">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
 
-                <div class="apx-auth-fact">
-                    <svg>
-                        <use href="#apx-shield" />
-                    </svg>
-                    حالة البداية: قيد المراجعة
-                </div>
-            </div>
-        </section>
+        <div class="register-floor"></div>
+
+        <svg class="register-dumbbell"
+             viewBox="0 0 520 300"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <defs>
+                <linearGradient id="ownerMetal" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#777e78"/>
+                    <stop offset=".35" stop-color="#242a26"/>
+                    <stop offset=".7" stop-color="#080b09"/>
+                    <stop offset="1" stop-color="#555d56"/>
+                </linearGradient>
+            </defs>
+
+            <g transform="rotate(-18 260 150)">
+
+                <rect x="105" y="136" width="310" height="28"
+                      rx="13" fill="url(#ownerMetal)"/>
+
+                <rect x="65" y="88" width="45" height="124"
+                      rx="12" fill="url(#ownerMetal)"
+                      stroke="var(--apx-a)" stroke-width="3"/>
+
+                <rect x="108" y="102" width="27" height="96"
+                      rx="8" fill="#171e19"/>
+
+                <rect x="410" y="88" width="45" height="124"
+                      rx="12" fill="url(#ownerMetal)"
+                      stroke="var(--apx-a)" stroke-width="3"/>
+
+                <rect x="385" y="102" width="27" height="96"
+                      rx="8" fill="#171e19"/>
+
+            </g>
+        </svg>
+    </div>
+
+    <div class="owner-art-content">
+        <span class="apx-eyebrow">GROW WITH OPTIFIT</span>
+
+        <h1 id="owner-heading">
+            ناديك يستحق
+            <em>مساحة أقوى.</em>
+        </h1>
+
+        <p>
+            انضم إلى مجتمع OptiFit وعرّف الرياضيين بناديك
+            وخدماتك وابدأ رحلتك معنا.
+        </p>
+    </div>
+
+    <div class="apx-auth-facts">
+
+        <div class="apx-auth-fact">
+            <svg><use href="#apx-building"/></svg>
+            <span>حساب المالك والنادي يُحفظان معًا</span>
+        </div>
+
+        <div class="apx-auth-fact">
+            <svg><use href="#apx-shield"/></svg>
+            <span>حالة البداية: قيد المراجعة</span>
+        </div>
+
+    </div>
+
+</section>
+
+
 
         <section class="apx-auth-form-side">
             <div class="apx-card apx-auth-card">
@@ -185,7 +242,7 @@
 
                     <h2>أضف ناديك.</h2>
 
-                    
+
                 </header>
 
                 @if($errors->any())
