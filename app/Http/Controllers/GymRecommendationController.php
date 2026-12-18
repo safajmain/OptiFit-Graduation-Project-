@@ -84,8 +84,13 @@ class GymRecommendationController extends Controller
         ];
 
         try {
+            $recommendationUrl = rtrim(
+                (string) config('services.gym_recommendation.url'),
+                '/'
+            ) . '/recommend';
+
             $response = Http::timeout(15)->post(
-                'http://127.0.0.1:5001/recommend',
+                $recommendationUrl,
                 $payload
             );
 

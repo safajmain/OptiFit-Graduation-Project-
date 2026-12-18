@@ -4,7 +4,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0d120f">
+    <meta name="theme-color" content="#C6FF45">
+    <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
     <script src="{{ asset('optifit-apex-assets/js/apex-theme.js') }}"></script>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'OptiFit ')</title>

@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0d120f">
+  <meta name="theme-color" content="#C6FF45">
+  <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
   <script src="{{ asset('optifit-apex-assets/js/apex-theme.js') }}"></script>
 <meta name="description" content="OptiFit — واجهة لاكتشاف النوادي الرياضية ومقارنة خدماتها.">  <title>OptiFit | Fitness Experience</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">

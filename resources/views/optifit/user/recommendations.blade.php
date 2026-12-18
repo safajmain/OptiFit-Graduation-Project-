@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#C6FF45">
+    <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
     <title>توصيات الجيمات | OptiFit</title>
     <style>
         * {

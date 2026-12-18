@@ -34,8 +34,9 @@ export function createChatWidget(robotRoot) {
           <p>مساعدك الرياضي الذكي</p>
         </div>
       </div>
-      <button type="button" class="sn-chat-close" aria-label="إغلاق المحادثة">×</button>
     </header>
+
+    <button type="button" class="sn-chat-close" aria-label="إغلاق المحادثة">×</button>
 
     <div class="sn-chat-messages" role="log" aria-live="polite"
          aria-label="رسائل المحادثة"></div>
@@ -494,13 +495,17 @@ top = 12;
   }
 
   function closeChat() {
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    input.blur();
     panel.hidden = true;
     panel.classList.remove('sn-chat-panel--immersive');
     robotRoot.classList.remove('sn-robot--immersive');
     document.documentElement.classList.remove('sn-immersive-open');
     trigger.setAttribute('aria-expanded', 'false');
     if (!sending) setRobotState('idle');
-    trigger.focus();
+    trigger.focus({ preventScroll: true });
+    window.scrollTo(scrollX, scrollY);
   }
 
   backdrop.addEventListener('click', () => {
@@ -696,7 +701,7 @@ body: JSON.stringify({
     } finally {
       if (requestVersion === sessionVersion) {
         setSendingState(false);
-        input.focus();
+        if (!panel.hidden) input.focus();
       }
     }
   });
