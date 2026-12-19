@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\GymImageStorage;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -42,6 +43,12 @@ class Gym extends Model
     public function images(): HasMany
     {
         return $this->hasMany(GymImage::class, 'gym_id', 'gym_id');
+    }
+
+    public function primaryImageUrl(): string
+    {
+        return $this->images->first()?->url
+            ?? app(GymImageStorage::class)->fallbackUrl();
     }
 
 

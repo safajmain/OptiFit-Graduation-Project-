@@ -211,7 +211,7 @@
                         <article class="gym-card">
                             <div class="gym-media">
                                 @if ($gym['image'])
-                                    <img src="{{ $gym['image'] }}" alt="صورة {{ $gym['name'] }}" width="640" height="400" loading="lazy">
+                                    <img src="{{ $gym['image'] }}" alt="صورة {{ $gym['name'] }}" width="640" height="400" onerror="this.onerror=null;this.src='{{ asset('assets/gym-card.webp') }}'" loading="lazy">
                                 @else
                                     <div class="gym-placeholder" role="img" aria-label="لا توجد صورة محفوظة لنادي {{ $gym['name'] }}"><svg><use href="#ap-dumbbell"/></svg></div>
                                 @endif

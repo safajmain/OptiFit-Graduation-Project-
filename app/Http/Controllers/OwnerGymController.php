@@ -9,6 +9,7 @@ use App\Models\Activity;
 use App\Models\AuditLog;
 use App\Models\Facility;
 use App\Models\Gym;
+use App\Services\GymImageStorage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -175,11 +176,16 @@ class OwnerGymController extends Controller
 
     public function destroy(
         DeleteGymRequest $request,
-        Gym $gym
+        Gym $gym,
+        GymImageStorage $imageStorage
     ): RedirectResponse {
         $imagePaths = $gym->images()
             ->pluck('image_path')
             ->all();
+
+        if ($imagePaths !== []) {
+            $imageStorage->assertWriteConfiguration();
+        }
 
         $documentPaths = $gym->verificationDocuments()
             ->pluck('file_path')
@@ -201,7 +207,10 @@ class OwnerGymController extends Controller
             );
         });
 
-        Storage::disk('public')->delete($imagePaths);
+        foreach ($imagePaths as $imagePath) {
+            $imageStorage->delete($imagePath);
+        }
+
         Storage::disk('local')->delete($documentPaths);
 
         return redirect()

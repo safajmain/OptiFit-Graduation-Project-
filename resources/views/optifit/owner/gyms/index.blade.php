@@ -75,24 +75,13 @@
 
                     <div class="apx-tile-media">
 
-                        @if($gym->images->first())
-
-                            <img
-                                src="{{ asset('storage/'.$gym->images->first()->image_path) }}"
-                                alt="صورة {{ $gym->gym_name }}"
-                                width="640"
-                                height="360"
-                                loading="lazy">
-
-                        @else
-
-                            <div class="apx-tile-placeholder">
-                                <svg>
-                                    <use href="#apx-dumbbell"/>
-                                </svg>
-                            </div>
-
-                        @endif
+                        <img
+                            src="{{ $gym->primaryImageUrl() }}"
+                            alt="صورة {{ $gym->gym_name }}"
+                            width="640"
+                            height="360"
+                            onerror="this.onerror=null;this.src='{{ asset('assets/gym-card.webp') }}'"
+                            loading="lazy">
 
                     </div>
 

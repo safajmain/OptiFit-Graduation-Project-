@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Gym;
+use App\Services\GymImageStorage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
@@ -22,6 +23,7 @@ class GymRecommendationController extends Controller
             'activities',
             'facilities',
             'workingHours',
+            'images',
         ])->get();
 
         $availableTimes = $user->availableTimes
@@ -101,9 +103,17 @@ class GymRecommendationController extends Controller
                 ], 502);
             }
 
-            return view('optifit.user.recommendations', [
-                'recommendations' => $response->json('recommendations') ?? [],
-            ]);
+            $recommendations = collect($response->json('recommendations') ?? [])
+                ->map(function ($recommendation) use ($gyms): array {
+                    $gym = $gyms->firstWhere('gym_id', (int) ($recommendation['id'] ?? 0));
+                    $recommendation['image_url'] = $gym?->primaryImageUrl()
+                        ?? app(GymImageStorage::class)->fallbackUrl();
+
+                    return $recommendation;
+                })
+                ->all();
+
+            return view('optifit.user.recommendations', compact('recommendations'));
         } catch (\Throwable $e) {
             report($e);
 

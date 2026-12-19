@@ -235,6 +235,8 @@ $alternatives = $recommendations->skip(1)->take(2);
 
     <h2>النادي الأنسب إلك</h2>
 
+    <img src="{{ $bestGym->primaryImageUrl() }}" alt="صورة {{ $bestGym->gym_name }}" onerror="this.onerror=null;this.src='{{ asset('assets/gym-card.webp') }}'" loading="lazy" style="width:100%;max-height:320px;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin-bottom:18px">
+
     <h2>{{ $bestGym->gym_name }}</h2>
 
     <p>
@@ -311,6 +313,8 @@ $alternatives = $recommendations->skip(1)->take(2);
         @foreach ($alternatives as $gym)
 
         <article class="smart-alternative-card">
+
+            <img src="{{ $gym->primaryImageUrl() }}" alt="صورة {{ $gym->gym_name }}" onerror="this.onerror=null;this.src='{{ asset('assets/gym-card.webp') }}'" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:12px">
 
             <span class="apx-eyebrow">
                 الترتيب #{{ $loop->iteration + 1 }}

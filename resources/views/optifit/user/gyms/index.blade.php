@@ -229,18 +229,11 @@
 
         <div class="apx-tile-media">
 
-            @if($gym->images->first())
             <img
-                src="{{ asset('storage/' . $gym->images->first()->image_path) }}"
+                src="{{ $gym->primaryImageUrl() }}"
                 alt="صورة {{ $gym->gym_name }}"
+                onerror="this.onerror=null;this.src='{{ asset('assets/gym-card.webp') }}'"
                 loading="lazy">
-            @else
-            <div class="apx-tile-placeholder">
-                <svg>
-                    <use href="#apx-dumbbell" />
-                </svg>
-            </div>
-            @endif
 
         </div>
 

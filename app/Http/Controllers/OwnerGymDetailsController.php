@@ -9,10 +9,10 @@ use App\Models\Gym;
 use App\Models\GymImage;
 use App\Models\GymMembership;
 use App\Models\GymWorkingHour;
+use App\Services\GymImageStorage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Throwable;
 
@@ -96,30 +96,43 @@ class OwnerGymDetailsController extends Controller
         return back()->with('success', 'تم حذف فترة العمل.');
     }
 
-    public function storeImage(StoreGymImageRequest $request, Gym $gym): RedirectResponse
+    public function storeImage(
+        StoreGymImageRequest $request,
+        Gym $gym,
+        GymImageStorage $imageStorage
+    ): RedirectResponse
     {
-        $path = $request->file('image')->store("gyms/{$gym->gym_id}", 'public');
+        $path = $imageStorage->storeUploadedImage(
+            $request->file('image'),
+            (int) $gym->gym_id
+        );
 
         try {
             $image = $gym->images()->create(['image_path' => $path]);
             $this->markPending($gym);
             $this->audit($request, 'gym.image.created', $gym, $image->image_id);
         } catch (Throwable $exception) {
-            Storage::disk('public')->delete($path);
+            $imageStorage->delete($path);
             throw $exception;
         }
 
         return back()->with('success', 'تم رفع صورة النادي.');
     }
 
-    public function destroyImage(Request $request, Gym $gym, GymImage $image): RedirectResponse
+    public function destroyImage(
+        Request $request,
+        Gym $gym,
+        GymImage $image,
+        GymImageStorage $imageStorage
+    ): RedirectResponse
     {
         $this->authorize('update', $gym);
         abort_unless((int) $image->gym_id === (int) $gym->gym_id, 404);
+        $imageStorage->assertWriteConfiguration();
         $path = $image->image_path;
         $imageId = (int) $image->image_id;
         $image->delete();
-        Storage::disk('public')->delete($path);
+        $imageStorage->delete($path);
         $this->markPending($gym);
         $this->audit($request, 'gym.image.deleted', $gym, $imageId);
 

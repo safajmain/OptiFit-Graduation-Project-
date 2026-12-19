@@ -29,6 +29,9 @@
             </thead>
             <tbody>
                 <tr>
+                    <th>الصورة</th>@foreach($gyms as $gym)<td><img src="{{ $gym->primaryImageUrl() }}" alt="صورة {{ $gym->gym_name }}" width="160" height="100" onerror="this.onerror=null;this.src='{{ asset('assets/gym-card.webp') }}'" loading="lazy"></td>@endforeach
+                </tr>
+                <tr>
                     <th>الموقع</th>@foreach($gyms as $gym)<td>{{ $gym->city }}{{ $gym->area?' · '.$gym->area:'' }}</td>@endforeach
                 </tr>
                 <tr>

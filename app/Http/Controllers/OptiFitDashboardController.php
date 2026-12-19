@@ -90,7 +90,7 @@ if ($role === 'user') {
                     'open' => $h->open_time,
                     'close' => $h->close_time,
                 ])->values()->all(),
-                'images' => $gym->images->map(fn ($i) => asset('storage/' . ltrim($i->image_path, '/')))->values()->all(),
+                'images' => $gym->images->map(fn ($image) => $image->url)->values()->all(),
             ];
         }
 
@@ -197,9 +197,7 @@ if ($role === 'user') {
                     'phone' => $gym->phone ?: '',
                     'website_url' => $gym->website_url ?: '',
                     'price' => $price,
-                    'image' => $gym->images->first()
-                        ? asset('storage/' . ltrim($gym->images->first()->image_path, '/'))
-                        : null,
+                    'image' => $gym->primaryImageUrl(),
                     'activities' => $activities->all(),
                     'facilities' => $facilities->all(),
                     'memberships' => $gym->memberships->map(fn ($membership) => [

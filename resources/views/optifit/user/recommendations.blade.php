@@ -52,6 +52,14 @@
             padding: 24px;
         }
 
+        .gym-card img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 14px;
+        }
+
         .score {
             display: inline-block;
             background: #c8ff45;
@@ -106,6 +114,8 @@
         <div class="grid">
             @foreach($recommendations as $recommendation)
             <div class="gym-card">
+                <img src="{{ $recommendation['image_url'] ?? asset('assets/gym-card.webp') }}" alt="صورة {{ $recommendation['name'] ?? 'جيم' }}" onerror="this.onerror=null;this.src='{{ asset('assets/gym-card.webp') }}'" loading="lazy">
+
                 <span class="score">
                     درجة التوافق:
                     {{ number_format((float) ($recommendation['final_score'] ?? 0), 1) }}

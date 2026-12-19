@@ -1307,8 +1307,9 @@
                 @foreach($gym->images as $image)
                     <article class="admin-review-image">
                         <img
-                            src="{{ asset('storage/'.$image->image_path) }}"
+                            src="{{ $image->url }}"
                             alt="صورة {{ $gym->gym_name }}"
+                            onerror="this.onerror=null;this.src='{{ asset('assets/gym-card.webp') }}'"
                             loading="lazy">
                     </article>
                 @endforeach

@@ -55,7 +55,7 @@
                 <use href="#apx-heart" />
             </svg>{{ $isFavorite?'إزالة من المفضلة':'إضافة للمفضلة' }}</button></form>
 </section>
-@if($gym->images->isNotEmpty())<div class="apx-image-grid" style="margin-bottom:18px">@foreach($gym->images as $image)<article class="apx-image-card"><img src="{{ asset('storage/'.$image->image_path) }}" alt="صورة {{ $gym->gym_name }}" loading="lazy"></article>@endforeach</div>@endif
+@if($gym->images->isNotEmpty())<div class="apx-image-grid" style="margin-bottom:18px">@foreach($gym->images as $image)<article class="apx-image-card"><img src="{{ $image->url }}" alt="صورة {{ $gym->gym_name }}" onerror="this.onerror=null;this.src='{{ asset('assets/gym-card.webp') }}'" loading="lazy"></article>@endforeach</div>@endif
 <div class="apx-detail-grid">
     <section class="apx-panel">
         <header class="apx-panel-head">
