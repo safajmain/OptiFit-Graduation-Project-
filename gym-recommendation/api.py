@@ -1,4 +1,7 @@
 
+import hmac
+import os
+
 from flask import Flask, request, jsonify
 from main import recommend_gyms
 
@@ -15,6 +18,22 @@ def health():
 
 @app.post("/recommend")
 def recommend():
+    expected_token = os.environ.get("GYM_RECOMMENDATION_TOKEN", "")
+    supplied_token = request.headers.get("X-Internal-Token", "")
+
+    if not expected_token.strip():
+        return jsonify({
+            "error": "Recommendation service authentication is not configured."
+        }), 503
+
+    if not hmac.compare_digest(
+        supplied_token.encode("utf-8"),
+        expected_token.encode("utf-8")
+    ):
+        return jsonify({
+            "error": "Unauthorized."
+        }), 401
+
     data = request.get_json(silent=True)
 
     if not isinstance(data, dict):

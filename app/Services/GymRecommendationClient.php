@@ -19,7 +19,10 @@ class GymRecommendationClient
         );
 
         $response = Http::acceptJson()
-            ->timeout((int) config('services.gym_recommendation.timeout', 10))
+            ->withHeaders([
+                'X-Internal-Token' => (string) config('services.gym_recommendation.token'),
+            ])
+            ->timeout(max(90, (int) config('services.gym_recommendation.timeout', 90)))
             ->post($baseUrl . '/recommend', [
                 'user' => $user,
                 'gyms' => $gyms,

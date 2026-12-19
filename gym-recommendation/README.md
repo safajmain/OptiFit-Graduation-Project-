@@ -38,11 +38,14 @@ Set these variables in the Laravel `.env` file:
 
 ```dotenv
 GYM_RECOMMENDATION_URL=http://127.0.0.1:5001
-GYM_RECOMMENDATION_TIMEOUT=10
+GYM_RECOMMENDATION_TIMEOUT=90
+GYM_RECOMMENDATION_TOKEN=
 ```
 
-Start the Python API before opening the Laravel Smart Assistant page. The
-Laravel adapter maps activities, facilities, memberships, working hours,
+Set the same token in the Python service process environment. The Python
+service does not read Laravel's `.env` file. Start the Python API before
+opening the Laravel Smart Assistant page. The Laravel adapter maps activities,
+facilities, memberships, working hours,
 coordinates, and approved gym records to the API request format. The adapter
 also sends the user's saved activity/facility preferences, available times,
 preferred area, budget, and optional selected map coordinates.

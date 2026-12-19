@@ -47,7 +47,8 @@ return [
             'GYM_RECOMMENDATION_URL',
             'http://127.0.0.1:5001'
         ),
-        'timeout' => env('GYM_RECOMMENDATION_TIMEOUT', 10),
+        'timeout' => env('GYM_RECOMMENDATION_TIMEOUT', 90),
+        'token' => env('GYM_RECOMMENDATION_TOKEN'),
     ],
 
     // Shaker & Nada AI

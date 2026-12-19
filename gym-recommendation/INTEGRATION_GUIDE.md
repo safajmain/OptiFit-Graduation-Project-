@@ -18,12 +18,14 @@ Configure Laravel's `.env`:
 
 ```dotenv
 GYM_RECOMMENDATION_URL=http://127.0.0.1:5001
-GYM_RECOMMENDATION_TIMEOUT=10
+GYM_RECOMMENDATION_TIMEOUT=90
+GYM_RECOMMENDATION_TOKEN=
 ```
 
-The service URL can be changed when the applications run on different hosts.
-The Flask development server is intended for local development, not public
-production deployment.
+Set the same token in the Python service process environment; it does not read
+Laravel's `.env` file. The service URL can be changed when the applications run
+on different hosts. The Flask development server is intended for local
+development, not public production deployment.
 
 ## Laravel-to-API mapping
 
