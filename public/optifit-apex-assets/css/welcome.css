@@ -910,6 +910,15 @@ summary:focus-visible {
         width: min(100% - 32px,1400px);
     }
 
+    .header-inner {
+        flex-direction: row-reverse;
+    }
+
+    .mobile-menu nav {
+        right: 0;
+        left: auto;
+    }
+
     .header-actions {
         display: none;
     }

@@ -502,7 +502,7 @@
 
                     <div class="apx-table-wrap">
 
-                        <table class="apx-table">
+                        <table class="apx-table admin-gym-requests-table">
 
                             <thead>
                                 <tr>

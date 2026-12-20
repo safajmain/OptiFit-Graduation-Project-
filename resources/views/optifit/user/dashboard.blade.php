@@ -219,9 +219,9 @@
                                 @if ($gym['favorite'])<span class="favorite-badge"><svg><use href="#ap-heart"/></svg> محفوظ</span>@endif
                             </div>
                             <div class="gym-content">
-                                <span class="gym-location"><svg><use href="#ap-pin"/></svg>{{ collect([$gym['city'], $gym['area']])->filter()->join('، ') ?: 'الموقع غير محدد' }}</span>
-                                <h3>{{ $gym['name'] }}</h3>
-                                <p>{{ $gym['description'] ?: 'لا يوجد وصف مضاف لهذا النادي بعد.' }}</p>
+                                <span class="gym-location" dir="auto"><svg><use href="#ap-pin"/></svg>{{ collect([$gym['city'], $gym['area']])->filter()->join('، ') ?: 'الموقع غير محدد' }}</span>
+                                <h3 dir="auto">{{ $gym['name'] }}</h3>
+                                <p dir="auto">{{ $gym['description'] ?: 'لا يوجد وصف مضاف لهذا النادي بعد.' }}</p>
                                 <div class="gym-match-list" aria-label="أسباب التوافق">
                                     @foreach (array_slice($gym['matches']['activities'], 0, 2) as $match)<span><svg><use href="#ap-check"/></svg>{{ $match }}</span>@endforeach
                                     @foreach (array_slice($gym['matches']['facilities'], 0, 2) as $match)<span><svg><use href="#ap-check"/></svg>{{ $match }}</span>@endforeach
