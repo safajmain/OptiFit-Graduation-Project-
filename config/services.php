@@ -58,4 +58,8 @@ return [
         'timeout' => env('SHAKER_NADA_TIMEOUT', 30),
     ],
 
+    'cron' => [
+        'secret' => env('CRON_SECRET'),
+    ],
+
 ];
