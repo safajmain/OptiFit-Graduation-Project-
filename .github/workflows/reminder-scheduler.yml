@@ -1,4 +1,4 @@
-﻿name: Reminder scheduler
+name: Reminder scheduler
 
 on:
   schedule:
@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          ref: 3d7f68e68059c0c0d4555727baf9939de32e578a
+          ref: 41d5039752ea7ac116f8bcbd44cd004052150c8c
           persist-credentials: false
 
       - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
@@ -40,7 +40,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          ref: 3d7f68e68059c0c0d4555727baf9939de32e578a
+          ref: 41d5039752ea7ac116f8bcbd44cd004052150c8c
           persist-credentials: false
 
       - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
