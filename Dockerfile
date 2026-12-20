@@ -16,7 +16,7 @@ RUN apt-get update \
         libcurl4-openssl-dev \
         libxml2-dev \
         libonig-dev \
-    && docker-php-ext-install -j"$(nproc)" curl dom mbstring pdo_mysql \
+    && docker-php-ext-install -j"$(nproc)" bcmath curl dom mbstring pdo_mysql \
     && test -s /etc/ssl/certs/ca-certificates.crt \
     && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
     && printf '\nexpose_php=Off\n' >> "$PHP_INI_DIR/php.ini" \
