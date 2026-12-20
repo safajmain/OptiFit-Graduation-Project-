@@ -12,4 +12,4 @@ Artisan::command('inspire', function () {
 // OptiFit automatic push reminders
 Schedule::command('app:send-due-reminders')
     ->everyMinute()
-    ->withoutOverlapping();
+    ->withoutOverlapping(10);

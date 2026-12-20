@@ -31,12 +31,12 @@ class ReminderSchedulerTest extends TestCase
         parent::tearDown();
     }
 
-    public function test_delayed_daily_occurrences_are_sent_once_and_repeated_runs_do_not_duplicate_them(): void
+    public function test_old_daily_reminder_sends_only_the_latest_overdue_occurrence(): void
     {
         Carbon::setTestNow(Carbon::parse('2026-12-19 12:00:00', 'Asia/Amman'));
         Notification::fake();
         $user = $this->subscribedUser();
-        $reminder = $this->reminder($user, 'daily', '2026-12-17', null);
+        $reminder = $this->reminder($user, 'daily', '2020-01-01', null);
         $reminder->schedules()->create([
             'reminder_time' => '09:00:00',
         ]);
@@ -44,8 +44,8 @@ class ReminderSchedulerTest extends TestCase
         Artisan::call('app:send-due-reminders');
         Artisan::call('app:send-due-reminders');
 
-        $this->assertSame(3, Notification::sent($user, ReminderPushNotification::class)->count());
-        $this->assertDatabaseCount('reminder_deliveries', 3);
+        $this->assertSame(1, Notification::sent($user, ReminderPushNotification::class)->count());
+        $this->assertDatabaseCount('reminder_deliveries', 1);
         $this->assertSame('2026-12-19 09:00:00', $reminder->schedules()->first()->fresh()->last_sent_at->toDateTimeString());
     }
 
@@ -67,6 +67,31 @@ class ReminderSchedulerTest extends TestCase
             'occurrence_date' => '2026-12-16',
             'status' => 'sent',
         ]);
+    }
+
+    public function test_previously_sent_occurrence_is_not_sent_again(): void
+    {
+        Carbon::setTestNow(Carbon::parse('2026-12-19 12:00:00', 'Asia/Amman'));
+        Notification::fake();
+        $user = $this->subscribedUser();
+        $reminder = $this->reminder($user, 'daily', '2020-01-01', null);
+        $schedule = $reminder->schedules()->create([
+            'reminder_time' => '09:00:00',
+            'last_sent_at' => '2026-12-19 09:00:00',
+        ]);
+
+        DB::table('reminder_deliveries')->insert([
+            'schedule_id' => $schedule->schedule_id,
+            'occurrence_date' => '2026-12-19',
+            'status' => 'sent',
+            'claimed_at' => '2026-12-19 09:00:00',
+            'sent_at' => '2026-12-19 09:00:00',
+        ]);
+
+        Artisan::call('app:send-due-reminders');
+
+        Notification::assertNothingSent();
+        $this->assertDatabaseCount('reminder_deliveries', 1);
     }
 
     public function test_overdue_one_time_reminder_is_sent_once(): void
@@ -103,6 +128,55 @@ class ReminderSchedulerTest extends TestCase
 
         Notification::assertNothingSent();
         $this->assertDatabaseCount('reminder_deliveries', 0);
+    }
+
+    public function test_successful_notification_is_not_repeated_when_last_sent_at_update_fails(): void
+    {
+        Carbon::setTestNow(Carbon::parse('2026-12-19 12:00:00', 'Asia/Amman'));
+        Notification::fake();
+        $user = $this->subscribedUser();
+        $reminder = $this->reminder($user, 'daily', '2026-12-19', null);
+        $reminder->schedules()->create([
+            'reminder_time' => '09:00:00',
+        ]);
+
+        DB::statement("CREATE TRIGGER fail_last_sent_at BEFORE UPDATE OF last_sent_at ON notification_schedules BEGIN SELECT RAISE(ABORT, 'test failure'); END");
+
+        $this->assertSame(1, Artisan::call('app:send-due-reminders'));
+        $this->assertSame(0, Artisan::call('app:send-due-reminders'));
+
+        $this->assertSame(1, Notification::sent($user, ReminderPushNotification::class)->count());
+        $this->assertDatabaseHas('reminder_deliveries', [
+            'occurrence_date' => '2026-12-19',
+            'status' => 'sent',
+        ]);
+    }
+
+    public function test_stale_processing_delivery_is_marked_uncertain_and_not_retried(): void
+    {
+        Carbon::setTestNow(Carbon::parse('2026-12-19 12:00:00', 'Asia/Amman'));
+        Notification::fake();
+        $user = $this->subscribedUser();
+        $reminder = $this->reminder($user, 'daily', '2026-12-19', null);
+        $schedule = $reminder->schedules()->create([
+            'reminder_time' => '09:00:00',
+        ]);
+
+        DB::table('reminder_deliveries')->insert([
+            'schedule_id' => $schedule->schedule_id,
+            'occurrence_date' => '2026-12-19',
+            'status' => 'processing',
+            'claimed_at' => now()->subMinutes(20),
+        ]);
+
+        Artisan::call('app:send-due-reminders');
+
+        Notification::assertNothingSent();
+        $this->assertDatabaseHas('reminder_deliveries', [
+            'schedule_id' => $schedule->schedule_id,
+            'occurrence_date' => '2026-12-19',
+            'status' => 'uncertain',
+        ]);
     }
 
     private function subscribedUser(): User
