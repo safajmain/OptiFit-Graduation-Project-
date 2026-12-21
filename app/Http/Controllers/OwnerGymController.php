@@ -10,9 +10,9 @@ use App\Models\AuditLog;
 use App\Models\Facility;
 use App\Models\Gym;
 use App\Services\GymImageStorage;
+use App\Services\GymVerificationDocumentStorage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 use Illuminate\Http\Request;
 
@@ -48,7 +48,7 @@ class OwnerGymController extends Controller
         ]);
     }
 
-    public function store(StoreGymRequest $request): RedirectResponse
+    public function store(StoreGymRequest $request, GymVerificationDocumentStorage $documentStorage): RedirectResponse
     {
         $documentTypes = [
             'profession_license',
@@ -57,12 +57,15 @@ class OwnerGymController extends Controller
         ];
 
         $uploadedPaths = [];
+        $uploadGymId = 0;
 
         try {
             $gym = DB::transaction(function () use (
                 $request,
                 $documentTypes,
-                &$uploadedPaths
+                $documentStorage,
+                &$uploadedPaths,
+                &$uploadGymId
             ): Gym {
                 $gymData = $request->safe()->except($documentTypes);
 
@@ -71,19 +74,10 @@ class OwnerGymController extends Controller
                     'owner_id' => $request->user()->id,
                     'verification_status' => 'pending',
                 ]);
+                $uploadGymId = (int) $gym->gym_id;
 
                 foreach ($documentTypes as $type) {
-                    $path = $request->file($type)->store(
-                        "gym-verification/{$gym->gym_id}",
-                        'local'
-                    );
-
-                    if ($path === false) {
-                        throw new \RuntimeException(
-                            'تعذر حفظ وثيقة التحقق.'
-                        );
-                    }
-
+                    $path = $documentStorage->store($request->file($type), (int) $gym->gym_id);
                     $uploadedPaths[] = $path;
 
                     $gym->verificationDocuments()->create([
@@ -102,7 +96,13 @@ class OwnerGymController extends Controller
                 return $gym;
             });
         } catch (\Throwable $e) {
-            Storage::disk('local')->delete($uploadedPaths);
+            foreach ($uploadedPaths as $path) {
+                try {
+                    $documentStorage->delete($path, $uploadGymId);
+                } catch (\Throwable) {
+                    report(new \RuntimeException('A gym verification document cleanup failed.'));
+                }
+            }
 
             throw $e;
         }
@@ -177,7 +177,8 @@ class OwnerGymController extends Controller
     public function destroy(
         DeleteGymRequest $request,
         Gym $gym,
-        GymImageStorage $imageStorage
+        GymImageStorage $imageStorage,
+        GymVerificationDocumentStorage $documentStorage
     ): RedirectResponse {
         $imagePaths = $gym->images()
             ->pluck('image_path')
@@ -211,7 +212,9 @@ class OwnerGymController extends Controller
             $imageStorage->delete($imagePath);
         }
 
-        Storage::disk('local')->delete($documentPaths);
+        foreach ($documentPaths as $documentPath) {
+            $documentStorage->delete($documentPath, $gymId);
+        }
 
         return redirect()
             ->route('owner.gyms.index')

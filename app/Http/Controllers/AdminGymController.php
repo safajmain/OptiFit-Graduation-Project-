@@ -6,13 +6,14 @@ use App\Http\Requests\UpdateGymStatusRequest;
 use App\Models\AuditLog;
 use App\Models\Gym;
 use App\Models\GymVerificationDocument;
+use App\Services\GymVerificationDocumentStorage;
+use App\Services\GymVerificationDocumentUnavailable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
-use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\Response;
 
 class AdminGymController extends Controller
 {
@@ -89,8 +90,9 @@ class AdminGymController extends Controller
     public function showDocument(
         Request $request,
         Gym $gym,
-        GymVerificationDocument $document
-    ): BinaryFileResponse {
+        GymVerificationDocument $document,
+        GymVerificationDocumentStorage $documentStorage
+    ): Response {
 
         // التأكد أن المستخدم أدمن.
         abort_unless(
@@ -105,14 +107,36 @@ class AdminGymController extends Controller
         );
 
         // التأكد من وجود الملف في التخزين الخاص.
-        abort_unless(
-            Storage::disk('local')->exists($document->file_path),
-            404
-        );
+        try {
+            $file = $documentStorage->retrieve($document->file_path, (int) $gym->gym_id);
+        } catch (GymVerificationDocumentUnavailable $exception) {
+            return $this->documentUnavailable($exception->notFound ? 404 : 503);
+        }
 
-        // عرض الوثيقة دون نقلها إلى التخزين العام.
-        return response()->file(
-            Storage::disk('local')->path($document->file_path)
+        $response = response()->file($file['path']);
+        $response->headers->set('Content-Type', $file['mime']);
+        $response->headers->set('Content-Disposition', 'inline');
+        $response->headers->set('Cache-Control', 'private, no-store, max-age=0');
+        $response->headers->set('X-Content-Type-Options', 'nosniff');
+        if (str_starts_with($document->file_path, 'cloudinary:')) {
+            $response->deleteFileAfterSend(true);
+        }
+
+        return $response;
+    }
+
+    private function documentUnavailable(int $status = 404): Response
+    {
+        return response(
+            $status === 404
+                ? 'تعذر عرض الوثيقة. قد يكون الملف غير موجود أو غير قابل للقراءة.'
+                : 'تعذر الاتصال بتخزين الوثائق مؤقتاً. يرجى المحاولة لاحقاً.',
+            $status,
+            [
+                'Content-Type' => 'text/plain; charset=UTF-8',
+                'Cache-Control' => 'private, no-store, max-age=0',
+                'X-Content-Type-Options' => 'nosniff',
+            ]
         );
     }
 

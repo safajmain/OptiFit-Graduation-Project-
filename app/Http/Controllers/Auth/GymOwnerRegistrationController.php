@@ -5,13 +5,13 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\Gym;
 use App\Models\User;
+use App\Services\GymVerificationDocumentStorage;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rules;
 use Illuminate\View\View;
 
@@ -22,7 +22,7 @@ class GymOwnerRegistrationController extends Controller
         return view('auth.gym-owner-register');
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request, GymVerificationDocumentStorage $documentStorage): RedirectResponse
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -80,6 +80,7 @@ class GymOwnerRegistrationController extends Controller
         ];
 
         $uploadedPaths = [];
+        $uploadGymId = 0;
 
         try {
             // إنشاء المالك والنادي وسجلات الوثائق ضمن معاملة واحدة.
@@ -87,7 +88,9 @@ class GymOwnerRegistrationController extends Controller
                 $request,
                 $data,
                 $documentTypes,
-                &$uploadedPaths
+                $documentStorage,
+                &$uploadedPaths,
+                &$uploadGymId
             ): User {
                 $user = User::create([
                     'name' => $data['name'],
@@ -111,18 +114,10 @@ class GymOwnerRegistrationController extends Controller
                     'verification_status' => 'pending',
                 ]);
 
+                $uploadGymId = (int) $gym->gym_id;
+
                 foreach ($documentTypes as $type) {
-                    $path = $request->file($type)->store(
-                        "gym-verification/{$gym->gym_id}",
-                        'local'
-                    );
-
-                    if ($path === false) {
-                        throw new \RuntimeException(
-                            'تعذر حفظ وثيقة التحقق.'
-                        );
-                    }
-
+                    $path = $documentStorage->store($request->file($type), (int) $gym->gym_id);
                     $uploadedPaths[] = $path;
 
                     $gym->verificationDocuments()->create([
@@ -136,7 +131,13 @@ class GymOwnerRegistrationController extends Controller
             });
         } catch (\Throwable $e) {
             // تنظيف الملفات إذا فشل إنشاء الحساب أو النادي.
-            Storage::disk('local')->delete($uploadedPaths);
+            foreach ($uploadedPaths as $path) {
+                try {
+                    $documentStorage->delete($path, $uploadGymId);
+                } catch (\Throwable) {
+                    report(new \RuntimeException('A gym verification document cleanup failed.'));
+                }
+            }
 
             throw $e;
         }
