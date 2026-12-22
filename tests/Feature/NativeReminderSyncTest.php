@@ -61,4 +61,48 @@ class NativeReminderSyncTest extends TestCase
     {
         $this->getJson('/android/reminders')->assertUnauthorized();
     }
+
+    public function test_native_sync_feed_tracks_reminder_create_edit_toggle_and_delete(): void
+    {
+        $user = User::factory()->create(['role_id' => 1]);
+        $this->actingAs($user);
+
+        $this->post('/reminders', [
+            'title' => 'صباحي',
+            'message' => 'تمرين اليوم',
+            'start_date' => '2026-12-23',
+            'end_date' => null,
+            'repeat_type' => 'daily',
+            'reminder_time' => '07:30',
+        ])->assertRedirect();
+
+        $this->getJson('/android/reminders')
+            ->assertOk()
+            ->assertJsonCount(1, 'reminders')
+            ->assertJsonPath('reminders.0.title', 'صباحي')
+            ->assertJsonPath('reminders.0.active', true);
+
+        $reminder = $user->reminders()->firstOrFail();
+        $this->put('/reminders/'.$reminder->notification_id, [
+            'title' => 'مسائي',
+            'message' => 'موعد التمرين',
+            'start_date' => '2026-12-24',
+            'end_date' => '2026-12-31',
+            'repeat_type' => 'weekly',
+            'day_of_week' => 'Friday',
+            'reminder_time' => '18:45',
+        ])->assertRedirect();
+
+        $this->getJson('/android/reminders')
+            ->assertJsonPath('reminders.0.title', 'مسائي')
+            ->assertJsonPath('reminders.0.repeat_type', 'weekly')
+            ->assertJsonPath('reminders.0.day_of_week', 'Friday')
+            ->assertJsonPath('reminders.0.time', '18:45');
+
+        $this->patch('/reminders/'.$reminder->notification_id.'/toggle')->assertRedirect();
+        $this->getJson('/android/reminders')->assertJsonPath('reminders.0.active', false);
+
+        $this->delete('/reminders/'.$reminder->notification_id)->assertRedirect();
+        $this->getJson('/android/reminders')->assertJsonCount(0, 'reminders');
+    }
 }

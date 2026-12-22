@@ -429,18 +429,16 @@
 @push('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', async function () {
-
     const panel = document.getElementById('optifit-push-settings');
-
     if (!panel) return;
 
     const enableButton = document.getElementById('optifit-push-enable');
     const disableButton = document.getElementById('optifit-push-disable');
     const status = document.getElementById('optifit-push-status');
     const badge = document.getElementById('optifit-push-badge');
-
     const publicKey = panel.dataset.vapidPublicKey;
     const csrfToken = panel.dataset.csrfToken;
+    const isAndroidApp = /OptiFitAndroid\/1/.test(navigator.userAgent);
 
     function showStatus(message) {
         status.textContent = message;
@@ -449,8 +447,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     function setSubscribed(subscribed) {
         enableButton.hidden = subscribed;
         disableButton.hidden = !subscribed;
-
-        badge.textContent = subscribed ? 'مفعّلة' : 'غير مفعّلة';
+        badge.textContent = subscribed ? 'مفعلة' : 'غير مفعلة';
     }
 
     function setLoading(loading) {
@@ -458,26 +455,58 @@ document.addEventListener('DOMContentLoaded', async function () {
         disableButton.disabled = loading;
     }
 
-    function urlBase64ToUint8Array(base64String) {
-        const padding = '='.repeat((4 - base64String.length % 4) % 4);
+    function requestNativeAction(action) {
+        window.location.href = 'optifit://notifications/' + action;
+    }
 
-        const base64 = (base64String + padding)
-            .replace(/-/g, '+')
-            .replace(/_/g, '/');
+    if (isAndroidApp) {
+        setSubscribed(false);
+        showStatus('جارٍ التحقق من حالة إشعارات الجهاز...');
 
-        const rawData = window.atob(base64);
+        window.addEventListener('optifit-native-notification-status', function (event) {
+            const enabled = event.detail && event.detail.enabled === true;
+            setSubscribed(enabled);
+            showStatus(enabled ? 'إشعارات التمرين مفعلة على هذا الجهاز.' : 'إشعارات التمرين غير مفعلة على هذا الجهاز.');
+        });
 
-        return Uint8Array.from(
-            [...rawData].map(char => char.charCodeAt(0))
-        );
+        enableButton.addEventListener('click', function () {
+            setLoading(true);
+            showStatus('جارٍ طلب إذن إشعارات الجهاز...');
+            requestNativeAction('enable');
+            window.setTimeout(() => setLoading(false), 1200);
+        });
+
+        disableButton.addEventListener('click', function () {
+            setLoading(true);
+            requestNativeAction('disable');
+            window.setTimeout(() => setLoading(false), 1200);
+        });
+
+        const refreshNativeStatus = () => requestNativeAction('status');
+        document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'visible') refreshNativeStatus();
+        });
+        window.addEventListener('pageshow', refreshNativeStatus);
+        refreshNativeStatus();
+        return;
+    }
+
+    function getExistingSubscription(registration) {
+        if (!registration || !registration.pushManager || typeof registration.pushManager.getSubscription !== 'function') {
+            throw new Error('push subscription unavailable');
+        }
+        return registration.pushManager.getSubscription();
     }
 
     async function getRegistration() {
-        if (!('serviceWorker' in navigator)) {
-            throw new Error('متصفحك لا يدعم إشعارات الخلفية.');
+        if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+            throw new Error('push unavailable');
         }
-
-        return await navigator.serviceWorker.ready;
+        const registration = await navigator.serviceWorker.ready;
+        if (!registration || !registration.pushManager || typeof registration.pushManager.getSubscription !== 'function') {
+            throw new Error('push subscription unavailable');
+        }
+        return registration;
     }
 
     async function saveSubscription(subscription) {
@@ -492,104 +521,68 @@ document.addEventListener('DOMContentLoaded', async function () {
             body: JSON.stringify(subscription.toJSON())
         });
 
-        if (!response.ok) {
-            throw new Error('تعذر حفظ اشتراك الإشعارات.');
+        if (!response.ok) throw new Error('subscription save failed');
+        return response.json();
+    }
+
+    try {
+        if (!('Notification' in window)) throw new Error('notifications unavailable');
+        const registration = await getRegistration();
+        const existingSubscription = await getExistingSubscription(registration);
+
+        if (existingSubscription && Notification.permission === 'granted') {
+            await saveSubscription(existingSubscription);
+            setSubscribed(true);
+            showStatus('ستصلك تنبيهات مواعيدك على هذا المتصفح.');
+        } else {
+            setSubscribed(false);
+            showStatus('فعّل التنبيهات حتى نذكّرك بمواعيدك.');
         }
-
-        return await response.json();
-    }
-
-    // Check existing subscription
-// Check existing subscription and sync it with the current user
-try {
-    const registration = await getRegistration();
-
-    const existingSubscription =
-        await registration.pushManager.getSubscription();
-
-    if (existingSubscription && Notification.permission === 'granted') {
-
-        // Save the browser subscription for the currently logged-in user
-        await saveSubscription(existingSubscription);
-
-        setSubscribed(true);
-        showStatus('رح توصلك تنبيهات مواعيدك على هذا المتصفح.');
-
-    } else {
-
+    } catch (_) {
         setSubscribed(false);
-        showStatus('فعّل التنبيهات حتى نذكّرك بمواعيدك.');
-
+        showStatus('تعذر التحقق من إعدادات إشعارات المتصفح.');
     }
 
-} catch (error) {
-
-    console.error('Push subscription sync error:', error);
-
-    setSubscribed(false);
-    showStatus(error.message || 'تعذر التحقق من اشتراك الإشعارات.');
-
-}
-    // Enable notifications
     enableButton.addEventListener('click', async function () {
         try {
             setLoading(true);
             showStatus('جارٍ تفعيل التنبيهات...');
 
-            if (!('Notification' in window)) {
-                throw new Error('متصفحك لا يدعم الإشعارات.');
+            if (!('Notification' in window) || !('PushManager' in window)) {
+                throw new Error('notifications unavailable');
             }
-
-            if (!('PushManager' in window)) {
-                throw new Error('متصفحك لا يدعم إشعارات الخلفية.');
-            }
-
-            if (!publicKey) {
-                throw new Error('إعدادات الإشعارات غير مكتملة.');
-            }
+            if (!publicKey) throw new Error('push settings unavailable');
 
             const permission = await Notification.requestPermission();
-
-            if (permission !== 'granted') {
-                throw new Error('اسمح بالإشعارات من إعدادات المتصفح لتفعيلها.');
-            }
+            if (permission !== 'granted') throw new Error('permission denied');
 
             const registration = await getRegistration();
-
-            let subscription =
-                await registration.pushManager.getSubscription();
+            let subscription = await getExistingSubscription(registration);
 
             if (!subscription) {
                 subscription = await registration.pushManager.subscribe({
                     userVisibleOnly: true,
-                    applicationServerKey:
-                        urlBase64ToUint8Array(publicKey)
+                    applicationServerKey: urlBase64ToUint8Array(publicKey)
                 });
             }
 
             await saveSubscription(subscription);
-
             setSubscribed(true);
-            showStatus('تمام! رح نذكّرك بمواعيد تمارينك.');
-
-        } catch (error) {
-            console.error('Push subscription error:', error);
-            showStatus(error.message || 'تعذر تفعيل التنبيهات.');
+            showStatus('تم تفعيل تنبيهات المتصفح.');
+        } catch (_) {
+            showStatus('تعذر تفعيل إشعارات المتصفح. تحقق من إذن الإشعارات وحاول مرة أخرى.');
         } finally {
             setLoading(false);
         }
     });
 
-    // Disable notifications
     disableButton.addEventListener('click', async function () {
         try {
             setLoading(true);
             showStatus('جارٍ إيقاف التنبيهات...');
 
             const registration = await getRegistration();
-
-            const subscription =
-                await registration.pushManager.getSubscription();
+            const subscription = await getExistingSubscription(registration);
 
             if (subscription) {
                 const response = await fetch('/push/unsubscribe', {
@@ -600,33 +593,29 @@ try {
                         'Accept': 'application/json',
                         'X-CSRF-TOKEN': csrfToken
                     },
-                    body: JSON.stringify({
-                        endpoint: subscription.endpoint
-                    })
+                    body: JSON.stringify({ endpoint: subscription.endpoint })
                 });
 
-                if (!response.ok) {
-                    throw new Error('تعذر إلغاء الاشتراك من الخادم.');
-                }
-
-                const unsubscribed = await subscription.unsubscribe();
-
-                if (!unsubscribed) {
-                    throw new Error('تعذر إيقاف الاشتراك من المتصفح.');
+                if (!response.ok || !await subscription.unsubscribe()) {
+                    throw new Error('push unsubscribe failed');
                 }
             }
 
             setSubscribed(false);
-            showStatus('تم إيقاف التنبيهات على هذا المتصفح.');
-
-        } catch (error) {
-            console.error('Push unsubscribe error:', error);
-            showStatus(error.message || 'تعذر إيقاف التنبيهات.');
+            showStatus('تم إيقاف إشعارات هذا المتصفح.');
+        } catch (_) {
+            showStatus('تعذر إيقاف إشعارات المتصفح. حاول مرة أخرى.');
         } finally {
             setLoading(false);
         }
     });
 
+    function urlBase64ToUint8Array(base64String) {
+        const padding = '='.repeat((4 - base64String.length % 4) % 4);
+        const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+        const rawData = window.atob(base64);
+        return Uint8Array.from([...rawData].map(char => char.charCodeAt(0)));
+    }
 });
 </script>
 @endpush
