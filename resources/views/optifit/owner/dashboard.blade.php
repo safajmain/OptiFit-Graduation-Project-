@@ -18,7 +18,7 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#C6FF45">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
 
@@ -31,8 +31,8 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 
-    <link href="{{ asset('optifit-apex-assets/css/apex-shared.css') }}" rel="stylesheet">
-    <link href="{{ asset('optifit-apex-assets/css/apex-role-dashboard.css') }}" rel="stylesheet">
+    <link href="{{ asset('optifit-apex-assets/css/apex-shared.css') }}?v={{ substr(md5_file(public_path('optifit-apex-assets/css/apex-shared.css')), 0, 12) }}" rel="stylesheet">
+    <link href="{{ asset('optifit-apex-assets/css/apex-role-dashboard.css') }}?v={{ substr(md5_file(public_path('optifit-apex-assets/css/apex-role-dashboard.css')), 0, 12) }}" rel="stylesheet">
 
     <style>
 

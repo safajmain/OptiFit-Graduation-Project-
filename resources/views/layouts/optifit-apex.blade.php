@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#C6FF45">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
     <script src="{{ asset('optifit-apex-assets/js/apex-theme.js') }}"></script>
@@ -12,8 +12,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link href="{{ asset('optifit-apex-assets/css/apex-shared.css') }}" rel="stylesheet">
-    <link href="{{ asset('optifit-apex-assets/css/apex-features.css') }}" rel="stylesheet">
+    <link href="{{ asset('optifit-apex-assets/css/apex-shared.css') }}?v={{ substr(md5_file(public_path('optifit-apex-assets/css/apex-shared.css')), 0, 12) }}" rel="stylesheet">
+    <link href="{{ asset('optifit-apex-assets/css/apex-features.css') }}?v={{ substr(md5_file(public_path('optifit-apex-assets/css/apex-features.css')), 0, 12) }}" rel="stylesheet">
     @stack('head')
 </head>
 
@@ -71,7 +71,7 @@
                         </svg></span><span>OPTI<span>FIT</span></span></a>
                 <div class="apx-feature-crumb"><small>@yield('eyebrow', 'OPTIFIT ')</small><strong>@yield('page-heading', 'OptiFit')</strong></div>
                 <div class="apx-feature-actions">
-                    @yield('actions')
+                    <div class="apx-feature-page-actions">@yield('actions')</div>
                     <button class="apx-icon-button" type="button" data-apx-theme-open aria-label="تغيير مظهر الصفحة"><svg>
                             <use href="#apx-palette" />
                         </svg></button>
