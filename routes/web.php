@@ -338,6 +338,9 @@ Route::middleware(['auth', 'verified', 'role:2'])
 // User routes
 Route::middleware(['auth', 'verified', 'role:1'])->group(function () {
 
+Route::get('/android/reminders', [ReminderController::class, 'nativeSync'])
+    ->name('android.reminders.sync');
+
 // Web Push subscriptions
 Route::post('/push/subscribe', [PushSubscriptionController::class, 'store'])
     ->name('push.subscribe');
