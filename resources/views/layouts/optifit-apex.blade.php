@@ -96,6 +96,7 @@
         </div>
     </div>
     @include('optifit_apex.partials.theme-studio')
+    <script defer src="{{ asset('optifit-apex-assets/js/auth-navigation.js') }}"></script>
     <script defer src="{{ asset('optifit-apex-assets/js/apex-shared.js') }}"></script>
     @stack('scripts')
 </body>

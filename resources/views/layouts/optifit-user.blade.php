@@ -190,6 +190,8 @@
 
     <!-- User Dashboard JavaScript -->
 
+    <script defer src="{{ asset('optifit-apex-assets/js/auth-navigation.js') }}"></script>
+
     <script
         defer
         src="{{ asset('optifit-apex-assets/js/user-dashboard.js') }}">
