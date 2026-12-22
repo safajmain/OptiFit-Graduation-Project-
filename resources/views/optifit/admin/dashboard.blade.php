@@ -373,7 +373,7 @@
 
                     <div>
                         <span class="apx-eyebrow">ADMIN CONTROL</span>
-                        <h1>رؤيتك لإدارة أفضل ..</h1>
+                        <h1>رؤيتك لإدارة <span class="admin-title-ending">أفضل..</span></h1>
                     </div>
 
                     <a class="apx-secondary" href="{{ route('admin.gyms.index') }}">
@@ -650,6 +650,8 @@
     </div>
 
     @include('optifit_apex.partials.theme-studio')
+
+    @include('optifit_apex.partials.mobile-bottom-nav')
 
     <script defer src="{{ asset('optifit-apex-assets/js/apex-shared.js') }}"></script>
 

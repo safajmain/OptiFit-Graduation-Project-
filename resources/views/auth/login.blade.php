@@ -109,7 +109,11 @@
                             <p>راجع البيانات الموضحة أدناه ثم حاول مرة أخرى.</p>
                             <ul>
                                 @error('email')
-                                    <li><a href="#email">{{ $message }}</a></li>
+                                    @if ($message === __('auth.failed'))
+                                        <li id="email-error"><a href="#email">البريد الإلكتروني أو كلمة المرور غير صحيحة.</a></li>
+                                    @else
+                                        <li><a href="#email">{{ $message }}</a></li>
+                                    @endif
                                 @enderror
                                 @error('password')
                                     <li><a href="#password">{{ $message }}</a></li>
@@ -141,7 +145,9 @@
                             >
                         </div>
                         @error('email')
-                            <p class="field-error" id="email-error">{{ $message }}</p>
+                            @if ($message !== __('auth.failed'))
+                                <p class="field-error" id="email-error">{{ $message }}</p>
+                            @endif
                         @enderror
                     </div>
 

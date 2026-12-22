@@ -1794,3 +1794,60 @@ svg {
         max-width: 100%;
     }
 }
+
+@media (max-width: 620px) {
+    .dashboard-hero {
+        min-height: 0;
+        padding: 28px 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .dashboard-hero .hero-copy {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+    }
+
+    .dashboard-hero .hero-copy h2 {
+        margin: 12px 0 17px;
+        font-size: clamp(2rem, 8.8vw, 2.8rem);
+        line-height: 1.25;
+        letter-spacing: -.04em;
+        overflow-wrap: anywhere;
+    }
+
+    .dashboard-hero .hero-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .dashboard-hero .hero-actions > a {
+        width: 100%;
+        min-width: 0;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .dashboard-hero .hero-profile {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 17px;
+        transform: none;
+        overflow-wrap: anywhere;
+    }
+
+    .dashboard-hero .hero-profile strong,
+    .dashboard-hero .hero-profile small {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+}

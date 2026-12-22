@@ -67,6 +67,13 @@
     @endif
 </section>
 
+@if($editing)
+    <a class="apx-secondary apx-owner-return-link" href="{{ route('owner.gyms.index') }}">
+        <svg aria-hidden="true"><use href="#apx-arrow" /></svg>
+        العودة إلى قائمة النوادي
+    </a>
+@endif
+
 <section class="apx-panel">
     <header class="apx-panel-head">
         <div>

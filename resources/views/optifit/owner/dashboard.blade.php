@@ -560,10 +560,6 @@
             margin-bottom: 22px;
         }
 
-        .owner-mobile-nav {
-            display: none;
-        }
-
         /* Responsive */
 
         @media (max-width: 1150px) {
@@ -612,37 +608,6 @@
                 padding: 18px;
             }
 
-            .owner-mobile-nav {
-                display: grid;
-                grid-template-columns: repeat(4, 1fr);
-                position: fixed;
-                bottom: 0;
-                right: 0;
-                left: 0;
-                z-index: 30;
-                padding: 12px 8px;
-                background: var(--apx-side);
-                border-top: 1px solid var(--apx-border);
-            }
-
-            .owner-mobile-nav a {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                gap: 6px;
-                font-size: 11px;
-                color: var(--apx-muted);
-                text-decoration: none;
-            }
-
-            .owner-mobile-nav a.is-active {
-                color: var(--apx-a);
-            }
-
-            .owner-mobile-nav svg {
-                width: 21px;
-                height: 21px;
-            }
         }
 
         @media (max-width: 460px) {
@@ -1102,29 +1067,7 @@
 
     <!-- Mobile Navigation -->
 
-    <nav class="owner-mobile-nav" aria-label="التنقل على الهاتف">
-
-        <a class="is-active" href="{{ route('dashboard') }}" aria-current="page">
-            <svg><use href="#apx-home"/></svg>
-            لوحة التحكم
-        </a>
-
-        <a href="{{ route('owner.gyms.index') }}">
-            <svg><use href="#apx-building"/></svg>
-            النوادي
-        </a>
-
-        <a href="{{ route('owner.gyms.create') }}">
-            <svg><use href="#apx-plus"/></svg>
-            إضافة نادي
-        </a>
-
-        <a href="{{ route('owner.profile.edit') }}">
-            <svg><use href="#apx-user"/></svg>
-            حسابي
-        </a>
-
-    </nav>
+    @include('optifit_apex.partials.mobile-bottom-nav')
 
     @include('optifit_apex.partials.theme-studio')
 
