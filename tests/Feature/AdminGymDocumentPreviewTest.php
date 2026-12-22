@@ -197,6 +197,42 @@ class AdminGymDocumentPreviewTest extends TestCase
             ->assertDontSee('cloudinary');
     }
 
+    public function test_buffered_whitespace_is_cleared_before_streaming_a_private_image(): void
+    {
+        $admin = $this->createUser(3);
+        $gym = $this->createGym($this->createUser(2));
+        $document = $gym->verificationDocuments()->create([
+            'document_type' => 'profession_license',
+            'file_path' => 'cloudinary:authenticated:image:optifit/gym-verification/'.$gym->gym_id.'/'.str_repeat('e', 32).':png',
+            'verification_status' => 'pending',
+        ]);
+        $sourceBytes = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/S5cAAAAASUVORK5CYII=');
+        $tempPath = tempnam(sys_get_temp_dir(), 'optifit-buffer-test-');
+        file_put_contents($tempPath, $sourceBytes);
+
+        $storage = \Mockery::mock(GymVerificationDocumentStorage::class);
+        $storage->shouldReceive('retrieve')->once()->andReturn(['path' => $tempPath, 'mime' => 'image/png']);
+        $this->app->instance(GymVerificationDocumentStorage::class, $storage);
+
+        ob_start();
+        echo "\n";
+        $response = $this->actingAs($admin)->get(route('admin.gyms.documents.show', [
+            'gym' => $gym,
+            'document' => $document,
+        ]));
+
+        $this->assertSame('', ob_get_contents());
+        $response->assertOk()->assertHeader('Content-Length', (string) strlen($sourceBytes));
+        ob_start();
+        $response->baseResponse->sendContent();
+        $body = ob_get_clean();
+        ob_end_clean();
+
+        $this->assertSame($sourceBytes, $body);
+        $this->assertSame('image/png', (new \finfo(FILEINFO_MIME_TYPE))->buffer($body));
+        $this->assertFileDoesNotExist($tempPath);
+    }
+
     private function createUser(int $roleId): User
     {
         $user = User::factory()->create();

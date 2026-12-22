@@ -11,6 +11,7 @@ use App\Services\GymVerificationDocumentUnavailable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\Response;
@@ -111,6 +112,23 @@ class AdminGymController extends Controller
             $file = $documentStorage->retrieve($document->file_path, (int) $gym->gym_id);
         } catch (GymVerificationDocumentUnavailable $exception) {
             return $this->documentUnavailable($exception->notFound ? 404 : 503);
+        }
+
+        $bufferedOutput = ob_get_contents();
+        if (is_string($bufferedOutput) && $bufferedOutput !== '' && trim($bufferedOutput) === '') {
+            $bufferLevel = ob_get_level();
+            $bufferBytes = strlen($bufferedOutput);
+            $bufferCleared = ob_clean();
+
+            Log::warning('Whitespace cleared before private gym document response.', [
+                'gym_id' => (int) $gym->gym_id,
+                'document_id' => (int) $document->document_id,
+                'mime_type' => $file['mime'],
+                'file_bytes' => filesize($file['path']),
+                'buffer_level' => $bufferLevel,
+                'buffer_bytes' => $bufferBytes,
+                'buffer_cleared' => $bufferCleared,
+            ]);
         }
 
         $response = response()->file($file['path']);
