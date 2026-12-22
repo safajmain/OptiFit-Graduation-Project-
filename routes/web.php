@@ -26,6 +26,12 @@ Route::middleware('guest')->group(function () {
         ->name('google.callback');
 });
 
+Route::get('/auth/google/mobile', [GoogleAuthController::class, 'redirectMobile'])
+    ->name('google.mobile.redirect');
+
+Route::post('/auth/google/mobile/redeem', [GoogleAuthController::class, 'redeemMobile'])
+    ->name('google.mobile.redeem');
+
 Route::get('/dashboard', [
     \App\Http\Controllers\OptiFitDashboardController::class,
     'index'
